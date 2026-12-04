@@ -1,0 +1,13 @@
+build/
+build-visual/
+_backup_*/
+.vscode/
+*.exe
+*.dll
+*.o
+*.a
+imgui.ini
+
+/build-v03/
+/_backup_v03_*/
+
