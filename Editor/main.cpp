@@ -3,10 +3,15 @@
 #include "rlImGui.h"
 #include "Editor/Modules/PluginManager.hpp"
 #include "Editor/Modules/AssetContextMenu.hpp"
+#include "Editor/Modules/ProjectDashboard.hpp"
 #include "Engine/ECS/Registry.hpp"
 #include "Engine/Physics/Physics.hpp"
 #include "Engine/Resources/AssetLibrary.hpp"
 #include "Engine/Scene/Project.hpp"
+#include "Engine/Rendering/TextureLayout.hpp"
+#include "Editor/Modules/AssetAttachment.hpp"
+#include "Engine/Scripting/ScriptEngine.hpp"
+#include "Editor/Modules/ScriptPanel.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -82,15 +87,7 @@ static FrameView CurrentFrame(const SpriteRenderer& s, const AssetLibrary& libra
     return {};
 }
 static Rectangle VisualBounds(Rectangle body, const SpriteRenderer& s, Rectangle source) {
-    float w=body.width,h=body.height;
-    if (s.preserveAspect && source.width>0 && source.height>0) {
-        float fit=std::min(w/source.width,h/source.height);
-        w=source.width*fit; h=source.height*fit;
-    }
-    w*=s.visualScale; h*=s.visualScale;
-    // Bottom-center anchor keeps feet on the collision ground; offsets are visual only.
-    return {body.x+(body.width-w)*0.5f+s.visualOffset.x,
-            body.y+body.height-h+s.visualOffset.y,w,h};
+    return Nova::Rendering::TextureBounds(body,s,source);
 }
 static void FitFrame(Registry& scene, Entity id, const AssetLibrary& library, bool limit) {
     auto& s=scene.sprites.at(id);
@@ -103,6 +100,7 @@ static void FitFrame(Registry& scene, Entity id, const AssetLibrary& library, bo
 static void AssignAsset(Registry& scene, Entity id, int asset, const AssetLibrary& library, bool fit) {
     if (!scene.Exists(id) || (asset && !library.Get(asset))) return;
     auto& s=scene.sprites[id];
+    if(asset && !fit) Nova::Editor::ChooseInitialTextureMode(scene,id,s);
     s.asset=asset; s.columns=s.rows=s.frames=1; s.firstFrame=0;
     s.elapsed=0; s.sequence.clear(); s.useSequence=false;
     if (asset) s.tint=WHITE;
@@ -135,9 +133,17 @@ static Entity HitSprite(const Registry& scene,const AssetLibrary& library,Vector
         if(!scene.sprites.count(it->first) && CheckCollisionPointRec(p,scene.Bounds(it->first))) return it->first;
     return 0;
 }
-static Entity DropSprite(Registry& scene,int asset,Vector2 p,const AssetLibrary& library,bool forceNew,std::string& status) {
+static Entity TextureTarget(const Registry& scene,const AssetLibrary& library,Vector2 p,Entity selected) {
+    return Nova::Editor::ResolveTextureTarget(scene,p,selected,[&](Entity id) {
+        auto it=scene.sprites.find(id);
+        if(it==scene.sprites.end()) return false;
+        auto frame=CurrentFrame(it->second,library);
+        return frame.image && CheckCollisionPointRec(p,VisualBounds(scene.Bounds(id),it->second,frame.source));
+    });
+}
+static Entity DropSprite(Registry& scene,int asset,Vector2 p,const AssetLibrary& library,bool forceNew,Entity selected,std::string& status) {
     if (!library.Get(asset)) return 0;
-    Entity target=forceNew?0:HitSprite(scene,library,p,false);
+    Entity target=forceNew?0:TextureTarget(scene,library,p,selected);
     if (target) {
         AssignAsset(scene,target,asset,library,false);
         status="Texture attached to "+scene.names.at(target)+" (body and movement preserved).";
@@ -172,14 +178,11 @@ static void RenderScene(const Registry& scene, const AssetLibrary& library, Colo
         if (frame.image) {
             Rectangle visual=VisualBounds(destination,s,frame.source);
             Rectangle source=frame.source;
-            if (s.flipWithDirection && s.facingLeft) source.width=-source.width;
             float angle=s.rotation;
             auto c=scene.controllers.find(id); auto b=scene.bodies.find(id);
             if (!edit && s.tiltWithFlight && c!=scene.controllers.end() && c->second.mode==ControlMode::Flappy && b!=scene.bodies.end())
                 angle+=std::clamp(b->second.velocity.y*0.08f,-25.0f,65.0f);
-            Vector2 pivot{visual.width/2,visual.height/2};
-            visual.x+=pivot.x; visual.y+=pivot.y;
-            DrawTexturePro(frame.image->texture,source,visual,pivot,angle,s.tint);
+            Nova::Rendering::DrawTextureLayout(frame.image->texture,source,visual,s,angle);
         } else DrawRectangleRec(destination,s.tint);
     };
     auto order = scene.DrawOrder();
@@ -278,7 +281,13 @@ static void DrawInspector(Registry& scene, Entity selected, const AssetLibrary& 
                 rlImGuiImageSizeV(&preview->texture, {std::max(1.0f, preview->texture.width*scale), std::max(1.0f, preview->texture.height*scale)});
                 ImGui::SameLine(); ImGui::Text("%d x %d", preview->texture.width, preview->texture.height);
             }
-            ImGui::Checkbox("Keep aspect ratio", &s.preserveAspect);
+            const char* textureModes[]={"Stretch","Fit (keep aspect)","Fill (crop)","Tile horizontally"};
+            int textureMode=static_cast<int>(Nova::Rendering::EffectiveTextureMode(s))-1;
+            if(ImGui::Combo("Texture fit",&textureMode,textureModes,4)) {
+                s.textureMode=static_cast<TextureMode>(textureMode+1);
+                s.preserveAspect=s.textureMode==TextureMode::Fit;
+            }
+            if(s.textureMode==TextureMode::Tile) ImGui::TextWrapped("Repeats the PNG across the object; the collider remains unchanged.");
             ImGui::DragFloat("Visual scale", &s.visualScale, 0.02f, 0.05f, 20);
             ImGui::DragFloat("Sprite offset X", &s.visualOffset.x, 1);
             ImGui::DragFloat("Sprite offset Y", &s.visualOffset.y, 1);
@@ -362,14 +371,14 @@ static void DrawInspector(Registry& scene, Entity selected, const AssetLibrary& 
                 char file[128]; std::snprintf(file,sizeof(file),"%s",script.file.c_str());
                 if(ImGui::InputText("Lua filename",file,sizeof(file))) script.file=file;
                 ImGui::Checkbox("Enabled",&script.enabled);
-                ImGui::TextWrapped("Script reference is saved with the scene. Lua execution is not available in v0.3.");
+                ImGui::TextWrapped("Lua runs in Play mode. Edit files in the project Scripts folder; click Reload Lua to restart scripts. Use No controller for scripted rigidbody movement.");
                 if(ImGui::Button("Create starter Lua file",{-1,0})) {
                     try {
                         if(script.file.empty()) script.file="Behaviour_"+std::to_string(selected)+".lua";
                         if(!ValidScript(script.file)) throw std::runtime_error("Enter a simple .lua filename.");
                         auto path=projectRoot/"Scripts"/fs::u8path(script.file);
                         if(fs::exists(path)) status="Script already exists: "+path.u8string();
-                        else { std::ofstream out(path); out<<"-- Nova2D script template (runtime planned)\nfunction on_start()\nend\n\nfunction on_update(dt)\nend\n"; out.close(); if(!out) throw std::runtime_error("Cannot create script."); status="Created "+path.u8string(); }
+                        else { std::ofstream out(path); out<<"-- Nova2D Lua behaviour. Called in Play mode.\nfunction on_start()\nend\n\nfunction on_update(dt)\nend\n"; out.close(); if(!out) throw std::runtime_error("Cannot create script."); status="Created "+path.u8string(); }
                     } catch(const std::exception& ex) {status=ex.what();}
                 }
                 if(ImGui::Button("Remove Script attachment",{-1,0})) scene.scripts.erase(selected);
@@ -457,11 +466,14 @@ int main() {
     AssetLibrary library(projectsRoot/"ForestAdventure"/"Assets"/"Imported");
     std::string status = "Create a project or open ForestAdventure to continue the legacy demo.";
     Registry scene, original;
+    ScriptEngine scriptRuntime;
+    bool scriptConsoleOpen=false, scriptReload=false;
     Entity selected = 0;
     bool manager=true;
     fs::path projectRoot;
     std::string projectName, sceneName="Main";
-    char newProject[81]={}, newScene[81]={};
+    Nova::Editor::ProjectDashboard dashboard;
+    char newScene[81]={};
     Color background{37, 48, 65, 255};
     bool playing = false, paused = false, grid = true, previewAnimations = true;
     bool jumpRequested = false;
@@ -518,26 +530,21 @@ int main() {
     };
     while (!WindowShouldClose()) {
         if(manager) {
+            // Return to menu only after the previous rendered frame has finished.
+            // Release the old project's loaded state before allowing rename/delete.
+            if (!projectRoot.empty()) {
+                scriptRuntime.Stop(); scriptConsoleOpen=false; scriptReload=false;
+                assetContext.Reset(); library.Clear(); scene=Registry{}; original=Registry{};
+                selected=0; chosenAsset=0; projectRoot.clear(); projectName.clear();
+                previousView={}; previousInspector={}; previousHierarchy.clear();
+                drag=Drag::None; pendingTemplate=-1;
+            }
             if(IsFileDropped()) {auto dropped=LoadDroppedFiles();UnloadDroppedFiles(dropped);}
             std::string requested;bool create=false;
             BeginDrawing();ClearBackground(BLACK);rlImGuiBegin();
             ImGui::SetNextWindowPos({0,0});ImGui::SetNextWindowSize({static_cast<float>(GetScreenWidth()),static_cast<float>(GetScreenHeight())});
             ImGui::Begin("Project Manager",nullptr,ImGuiWindowFlags_NoTitleBar|ImGuiWindowFlags_NoResize|ImGuiWindowFlags_NoMove|ImGuiWindowFlags_NoSavedSettings);
-            ImGui::TextUnformatted("NOVA2D v0.3  |  PROJECT MANAGER");ImGui::Separator();
-            ImGui::TextWrapped("Each game has independent scenes, assets and scripts. Start with an empty project or open an existing one.");
-            ImGui::Text("Projects: %s",projectsRoot.u8string().c_str());
-            ImGui::SetNextItemWidth(360);ImGui::InputText("New project name",newProject,sizeof(newProject));ImGui::SameLine();
-            if(ImGui::Button("Create blank project")) {requested=newProject;create=true;if(requested.empty())status="Enter a project name.";}
-            ImGui::Separator();ImGui::TextUnformatted("YOUR PROJECTS");
-            ImGui::BeginChild("ProjectsList",{0,-80},ImGuiChildFlags_Borders);
-            for(const auto& name:ListNames(projectsRoot,true)) {
-                std::error_code err; bool ready=fs::exists(projectsRoot/fs::u8path(name)/"project.json",err);
-                if(!ready && name!="ForestAdventure") continue;
-                ImGui::PushID(name.c_str());ImGui::TextUnformatted(name.c_str());ImGui::SameLine(400);
-                if(ImGui::Button(ready?"Open":"Initialize legacy demo")) {requested=name;create=false;}
-                ImGui::Separator();ImGui::PopID();
-            }
-            ImGui::EndChild();ImGui::TextWrapped("%s",status.c_str());
+            dashboard.Draw(projectsRoot, requested, create, status);
             ImGui::End();
             Nova::Editor::DrawPluginManager(root / "Plugins", IsKeyPressed(KEY_F8));
             rlImGuiEnd(); EndDrawing();
@@ -558,7 +565,7 @@ int main() {
                 if (!imported.empty()) {
                     chosenAsset=imported.front();
                     Entity target=0;
-                    if (!forceNewSprite && previousView.Contains(mouse)) target=HitSprite(scene,library,previousView.World(mouse),false);
+                    if (!forceNewSprite && previousView.Contains(mouse)) target=TextureTarget(scene,library,previousView.World(mouse),selected);
                     if (!target && previousInspector.Contains(mouse) && scene.Exists(selected)) target=selected;
                     if (!target) for (const auto& [id,rect]:previousHierarchy) if (rect.Contains(mouse) && scene.Exists(id)) {target=id;break;}
                     if (target) {
@@ -577,6 +584,17 @@ int main() {
                 }
             } else status="Stop the game before importing assets.";
             UnloadDroppedFiles(files);
+        }
+        // Script callbacks run before physics; direct transforms and physical velocity are separate APIs.
+        if (playing) {
+            Vector2 nativeMouse = GetMousePosition();
+            ImVec2 mouse{nativeMouse.x,nativeMouse.y};
+            bool inside = previousView.Contains(mouse);
+            Vector2 worldMouse = inside ? previousView.World(mouse) : Vector2{};
+            auto scriptInput = CaptureScriptInput(worldMouse, inside && !scriptConsoleOpen,
+                !ImGui::GetIO().WantTextInput);
+            if (scriptReload) { scriptReload=false; scriptRuntime.Start(scene,projectRoot,scriptInput); }
+            if (!paused) scriptRuntime.Update(dt,scriptInput);
         }
         if (playing && !paused) {
             float direction = 0;
@@ -610,7 +628,19 @@ int main() {
         ImGui::SameLine(); Nova::Editor::DrawPluginToggle();
         ImGui::BeginDisabled(playing);
         if(ImGui::Button("Save Scene")) saveCurrent();ImGui::SameLine();
-        if(ImGui::Button("Save & Projects")) {if(saveCurrent()) manager=true;}
+        if(ImGui::Button("Menu")) {
+            if(saveCurrent()) manager=true;
+            else ImGui::OpenPopup("Cannot save scene");
+        }
+        if(ImGui::IsItemHovered()) ImGui::SetTooltip("Save the current scene and return to the main menu.");
+        if(ImGui::BeginPopupModal("Cannot save scene", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+            ImGui::TextWrapped("%s", status.c_str());
+            ImGui::TextWrapped("Return to the main menu without saving? Unsaved changes will be lost.");
+            if(ImGui::Button("Discard changes & Menu")) { manager=true; ImGui::CloseCurrentPopup(); }
+            ImGui::SameLine();
+            if(ImGui::Button("Cancel")) ImGui::CloseCurrentPopup();
+            ImGui::EndPopup();
+        }
         ImGui::SameLine();
         if(ImGui::BeginCombo("Open scene",sceneName.c_str())) {
             for(const auto& name:ListNames(projectRoot/"Scenes",false))
@@ -618,17 +648,20 @@ int main() {
             ImGui::EndCombo();
         }
         ImGui::SetNextItemWidth(180);ImGui::InputTextWithHint("##newscene","New scene name",newScene,sizeof(newScene));ImGui::SameLine();
+        ImGui::BeginDisabled(!ValidName(newScene));
         if(ImGui::Button("New blank scene")) {switchScene(newScene,true);}
+        ImGui::EndDisabled();
         if(!playing && (IsKeyDown(KEY_LEFT_CONTROL)||IsKeyDown(KEY_RIGHT_CONTROL)) && IsKeyPressed(KEY_S)) saveCurrent();
         ImGui::EndDisabled();
         ImGui::Separator();
         ImGui::BeginDisabled(playing);
-        if (ImGui::Button("Play", {66,28})) { original = scene; playing = true; paused = false; drag = Drag::None; accumulator = 0; jumpRequested = false; }
+        if (ImGui::Button("Play", {66,28})) { original = scene; playing = true; paused = false; drag = Drag::None; accumulator = 0; jumpRequested = false; scriptReload=false; scriptRuntime.Start(scene,projectRoot); }
         ImGui::EndDisabled(); ImGui::SameLine(); ImGui::BeginDisabled(!playing);
         if (ImGui::Button(paused ? "Resume" : "Pause", {68,28})) { paused = !paused; jumpRequested = false; }
         ImGui::SameLine();
-        if (ImGui::Button("Stop", {66,28})) { scene = original; playing = paused = false; accumulator = 0; jumpRequested = false; drag = Drag::None; }
+        if (ImGui::Button("Stop", {66,28})) { scriptRuntime.Stop(); scriptReload=false; scene = original; playing = paused = false; accumulator = 0; jumpRequested = false; drag = Drag::None; }
         ImGui::EndDisabled(); ImGui::SameLine(); ImGui::Text("%s | %d FPS", playing ? (paused ? "PAUSED" : "PLAY MODE") : "EDIT MODE", GetFPS());
+        Nova::Editor::DrawScriptToolbar(scriptRuntime,scriptConsoleOpen,scriptReload,playing);
         ImGui::Separator();
         float top = std::max(100.0f, ImGui::GetContentRegionAvail().y - 185.0f - style.ItemSpacing.y);
         ImGui::BeginChild("Hierarchy", {205,top}, ImGuiChildFlags_Borders);
@@ -665,7 +698,7 @@ int main() {
         if (playing) ImGui::TextDisabled("A/D or arrows: move | SPACE: jump/flap");
         else { ImGui::Checkbox("Grid",&grid); ImGui::SameLine(); ImGui::Checkbox("Preview animations",&previewAnimations);
             ImGui::Checkbox("Always create new sprite on canvas drop",&forceNewSprite);
-            ImGui::TextDisabled("Drop onto object to attach; empty canvas creates sprite. Gold corner resizes body."); }
+            ImGui::TextDisabled("Drop on highlighted entity to attach. Enable new sprite to create over a background."); }
         ImGui::Separator();
         ViewRect view;
         ImVec2 avail = ImGui::GetContentRegionAvail();
@@ -676,7 +709,25 @@ int main() {
                 ImVec2 mouse = ImGui::GetIO().MousePos;
                 Vector2 p = view.World(mouse);
                 const bool hovered = ImGui::IsItemHovered();
-                if (int asset=AssetPayload()) {Entity target=DropSprite(scene,asset,p,library,forceNewSprite,status);if(target) selected=target;drag=Drag::None;}
+                // Show the actual target before a browser thumbnail is released.
+                if(const ImGuiPayload* payload=ImGui::GetDragDropPayload()) {
+                    if(payload->IsDataType("NOVA_PNG") && view.Contains(mouse)) {
+                        Entity target=forceNewSprite?0:TextureTarget(scene,library,p,selected);
+                        auto* dl=ImGui::GetWindowDrawList();
+                        dl->PushClipRect(view.min,view.max,true);
+                        if(target) {
+                            Rectangle r=scene.Bounds(target);
+                            const float sx=(view.max.x-view.min.x)/WORLD_WIDTH,sy=(view.max.y-view.min.y)/WORLD_HEIGHT;
+                            ImVec2 a{view.min.x+r.x*sx,view.min.y+r.y*sy};
+                            ImVec2 b{a.x+r.width*sx,a.y+r.height*sy};
+                            dl->AddRect(a,b,IM_COL32(100,255,155,255),0,0,3.0f);
+                            std::string label="Attach to: "+scene.names.at(target);
+                            dl->AddText({a.x+3,std::max(view.min.y+2,a.y-18)},IM_COL32(100,255,155,255),label.c_str());
+                        } else dl->AddText({view.min.x+6,view.min.y+6},IM_COL32(255,230,140,255),"Create new sprite");
+                        dl->PopClipRect();
+                    }
+                }
+                if (int asset=AssetPayload()) {Entity target=DropSprite(scene,asset,p,library,forceNewSprite,selected,status);if(target) selected=target;drag=Drag::None;}
                 if (hovered && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
                     drag = Drag::None;
                     if (scene.Exists(selected)) {
@@ -743,6 +794,7 @@ int main() {
         }
         ImGui::EndDisabled(); ImGui::EndChild(); ImGui::EndChild();
         assetContext.DrawConfirmation(library, playing || manager);
+        Nova::Editor::DrawScriptConsole(scriptRuntime,scriptConsoleOpen);
         if (pendingTemplate >= 0 && !ImGui::IsPopupOpen("Replace scene?")) ImGui::OpenPopup("Replace scene?");
         if (ImGui::BeginPopupModal("Replace scene?", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
             ImGui::TextWrapped("This replaces the current scene in memory. Use Save Scene to persist the replacement. Imported PNG files will remain.");
@@ -761,6 +813,7 @@ int main() {
         rlImGuiEnd(); EndDrawing();
         assetContext.Process(scene, library, projectRoot, playing || manager, chosenAsset, status);
     }
+    scriptRuntime.Stop();
     rlImGuiShutdown(); library.Clear(); UnloadRenderTexture(viewport); CloseWindow();
     return 0;
 }

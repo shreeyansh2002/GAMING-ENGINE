@@ -80,3 +80,13 @@ add_test(NAME Nova2D_CoreTests COMMAND Nova2D_CoreTests)
 
 # Modular editor foundation (native plugins use the versioned host ABI).
 target_sources(Nova2D_Editor PRIVATE Editor/Modules/PluginManager.cpp)
+
+# Independent Lua scripting runtime and acceptance test.
+add_subdirectory(Engine/Scripting)
+target_link_libraries(Nova2D_Editor PRIVATE NovaScripting)
+
+# Texture attachment acceptance tests (same permanent build).
+add_executable(Nova2D_TextureTests Tests/TextureTests.cpp)
+target_include_directories(Nova2D_TextureTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(Nova2D_TextureTests PRIVATE raylib nlohmann_json::nlohmann_json)
+add_test(NAME Nova2D_TextureTests COMMAND Nova2D_TextureTests)

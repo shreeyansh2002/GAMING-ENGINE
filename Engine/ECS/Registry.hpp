@@ -13,6 +13,7 @@ struct Transform {
     Vector2 size{40, 40};
 };
 enum class AnimationMode { Always, Moving, Airborne };
+enum class TextureMode { Legacy=0, Stretch=1, Fit=2, Fill=3, Tile=4 };
 struct SpriteRenderer {
     Color tint = SKYBLUE;
     int asset = 0;
@@ -31,6 +32,7 @@ struct SpriteRenderer {
     std::vector<int> sequence; // ordered asset IDs, one PNG per frame
     bool useSequence = false;
     bool loop = true;
+    TextureMode textureMode = TextureMode::Legacy;
 };
 enum class BodyType { Static, Dynamic };
 struct Rigidbody {

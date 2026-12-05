@@ -88,7 +88,7 @@ inline Json Serialize(const Registry& scene,const AssetLibrary& lib,Color backgr
             for(int frame:s.sequence) seq.push_back(AssetName(lib,frame));
             e["sprite"]={{"texture",AssetName(lib,s.asset)},{"tint",RGBA(s.tint)},{"layer",s.layer},
               {"columns",s.columns},{"rows",s.rows},{"frames",s.frames},{"firstFrame",s.firstFrame},{"fps",s.fps},
-              {"animation",static_cast<int>(s.animation)},{"flipWithDirection",s.flipWithDirection},{"preserveAspect",s.preserveAspect},
+              {"animation",static_cast<int>(s.animation)},{"flipWithDirection",s.flipWithDirection},{"preserveAspect",s.preserveAspect},{"textureMode",static_cast<int>(s.textureMode)},
               {"visualScale",s.visualScale},{"visualOffset",Vec(s.visualOffset)},{"rotation",s.rotation},{"tiltWithFlight",s.tiltWithFlight},
               {"sequence",seq},{"useSequence",s.useSequence},{"loop",s.loop}};
         }
@@ -117,6 +117,7 @@ inline void Deserialize(const Json& doc,const AssetLibrary& lib,Registry& output
             s.columns=Int(j.at("columns"),1,128); s.rows=Int(j.at("rows"),1,128); s.frames=Int(j.at("frames"),1,16384); s.firstFrame=Int(j.at("firstFrame"),0,16383);
             s.fps=Number(j.at("fps"),1,60); s.animation=static_cast<AnimationMode>(Int(j.at("animation"),0,2));
             s.flipWithDirection=j.at("flipWithDirection").get<bool>(); s.preserveAspect=j.at("preserveAspect").get<bool>();
+            if(j.contains("textureMode")) s.textureMode=static_cast<TextureMode>(Int(j.at("textureMode"),0,4));
             s.visualScale=Number(j.at("visualScale"),0.05f,20); s.visualOffset=ReadVec(j.at("visualOffset")); s.rotation=Number(j.at("rotation"));
             s.tiltWithFlight=j.at("tiltWithFlight").get<bool>(); s.useSequence=j.at("useSequence").get<bool>(); s.loop=j.at("loop").get<bool>();
             const auto& seq=j.at("sequence"); if(!seq.is_array()||seq.size()>16384) throw std::runtime_error("Invalid animation sequence.");
