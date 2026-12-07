@@ -26,7 +26,7 @@ inline void UpdatePhysics(Registry& scene, float dt, GameInput input) {
         Rectangle old = scene.Bounds(id);
         float targetX = old.x + dx;
         for (const auto& [other, collider] : scene.colliders) {
-            if (!scene.colliders.count(id) || other == id || (scene.bodies.count(other) && scene.bodies.at(other).type != BodyType::Static)) continue;
+            if (!scene.colliders.count(id) || scene.colliders.at(id).trigger || collider.trigger || other == id || (scene.bodies.count(other) && scene.bodies.at(other).type != BodyType::Static)) continue;
             Rectangle b = scene.Bounds(other);
             if (old.y >= b.y + b.height || old.y + old.height <= b.y) continue;
             if (dx > 0 && old.x + old.width <= b.x && targetX + old.width >= b.x)
@@ -41,7 +41,7 @@ inline void UpdatePhysics(Registry& scene, float dt, GameInput input) {
         float targetY = old.y + dy;
         body.grounded = false;
         for (const auto& [other, collider] : scene.colliders) {
-            if (!scene.colliders.count(id) || other == id || (scene.bodies.count(other) && scene.bodies.at(other).type != BodyType::Static)) continue;
+            if (!scene.colliders.count(id) || scene.colliders.at(id).trigger || collider.trigger || other == id || (scene.bodies.count(other) && scene.bodies.at(other).type != BodyType::Static)) continue;
             Rectangle b = scene.Bounds(other);
             if (old.x >= b.x + b.width || old.x + old.width <= b.x) continue;
             if (dy >= 0 && old.y + old.height <= b.y && targetY + old.height >= b.y) {

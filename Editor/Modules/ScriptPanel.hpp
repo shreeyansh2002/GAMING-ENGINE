@@ -1,6 +1,7 @@
 #pragma once
 #include "Engine/Scripting/ScriptEngine.hpp"
 #include "imgui.h"
+#include "Editor/Modules/DisplayLayout.hpp"
 namespace Nova::Editor {
 inline void DrawScriptToolbar(ScriptEngine& scripts, bool& open, bool& reload, bool playing) {
     ImGui::SameLine(); if(ImGui::Button("Lua Console"))open=!open;
@@ -11,8 +12,9 @@ inline void DrawScriptToolbar(ScriptEngine& scripts, bool& open, bool& reload, b
 }
 inline void DrawScriptConsole(ScriptEngine& scripts,bool& open) {
     if(!open)return;
-    ImGui::SetNextWindowSize({620,240},ImGuiCond_FirstUseEver);
+    PrepareResponsiveConsole();
     if(ImGui::Begin("Lua Console",&open)) {
+        KeepConsoleOnScreen();
         if(ImGui::Button("Clear log"))scripts.ClearLogs();
         ImGui::BeginChild("LuaLog",{0,0},ImGuiChildFlags_Borders);
         const bool follow=ImGui::GetScrollY()>=ImGui::GetScrollMaxY()-1;

@@ -1,5 +1,6 @@
 #include "raylib.h"
 #include "imgui.h"
+#include "imgui_internal.h"
 #include "rlImGui.h"
 #include "Editor/Modules/PluginManager.hpp"
 #include "Editor/Modules/AssetContextMenu.hpp"
@@ -10,7 +11,10 @@
 #include "Engine/Scene/Project.hpp"
 #include "Engine/Rendering/TextureLayout.hpp"
 #include "Editor/Modules/AssetAttachment.hpp"
+#include "Editor/Modules/DisplayLayout.hpp"
 #include "Engine/Scripting/ScriptEngine.hpp"
+#include "Engine/Rendering/CameraSystem.hpp"
+#include "Editor/Modules/ReviewInspector.hpp"
 #include "Editor/Modules/ScriptPanel.hpp"
 #include <algorithm>
 #include <cmath>
@@ -223,6 +227,16 @@ static int AssetPayload() {
     }
     return id;
 }
+static int CanvasAssetPayload(const ViewRect& view) {
+    int id=0;
+    if (ImGui::BeginDragDropTargetCustom(ImRect(view.min,view.max),ImGui::GetID("NovaCanvasAssetTarget"))) {
+        if(const ImGuiPayload* p=ImGui::AcceptDragDropPayload("NOVA_PNG")) {
+            if(p->IsDelivery() && p->DataSize==static_cast<int>(sizeof(id)))std::memcpy(&id,p->Data,sizeof(id));
+        }
+        ImGui::EndDragDropTarget();
+    }
+    return id;
+}
 static void EditColor(const char* label, Color& tint) {
     float c[4] = {tint.r/255.0f, tint.g/255.0f, tint.b/255.0f, tint.a/255.0f};
     if (ImGui::ColorEdit4(label, c)) {
@@ -256,6 +270,7 @@ static void DrawInspector(Registry& scene, Entity selected, const AssetLibrary& 
                 scene.controllers[selected]={}; scene.bodies[selected].type=BodyType::Dynamic;
             }
             if (!scene.scripts.count(selected) && ImGui::Selectable("Script attachment")) scene.scripts[selected]={};
+            Nova::Editor::AddCameraOption(scene,selected);
             ImGui::EndCombo();
         }
         if (scene.sprites.count(selected)) {
@@ -359,8 +374,10 @@ static void DrawInspector(Registry& scene, Entity selected, const AssetLibrary& 
         }
         if (ImGui::Button("Remove Sprite Renderer",{-1,0})) scene.sprites.erase(selected);
         }
+        Nova::Editor::DrawCameraInspector(scene,selected);
         if (scene.colliders.count(selected)) {
             if(ImGui::CollapsingHeader("Box Collider 2D",ImGuiTreeNodeFlags_DefaultOpen)) {
+                ImGui::Checkbox("Trigger (no physical blocking)",&scene.colliders.at(selected).trigger);
                 ImGui::TextWrapped("Uses Transform width and height. Collider without a body acts as a static obstacle.");
                 if(ImGui::Button("Remove Box Collider",{-1,0})) scene.colliders.erase(selected);
             }
@@ -452,6 +469,7 @@ int main() {
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(1440, 850, "Nova2D Engine - Visual Editor v0.3");
     SetWindowMinSize(1080, 690); SetExitKey(KEY_NULL); SetTargetFPS(60);
+    MaximizeWindow();
     rlImGuiSetup(true);
     ImGuiStyle& style = ImGui::GetStyle();
     style.WindowRounding = 4; style.ChildRounding = 4; style.FrameRounding = 4;
@@ -482,6 +500,7 @@ int main() {
     Vector2 dragStart{}, positionStart{}, sizeStart{};
     float accumulator = 0;
     constexpr float fixedStep = 1.0f/60.0f;
+    Nova::Editor::DisplayLayout displayLayout;
     ViewRect previousView, previousInspector;
     std::map<Entity,ViewRect> previousHierarchy;
     int chosenAsset=0;
@@ -529,6 +548,9 @@ int main() {
         } catch(const std::exception& ex) {status=std::string("Scene operation failed: ")+ex.what();}
     };
     while (!WindowShouldClose()) {
+        if(displayLayout.BeginFrame(manager)) {
+            previousView={}; previousInspector={}; previousHierarchy.clear(); drag=Drag::None;
+        }
         if(manager) {
             // Return to menu only after the previous rendered frame has finished.
             // Release the old project's loaded state before allowing rename/delete.
@@ -544,6 +566,7 @@ int main() {
             BeginDrawing();ClearBackground(BLACK);rlImGuiBegin();
             ImGui::SetNextWindowPos({0,0});ImGui::SetNextWindowSize({static_cast<float>(GetScreenWidth()),static_cast<float>(GetScreenHeight())});
             ImGui::Begin("Project Manager",nullptr,ImGuiWindowFlags_NoTitleBar|ImGuiWindowFlags_NoResize|ImGuiWindowFlags_NoMove|ImGuiWindowFlags_NoSavedSettings);
+            displayLayout.DrawMenuButton();
             dashboard.Draw(projectsRoot, requested, create, status);
             ImGui::End();
             Nova::Editor::DrawPluginManager(root / "Plugins", IsKeyPressed(KEY_F8));
@@ -591,6 +614,7 @@ int main() {
             ImVec2 mouse{nativeMouse.x,nativeMouse.y};
             bool inside = previousView.Contains(mouse);
             Vector2 worldMouse = inside ? previousView.World(mouse) : Vector2{};
+            if(inside)worldMouse=GetScreenToWorld2D(worldMouse,MakeGameCamera(scene,WORLD_WIDTH,WORLD_HEIGHT));
             auto scriptInput = CaptureScriptInput(worldMouse, inside && !scriptConsoleOpen,
                 !ImGui::GetIO().WantTextInput);
             if (scriptReload) { scriptReload=false; scriptRuntime.Start(scene,projectRoot,scriptInput); }
@@ -606,6 +630,7 @@ int main() {
             accumulator += dt;
             while (accumulator >= fixedStep) {
                 UpdatePhysics(scene, fixedStep, {direction, jumpRequested});
+                scriptRuntime.AfterPhysics(scene);
                 jumpRequested = false; accumulator -= fixedStep;
             }
             for (auto& [id, body] : scene.bodies) {
@@ -618,7 +643,10 @@ int main() {
             UpdateAnimations(scene, library, dt, true);
         } else if (!playing && previewAnimations) UpdateAnimations(scene, library, dt, false);
         BeginTextureMode(viewport);
+        if(playing) BeginMode2D(MakeGameCamera(scene,WORLD_WIDTH,WORLD_HEIGHT));
         RenderScene(scene, library, background, grid, !playing, selected);
+        if(playing){EndMode2D();scriptRuntime.DrawHUD();}
+        if(playing)scriptRuntime.UpdateAudio(paused);
         EndTextureMode();
         BeginDrawing(); ClearBackground(BLACK); rlImGuiBegin();
         ImGui::SetNextWindowPos({0,0});
@@ -642,6 +670,7 @@ int main() {
             ImGui::EndPopup();
         }
         ImGui::SameLine();
+        ImGui::SetNextItemWidth(std::min(320.0f,std::max(110.0f,ImGui::GetContentRegionAvail().x-95.0f)));
         if(ImGui::BeginCombo("Open scene",sceneName.c_str())) {
             for(const auto& name:ListNames(projectRoot/"Scenes",false))
                 if(ImGui::Selectable(name.c_str(),name==sceneName)) switchScene(name,false);
@@ -662,9 +691,13 @@ int main() {
         if (ImGui::Button("Stop", {66,28})) { scriptRuntime.Stop(); scriptReload=false; scene = original; playing = paused = false; accumulator = 0; jumpRequested = false; drag = Drag::None; }
         ImGui::EndDisabled(); ImGui::SameLine(); ImGui::Text("%s | %d FPS", playing ? (paused ? "PAUSED" : "PLAY MODE") : "EDIT MODE", GetFPS());
         Nova::Editor::DrawScriptToolbar(scriptRuntime,scriptConsoleOpen,scriptReload,playing);
+        displayLayout.DrawToolbar();
         ImGui::Separator();
-        float top = std::max(100.0f, ImGui::GetContentRegionAvail().y - 185.0f - style.ItemSpacing.y);
-        ImGui::BeginChild("Hierarchy", {205,top}, ImGuiChildFlags_Borders);
+        const ImVec2 layoutArea=ImGui::GetContentRegionAvail();
+        const auto panels=Nova::Editor::ComputeDisplayPanels(layoutArea.x,layoutArea.y,style.ItemSpacing.y,displayLayout.Focus());
+        float top=panels.sceneHeight;
+        if(!displayLayout.Focus()) {
+        ImGui::BeginChild("Hierarchy", {panels.hierarchy,top}, ImGuiChildFlags_Borders);
         ImGui::TextUnformatted("SCENE HIERARCHY"); ImGui::Separator(); ImGui::BeginDisabled(playing);
         if (ImGui::Button("+ Empty Object", {-1,26})) selected=scene.CreateEmpty("Empty Object",{350,150});
         if (ImGui::Button("+ Sprite Object", {-1,26})) selected = scene.Create("New Object", {350,150}, {50,50}, ORANGE);
@@ -692,7 +725,8 @@ int main() {
         if (ImGui::Button("Delete selected", {-1,26})) { scene.Destroy(selected); selected = 0; drag = Drag::None; }
         ImGui::EndDisabled(); ImGui::Text("Entities: %d", static_cast<int>(scene.names.size()));
         ImGui::EndChild(); ImGui::SameLine();
-        float center = std::max(100.0f, ImGui::GetContentRegionAvail().x - 300.0f - style.ItemSpacing.x);
+        } else previousHierarchy.clear();
+        float center = displayLayout.Focus()?0.0f:std::max(1.0f, ImGui::GetContentRegionAvail().x - panels.inspector - style.ItemSpacing.x);
         ImGui::BeginChild("Scene", {center,top}, ImGuiChildFlags_Borders);
         ImGui::TextUnformatted(playing ? "GAME VIEW" : "SCENE VIEW");
         if (playing) ImGui::TextDisabled("A/D or arrows: move | SPACE: jump/flap");
@@ -703,7 +737,7 @@ int main() {
         ViewRect view;
         ImVec2 avail = ImGui::GetContentRegionAvail();
         if (avail.x > 10 && avail.y > 10) {
-            rlImGuiImageRenderTextureFit(&viewport, false);
+            Nova::Editor::DrawCenteredGameTexture(viewport);
             view = {ImGui::GetItemRectMin(), ImGui::GetItemRectMax()};
             if (!playing && view.Valid()) {
                 ImVec2 mouse = ImGui::GetIO().MousePos;
@@ -727,8 +761,8 @@ int main() {
                         dl->PopClipRect();
                     }
                 }
-                if (int asset=AssetPayload()) {Entity target=DropSprite(scene,asset,p,library,forceNewSprite,selected,status);if(target) selected=target;drag=Drag::None;}
-                if (hovered && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
+                if (int asset=CanvasAssetPayload(view)) {Entity target=DropSprite(scene,asset,p,library,forceNewSprite,selected,status);if(target) selected=target;drag=Drag::None;}
+                if (hovered && !ImGui::GetDragDropPayload() && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
                     drag = Drag::None;
                     if (scene.Exists(selected)) {
                         Rectangle r = scene.Bounds(selected);
@@ -753,13 +787,17 @@ int main() {
             }
         }
         previousView = view;
-        ImGui::EndChild(); ImGui::SameLine();
-        ImGui::BeginChild("Inspector", {300,top}, ImGuiChildFlags_Borders);
+        ImGui::EndChild();
+        if(!displayLayout.Focus()) {
+        ImGui::SameLine();
+        ImGui::BeginChild("Inspector", {panels.inspector,top}, ImGuiChildFlags_Borders);
+        ImGui::PushItemWidth(std::max(90.0f,ImGui::GetContentRegionAvail().x*0.53f));
         DrawInspector(scene,selected,library,background,playing,chosenAsset,status,projectRoot);
+        ImGui::PopItemWidth();
         ImGui::EndChild();
         previousInspector={ImGui::GetItemRectMin(),ImGui::GetItemRectMax()};
         // Asset panel. Thumbnails are stable map entries until the render is complete.
-        ImGui::BeginChild("Assets", {0,185}, ImGuiChildFlags_Borders);
+        ImGui::BeginChild("Assets", {0,panels.assets}, ImGuiChildFlags_Borders);
         ImGui::TextUnformatted("ASSET BROWSER | PNG & SPRITE SHEETS"); ImGui::SameLine();
         ImGui::BeginDisabled(playing);
         ImGui::SetNextItemWidth(260);
@@ -793,6 +831,7 @@ int main() {
             ImGui::EndGroup(); assetContext.DrawThumbnail(root / "Plugins", id, asset, playing, chosenAsset); ImGui::PopID(); ImGui::SameLine();
         }
         ImGui::EndDisabled(); ImGui::EndChild(); ImGui::EndChild();
+        } else previousInspector={};
         assetContext.DrawConfirmation(library, playing || manager);
         Nova::Editor::DrawScriptConsole(scriptRuntime,scriptConsoleOpen);
         if (pendingTemplate >= 0 && !ImGui::IsPopupOpen("Replace scene?")) ImGui::OpenPopup("Replace scene?");

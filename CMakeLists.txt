@@ -90,3 +90,9 @@ add_executable(Nova2D_TextureTests Tests/TextureTests.cpp)
 target_include_directories(Nova2D_TextureTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(Nova2D_TextureTests PRIVATE raylib nlohmann_json::nlohmann_json)
 add_test(NAME Nova2D_TextureTests COMMAND Nova2D_TextureTests)
+
+# Synopsis review tests - permanent build only.
+add_executable(Nova2D_ReviewTests Tests/ReviewTests.cpp)
+target_include_directories(Nova2D_ReviewTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(Nova2D_ReviewTests PRIVATE NovaScripting nlohmann_json::nlohmann_json)
+add_test(NAME Nova2D_ReviewTests COMMAND Nova2D_ReviewTests)

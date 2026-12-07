@@ -42,7 +42,8 @@ struct Rigidbody {
     bool grounded = false;
 };
 enum class ControlMode { Platformer, Flappy };
-struct BoxCollider {};
+struct BoxCollider { bool trigger=false; };
+struct CameraComponent { bool enabled=true; float zoom=1, rotation=0; Vector2 offset{}; Entity follow=0; bool followY=true; };
 struct ScriptComponent { std::string file; bool enabled = true; };
 struct Controller {
     ControlMode mode = ControlMode::Platformer;
@@ -59,6 +60,7 @@ public:
     std::map<Entity, Controller> controllers;
     std::map<Entity, BoxCollider> colliders;
     std::map<Entity, ScriptComponent> scripts;
+    std::map<Entity, CameraComponent> cameras;
     Entity Create(const std::string& name, Vector2 position, Vector2 size, Color color) {
         return Restore(nextId, name, position, size, color);
     }
@@ -83,12 +85,14 @@ public:
         if(controllers.count(id)) controllers[copy]=controllers.at(id);
         if(colliders.count(id)) colliders[copy]=colliders.at(id);
         if(scripts.count(id)) scripts[copy]=scripts.at(id);
+        if(cameras.count(id)) cameras[copy]=cameras.at(id);
         return copy;
     }
     bool Exists(Entity id) const { return names.count(id) != 0; }
     void Destroy(Entity id) {
         names.erase(id); transforms.erase(id); sprites.erase(id);
-        bodies.erase(id); controllers.erase(id); colliders.erase(id); scripts.erase(id);
+        bodies.erase(id); controllers.erase(id); colliders.erase(id); scripts.erase(id); cameras.erase(id);
+        for(auto& [other,camera]:cameras) if(camera.follow==id) camera.follow=0;
     }
     Rectangle Bounds(Entity id) const {
         const auto& t = transforms.at(id);

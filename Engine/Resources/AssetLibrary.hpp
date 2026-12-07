@@ -3,6 +3,10 @@
 #include <algorithm>
 #include <cctype>
 #include <filesystem>
+#include <fstream>
+#include <vector>
+#include <iterator>
+#include <stdexcept>
 #include <map>
 #include <string>
 #include <system_error>
@@ -26,7 +30,19 @@ class AssetLibrary {
             ec.clear();
             if (fs::equivalent(asset.path, path, ec) && !ec) return id;
         }
-        Texture2D tex = LoadTexture(path.u8string().c_str());
+        // Read with filesystem::path (wide native path on Windows), then decode PNG bytes.
+        Texture2D tex{};
+        try {
+            auto count=fs::file_size(path);
+            if(count<8 || count>128u*1024u*1024u) throw std::runtime_error("PNG file is empty or too large");
+            std::vector<unsigned char> bytes(static_cast<size_t>(count));
+            std::ifstream input(path,std::ios::binary);
+            if(!input.read(reinterpret_cast<char*>(bytes.data()),static_cast<std::streamsize>(bytes.size())))throw std::runtime_error("Cannot read PNG bytes");
+            const unsigned char sig[]={137,80,78,71,13,10,26,10};
+            if(!std::equal(std::begin(sig),std::end(sig),bytes.begin()))throw std::runtime_error("File is not a real PNG");
+            Image image=LoadImageFromMemory(".png",bytes.data(),static_cast<int>(bytes.size()));
+            if(image.data){tex=LoadTextureFromImage(image);UnloadImage(image);}
+        } catch(const std::exception& ex){status="Could not read PNG: "+path.filename().u8string()+" ("+ex.what()+")";return 0;}
         if (!tex.id || tex.width < 1 || tex.height < 1) {
             status = "Could not load PNG: " + path.filename().u8string();
             return 0;

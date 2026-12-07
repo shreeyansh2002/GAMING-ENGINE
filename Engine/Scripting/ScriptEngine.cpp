@@ -1,4 +1,6 @@
 #include "Engine/Scripting/ScriptEngine.hpp"
+#include "Engine/Physics/CollisionEvents.hpp"
+#include "Engine/Audio/AudioSystem.hpp"
 extern "C" {
 #include <lua.h>
 #include <lauxlib.h>
@@ -51,6 +53,9 @@ struct State {
     Entity id = 0;
     ScriptInput input{};
     std::vector<std::string>* logs = nullptr;
+    std::map<std::string,int> actions;
+    AudioSystem* audio=nullptr;
+    std::array<std::string,4>* hud=nullptr;
     std::string label;
     std::size_t allocated = 0;
     bool running = false;
@@ -118,6 +123,8 @@ int Print(lua_State* L) {
     lua_settop(L,n); return 0;
 }
 void Bind(lua_State* L, State& s, const char* name, lua_CFunction f) {lua_pushlightuserdata(L,&s);lua_pushcclosure(L,f,1);lua_setfield(L,-2,name);}
+bool Protected(State& s,int args);
+#include "Engine/Scripting/ReviewBindings.hpp"
 void RemoveGlobal(lua_State* L,const char* n){lua_pushnil(L);lua_setglobal(L,n);}
 void OpenLib(lua_State* L,const char* n,lua_CFunction f){luaL_requiref(L,n,f,1);lua_pop(L,1);}
 // Keep this small API intended for locally authored scripts, not a security sandbox.
@@ -135,7 +142,7 @@ int Setup(lua_State* L) {
     Bind(L,s,"is_mouse_over",MouseOver);Bind(L,s,"set_rotation",SetRotation);
     lua_setglobal(L,"entity");lua_newtable(L);
     Bind(L,s,"is_down",IsDown);Bind(L,s,"is_pressed",IsPressed);Bind(L,s,"mouse_down",MouseDown);
-    Bind(L,s,"mouse_pressed",MousePressed);Bind(L,s,"mouse_position",MousePosition);lua_setglobal(L,"input");return 0;
+    Bind(L,s,"mouse_pressed",MousePressed);Bind(L,s,"mouse_position",MousePosition);lua_setglobal(L,"input");BindReview(L,s);return 0;
 }
 void InstructionLimit(lua_State* L, lua_Debug*) {luaL_error(L,"script instruction limit exceeded (possible infinite loop)");}
 void Error(State& s) {const char* e=lua_tostring(s.L,-1);Append(*s.logs,s.label+": "+(e?e:"Lua error"));lua_settop(s.L,0);s.running=false;}
@@ -172,15 +179,15 @@ std::string ReadScript(const fs::path& project,const std::string& file) {
     return text;
 }
 }
-struct ScriptEngine::Impl {std::vector<std::string> logs;std::vector<std::unique_ptr<State>> states;};
+struct ScriptEngine::Impl {std::vector<std::string> logs; AudioSystem audio; CollisionEvents contacts; std::array<std::string,4> hud{};std::vector<std::unique_ptr<State>> states;};
 ScriptEngine::ScriptEngine():impl(std::make_unique<Impl>()){}
 ScriptEngine::~ScriptEngine()=default;
-void ScriptEngine::Stop(){impl->states.clear();}
+void ScriptEngine::Stop(){impl->states.clear();impl->audio.Clear();impl->contacts.Reset();impl->hud={};}
 void ScriptEngine::Start(Registry& scene,const fs::path& project,const ScriptInput& input){
-    Stop();
+    Stop();impl->audio.SetProject(project);
     for(const auto& [id,component]:scene.scripts){
         if(!component.enabled||component.file.empty()||!scene.Exists(id))continue;
-        auto s=std::make_unique<State>();s->id=id;s->scene=&scene;s->input=input;s->logs=&impl->logs;s->label=scene.names.at(id)+" ["+component.file+"]";
+        auto s=std::make_unique<State>();s->id=id;s->scene=&scene;s->input=input;s->logs=&impl->logs;s->audio=&impl->audio;s->hud=&impl->hud;s->label=scene.names.at(id)+" ["+component.file+"]";
         try {
             auto code=ReadScript(project,component.file);
             s->L=lua_newstate(Allocate,s.get());if(!s->L)throw std::runtime_error("cannot allocate Lua state");
@@ -196,14 +203,33 @@ void ScriptEngine::Start(Registry& scene,const fs::path& project,const ScriptInp
     Append(impl->logs,"Lua: "+std::to_string(ActiveCount())+" active script(s)");
 }
 void ScriptEngine::Update(float dt,const ScriptInput& input){for(auto& s:impl->states){if(!s->running)continue;s->input=input;Callback(*s,"on_update",dt,true);}}
+void ScriptEngine::AfterPhysics(Registry& scene){
+    auto events=impl->contacts.Step(scene);
+    for(auto e:events){
+        const char* fn=e.phase==ContactEvent::Enter?"on_collision_enter":e.phase==ContactEvent::Stay?"on_collision_stay":"on_collision_exit";
+        for(auto& s:impl->states){
+            Entity other=s->id==e.a?e.b:s->id==e.b?e.a:0;
+            if(other&&scene.Exists(other)&&scene.Exists(s->id))ContactCallback(*s,fn,other,scene.names.at(other));
+        }
+    }
+}
+void ScriptEngine::UpdateAudio(bool paused){impl->audio.Update(paused);}
+const std::array<std::string,4>& ScriptEngine::HUD()const{return impl->hud;}
+void ScriptEngine::DrawHUD()const{
+    int y=12;
+    for(const auto& line:impl->hud)if(!line.empty()){
+        DrawRectangle(12,y,std::min(936,MeasureText(line.c_str(),20)+20),28,Color{20,30,42,220});
+        DrawText(line.c_str(),22,y+4,20,RAYWHITE);y+=32;
+    }
+}
 std::size_t ScriptEngine::ActiveCount()const{std::size_t n=0;for(auto& s:impl->states)if(s->running)++n;return n;}
 const std::vector<std::string>& ScriptEngine::Logs()const{return impl->logs;}
 void ScriptEngine::ClearLogs(){impl->logs.clear();}
 ScriptInput CaptureScriptInput(Vector2 mouse,bool inView,bool accept){
     ScriptInput result;result.mouse=mouse;if(!accept||!IsWindowFocused())return result;
     result.mouseInView=inView;
-    for(auto& k:keys){result.down[k.key]=IsKeyDown(k.key);result.pressed[k.key]=IsKeyPressed(k.key);}
-    for(int b=0;b<3;++b){result.mouseDown[b]=IsMouseButtonDown(b);result.mousePressed[b]=IsMouseButtonPressed(b);}
+    for(auto& k:keys){result.down[k.key]=IsKeyDown(k.key);result.pressed[k.key]=IsKeyPressed(k.key);result.released[k.key]=IsKeyReleased(k.key);}
+    for(int b=0;b<3;++b){result.mouseDown[b]=IsMouseButtonDown(b);result.mousePressed[b]=IsMouseButtonPressed(b);result.mouseReleased[b]=IsMouseButtonReleased(b);}
     return result;
 }
 }

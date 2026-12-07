@@ -93,7 +93,8 @@ inline Json Serialize(const Registry& scene,const AssetLibrary& lib,Color backgr
               {"sequence",seq},{"useSequence",s.useSequence},{"loop",s.loop}};
         }
         if(scene.bodies.count(id)) {auto b=scene.bodies.at(id); e["rigidbody"]={{"type",static_cast<int>(b.type)},{"gravity",b.gravity},{"velocity",Vec(b.velocity)}};}
-        if(scene.colliders.count(id)) e["boxCollider"]=true;
+        if(scene.colliders.count(id)) {e["boxCollider"]=true; if(scene.colliders.at(id).trigger)e["trigger"]=true;}
+        if(scene.cameras.count(id)){const auto& c=scene.cameras.at(id);e["camera2d"]={{"enabled",c.enabled},{"zoom",c.zoom},{"rotation",c.rotation},{"offset",Vec(c.offset)},{"follow",c.follow},{"followY",c.followY}};}
         if(scene.controllers.count(id)) {auto c=scene.controllers.at(id); e["controller"]={{"mode",static_cast<int>(c.mode)},{"speed",c.speed},{"jump",c.jump},{"autoSpeed",c.autoSpeed}};}
         if(scene.scripts.count(id)) {auto s=scene.scripts.at(id); if(!ValidScript(s.file)) throw std::runtime_error("Invalid script filename: "+s.file); e["script"]={{"file",s.file},{"enabled",s.enabled}};}
         entities.push_back(std::move(e));
@@ -124,7 +125,8 @@ inline void Deserialize(const Json& doc,const AssetLibrary& lib,Registry& output
             for(const auto& frame:seq) {int aid=AssetId(lib,frame.get<std::string>());if(!aid) throw std::runtime_error("Empty frame asset.");s.sequence.push_back(aid);}
         }
         if(e.contains("rigidbody")) {const auto& j=e.at("rigidbody"); auto& b=next.bodies[id]; b.type=static_cast<BodyType>(Int(j.at("type"),0,1)); b.gravity=Number(j.at("gravity"),-5000,5000); b.velocity=ReadVec(j.at("velocity"),-5000,5000);}
-        if(e.value("boxCollider",false)) next.colliders[id]={};
+        if(e.value("boxCollider",false)) next.colliders[id]={e.value("trigger",false)};
+        if(e.contains("camera2d")){const auto& j=e.at("camera2d");auto& c=next.cameras[id];c.enabled=j.at("enabled").get<bool>();c.zoom=Number(j.at("zoom"),.1f,8);c.rotation=Number(j.at("rotation"),-360,360);c.offset=ReadVec(j.at("offset"),-10000,10000);c.follow=static_cast<Entity>(Int(j.at("follow"),0,100000000));c.followY=j.value("followY",true);}
         if(e.contains("controller")) {const auto& j=e.at("controller"); auto& c=next.controllers[id]; c.mode=static_cast<ControlMode>(Int(j.at("mode"),0,1)); c.speed=Number(j.at("speed"),0,1000); c.jump=Number(j.at("jump"),0,1500); c.autoSpeed=Number(j.at("autoSpeed"),-500,500);}
         if(e.contains("script")) {const auto& j=e.at("script");auto file=j.at("file").get<std::string>();if(!ValidScript(file))throw std::runtime_error("Invalid script filename.");next.scripts[id]={file,j.at("enabled").get<bool>()};}
     }

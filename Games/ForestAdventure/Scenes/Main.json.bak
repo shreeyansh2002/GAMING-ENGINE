@@ -25,35 +25,7 @@
       "size": [
         960.0,
         60.0
-      ],
-      "sprite": {
-        "animation": 0,
-        "columns": 1,
-        "firstFrame": 0,
-        "flipWithDirection": false,
-        "fps": 8.0,
-        "frames": 1,
-        "layer": 0,
-        "loop": true,
-        "preserveAspect": false,
-        "rotation": 0.0,
-        "rows": 1,
-        "sequence": [],
-        "texture": "",
-        "tiltWithFlight": false,
-        "tint": [
-          85,
-          145,
-          100,
-          255
-        ],
-        "useSequence": false,
-        "visualOffset": [
-          0.0,
-          0.0
-        ],
-        "visualScale": 1.0
-      }
+      ]
     },
     {
       "boxCollider": true,
@@ -94,6 +66,58 @@
           85,
           145,
           100,
+          255
+        ],
+        "useSequence": false,
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
+      }
+    },
+    {
+      "id": 5,
+      "name": "Empty Object",
+      "position": [
+        350.0,
+        150.0
+      ],
+      "size": [
+        40.0,
+        40.0
+      ]
+    },
+    {
+      "id": 6,
+      "name": "New Object",
+      "position": [
+        350.0,
+        150.0
+      ],
+      "size": [
+        50.0,
+        50.0
+      ],
+      "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 0,
+        "loop": true,
+        "preserveAspect": true,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
+        "texture": "",
+        "tiltWithFlight": false,
+        "tint": [
+          255,
+          161,
+          0,
           255
         ],
         "useSequence": false,
