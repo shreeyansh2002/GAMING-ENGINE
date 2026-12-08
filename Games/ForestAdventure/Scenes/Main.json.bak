@@ -61,6 +61,7 @@
         "rows": 1,
         "sequence": [],
         "texture": "",
+        "textureMode": 0,
         "tiltWithFlight": false,
         "tint": [
           85,
@@ -113,6 +114,7 @@
         "rows": 1,
         "sequence": [],
         "texture": "",
+        "textureMode": 0,
         "tiltWithFlight": false,
         "tint": [
           255,

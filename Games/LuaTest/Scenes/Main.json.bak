@@ -50,6 +50,7 @@
         "rows": 1,
         "sequence": [],
         "texture": "",
+        "textureMode": 0,
         "tiltWithFlight": false,
         "tint": [
           102,
@@ -99,6 +100,7 @@
         "rows": 1,
         "sequence": [],
         "texture": "",
+        "textureMode": 0,
         "tiltWithFlight": false,
         "tint": [
           85,
@@ -118,8 +120,8 @@
       "id": 11,
       "name": "Background",
       "position": [
-        2.70166015625,
-        0.0
+        11.490081787109375,
+        10.74139404296875
       ],
       "size": [
         960.0,
@@ -139,6 +141,7 @@
         "rows": 1,
         "sequence": [],
         "texture": "",
+        "textureMode": 0,
         "tiltWithFlight": false,
         "tint": [
           50,
@@ -179,6 +182,7 @@
         "rows": 1,
         "sequence": [],
         "texture": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_5.png",
+        "textureMode": 0,
         "tiltWithFlight": false,
         "tint": [
           255,
@@ -219,6 +223,7 @@
         "rows": 1,
         "sequence": [],
         "texture": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_2.png",
+        "textureMode": 0,
         "tiltWithFlight": false,
         "tint": [
           255,
@@ -259,6 +264,7 @@
         "rows": 1,
         "sequence": [],
         "texture": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_3.png",
+        "textureMode": 0,
         "tiltWithFlight": false,
         "tint": [
           255,
@@ -299,6 +305,7 @@
         "rows": 1,
         "sequence": [],
         "texture": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_4.png",
+        "textureMode": 0,
         "tiltWithFlight": false,
         "tint": [
           255,
@@ -318,8 +325,8 @@
       "id": 18,
       "name": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_5",
       "position": [
-        350.3189392089844,
-        358.2000427246094
+        504.6046447753906,
+        286.9161071777344
       ],
       "size": [
         160.00001525878906,
@@ -339,6 +346,7 @@
         "rows": 1,
         "sequence": [],
         "texture": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_5.png",
+        "textureMode": 0,
         "tiltWithFlight": false,
         "tint": [
           255,
@@ -388,6 +396,7 @@
         "rows": 1,
         "sequence": [],
         "texture": "",
+        "textureMode": 0,
         "tiltWithFlight": false,
         "tint": [
           85,

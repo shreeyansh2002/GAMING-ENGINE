@@ -1,6 +1,4 @@
 {
-  "format": "nova2d-scene",
-  "version": 1,
   "background": [
     74,
     130,
@@ -12,579 +10,674 @@
       "id": 1,
       "name": "Landscape",
       "position": [
-        -450,
-        0
+        -1189.204345703125,
+        -74.21340942382813
       ],
       "size": [
-        1860,
-        540
+        2343.363525390625,
+        649.3671875
       ],
       "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": -100,
+        "loop": true,
+        "preserveAspect": false,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
         "texture": "sky.png",
+        "textureMode": 4,
+        "tiltWithFlight": false,
         "tint": [
           255,
           255,
           255,
           255
         ],
-        "layer": -100,
-        "columns": 1,
-        "rows": 1,
-        "frames": 1,
-        "firstFrame": 0,
-        "fps": 8,
-        "animation": 0,
-        "flipWithDirection": false,
-        "preserveAspect": false,
-        "textureMode": 1,
-        "visualScale": 1,
-        "visualOffset": [
-          0,
-          0
-        ],
-        "rotation": 0,
-        "tiltWithFlight": false,
-        "sequence": [],
         "useSequence": false,
-        "loop": true
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
       }
     },
     {
+      "boxCollider": true,
       "id": 2,
       "name": "Ground left",
       "position": [
-        0,
-        472
+        -1.952972412109375,
+        473.9529724121094
       ],
+      "rigidbody": {
+        "gravity": 980.0,
+        "type": 0,
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
       "size": [
-        455,
-        68
+        455.0,
+        68.0
       ],
       "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 0,
+        "loop": true,
+        "preserveAspect": false,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
         "texture": "ground.png",
+        "textureMode": 4,
+        "tiltWithFlight": false,
         "tint": [
           255,
           255,
           255,
           255
         ],
-        "layer": 0,
-        "columns": 1,
-        "rows": 1,
-        "frames": 1,
-        "firstFrame": 0,
-        "fps": 8,
-        "animation": 0,
-        "flipWithDirection": false,
-        "preserveAspect": false,
-        "textureMode": 4,
-        "visualScale": 1,
-        "visualOffset": [
-          0,
-          0
-        ],
-        "rotation": 0,
-        "tiltWithFlight": false,
-        "sequence": [],
         "useSequence": false,
-        "loop": true
-      },
-      "boxCollider": true,
-      "rigidbody": {
-        "type": 0,
-        "gravity": 980,
-        "velocity": [
-          0,
-          0
-        ]
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
       }
     },
     {
+      "boxCollider": true,
       "id": 3,
       "name": "Ground right",
       "position": [
-        560,
-        472
+        575.6238403320313,
+        484.6943359375
       ],
+      "rigidbody": {
+        "gravity": 980.0,
+        "type": 0,
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
       "size": [
-        400,
-        68
+        400.0,
+        68.0
       ],
       "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 0,
+        "loop": true,
+        "preserveAspect": false,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
         "texture": "ground.png",
+        "textureMode": 4,
+        "tiltWithFlight": false,
         "tint": [
           255,
           255,
           255,
           255
         ],
-        "layer": 0,
-        "columns": 1,
-        "rows": 1,
-        "frames": 1,
-        "firstFrame": 0,
-        "fps": 8,
-        "animation": 0,
-        "flipWithDirection": false,
-        "preserveAspect": false,
-        "textureMode": 4,
-        "visualScale": 1,
-        "visualOffset": [
-          0,
-          0
-        ],
-        "rotation": 0,
-        "tiltWithFlight": false,
-        "sequence": [],
         "useSequence": false,
-        "loop": true
-      },
-      "boxCollider": true,
-      "rigidbody": {
-        "type": 0,
-        "gravity": 980,
-        "velocity": [
-          0,
-          0
-        ]
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
       }
     },
     {
+      "boxCollider": true,
       "id": 4,
       "name": "Step 1",
       "position": [
-        190,
-        395
+        190.0,
+        395.0
       ],
+      "rigidbody": {
+        "gravity": 980.0,
+        "type": 0,
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
       "size": [
-        140,
-        28
+        140.0,
+        28.0
       ],
       "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 0,
+        "loop": true,
+        "preserveAspect": false,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
         "texture": "ground.png",
+        "textureMode": 4,
+        "tiltWithFlight": false,
         "tint": [
           255,
           255,
           255,
           255
         ],
-        "layer": 0,
-        "columns": 1,
-        "rows": 1,
-        "frames": 1,
-        "firstFrame": 0,
-        "fps": 8,
-        "animation": 0,
-        "flipWithDirection": false,
-        "preserveAspect": false,
-        "textureMode": 4,
-        "visualScale": 1,
-        "visualOffset": [
-          0,
-          0
-        ],
-        "rotation": 0,
-        "tiltWithFlight": false,
-        "sequence": [],
         "useSequence": false,
-        "loop": true
-      },
-      "boxCollider": true,
-      "rigidbody": {
-        "type": 0,
-        "gravity": 980,
-        "velocity": [
-          0,
-          0
-        ]
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
       }
     },
     {
+      "boxCollider": true,
       "id": 5,
       "name": "Step 2",
       "position": [
-        360,
-        340
+        463.5081787109375,
+        175.94937133789063
       ],
+      "rigidbody": {
+        "gravity": 980.0,
+        "type": 0,
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
       "size": [
-        125,
-        28
+        125.0,
+        28.0
       ],
       "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 0,
+        "loop": true,
+        "preserveAspect": false,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
         "texture": "ground.png",
+        "textureMode": 4,
+        "tiltWithFlight": false,
         "tint": [
           255,
           255,
           255,
           255
         ],
-        "layer": 0,
-        "columns": 1,
-        "rows": 1,
-        "frames": 1,
-        "firstFrame": 0,
-        "fps": 8,
-        "animation": 0,
-        "flipWithDirection": false,
-        "preserveAspect": false,
-        "textureMode": 4,
-        "visualScale": 1,
-        "visualOffset": [
-          0,
-          0
-        ],
-        "rotation": 0,
-        "tiltWithFlight": false,
-        "sequence": [],
         "useSequence": false,
-        "loop": true
-      },
-      "boxCollider": true,
-      "rigidbody": {
-        "type": 0,
-        "gravity": 980,
-        "velocity": [
-          0,
-          0
-        ]
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
       }
     },
     {
+      "boxCollider": true,
       "id": 6,
       "name": "Step 3",
       "position": [
-        570,
-        365
+        570.0,
+        365.0
       ],
+      "rigidbody": {
+        "gravity": 980.0,
+        "type": 0,
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
       "size": [
-        135,
-        28
+        135.0,
+        28.0
       ],
       "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 0,
+        "loop": true,
+        "preserveAspect": false,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
         "texture": "ground.png",
+        "textureMode": 4,
+        "tiltWithFlight": false,
         "tint": [
           255,
           255,
           255,
           255
         ],
-        "layer": 0,
-        "columns": 1,
-        "rows": 1,
-        "frames": 1,
-        "firstFrame": 0,
-        "fps": 8,
-        "animation": 0,
-        "flipWithDirection": false,
-        "preserveAspect": false,
-        "textureMode": 4,
-        "visualScale": 1,
-        "visualOffset": [
-          0,
-          0
-        ],
-        "rotation": 0,
-        "tiltWithFlight": false,
-        "sequence": [],
         "useSequence": false,
-        "loop": true
-      },
-      "boxCollider": true,
-      "rigidbody": {
-        "type": 0,
-        "gravity": 980,
-        "velocity": [
-          0,
-          0
-        ]
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
       }
     },
     {
+      "boxCollider": true,
       "id": 7,
       "name": "Step 4",
       "position": [
-        745,
-        315
+        745.0,
+        315.0
       ],
+      "rigidbody": {
+        "gravity": 980.0,
+        "type": 0,
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
       "size": [
-        125,
-        28
+        125.0,
+        28.0
       ],
       "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 0,
+        "loop": true,
+        "preserveAspect": false,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
         "texture": "ground.png",
+        "textureMode": 4,
+        "tiltWithFlight": false,
         "tint": [
           255,
           255,
           255,
           255
         ],
-        "layer": 0,
-        "columns": 1,
-        "rows": 1,
-        "frames": 1,
-        "firstFrame": 0,
-        "fps": 8,
-        "animation": 0,
-        "flipWithDirection": false,
-        "preserveAspect": false,
-        "textureMode": 4,
-        "visualScale": 1,
-        "visualOffset": [
-          0,
-          0
-        ],
-        "rotation": 0,
-        "tiltWithFlight": false,
-        "sequence": [],
         "useSequence": false,
-        "loop": true
-      },
-      "boxCollider": true,
-      "rigidbody": {
-        "type": 0,
-        "gravity": 980,
-        "velocity": [
-          0,
-          0
-        ]
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
       }
     },
     {
+      "boxCollider": true,
       "id": 8,
       "name": "Coin 1",
       "position": [
-        238,
-        357
+        238.0,
+        357.0
       ],
       "size": [
-        24,
-        24
+        24.0,
+        24.0
       ],
       "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 5,
+        "loop": true,
+        "preserveAspect": true,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
         "texture": "coin.png",
+        "textureMode": 2,
+        "tiltWithFlight": false,
         "tint": [
           255,
           255,
           255,
           255
         ],
-        "layer": 5,
-        "columns": 1,
-        "rows": 1,
-        "frames": 1,
-        "firstFrame": 0,
-        "fps": 8,
-        "animation": 0,
-        "flipWithDirection": false,
-        "preserveAspect": true,
-        "textureMode": 2,
-        "visualScale": 1,
-        "visualOffset": [
-          0,
-          0
-        ],
-        "rotation": 0,
-        "tiltWithFlight": false,
-        "sequence": [],
         "useSequence": false,
-        "loop": true
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
       },
-      "boxCollider": true,
       "trigger": true
     },
     {
+      "boxCollider": true,
       "id": 9,
       "name": "Coin 2",
       "position": [
-        406,
-        302
+        514.390625,
+        107.6781005859375
       ],
       "size": [
-        24,
-        24
+        24.0,
+        24.0
       ],
       "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 5,
+        "loop": true,
+        "preserveAspect": true,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
         "texture": "coin.png",
+        "textureMode": 2,
+        "tiltWithFlight": false,
         "tint": [
           255,
           255,
           255,
           255
         ],
-        "layer": 5,
-        "columns": 1,
-        "rows": 1,
-        "frames": 1,
-        "firstFrame": 0,
-        "fps": 8,
-        "animation": 0,
-        "flipWithDirection": false,
-        "preserveAspect": true,
-        "textureMode": 2,
-        "visualScale": 1,
-        "visualOffset": [
-          0,
-          0
-        ],
-        "rotation": 0,
-        "tiltWithFlight": false,
-        "sequence": [],
         "useSequence": false,
-        "loop": true
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
       },
-      "boxCollider": true,
       "trigger": true
     },
     {
+      "boxCollider": true,
       "id": 10,
       "name": "Coin 3",
       "position": [
-        795,
-        277
+        795.0,
+        277.0
       ],
       "size": [
-        24,
-        24
+        24.0,
+        24.0
       ],
       "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 5,
+        "loop": true,
+        "preserveAspect": true,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
         "texture": "coin.png",
+        "textureMode": 2,
+        "tiltWithFlight": false,
         "tint": [
           255,
           255,
           255,
           255
         ],
-        "layer": 5,
-        "columns": 1,
-        "rows": 1,
-        "frames": 1,
-        "firstFrame": 0,
-        "fps": 8,
-        "animation": 0,
-        "flipWithDirection": false,
-        "preserveAspect": true,
-        "textureMode": 2,
-        "visualScale": 1,
-        "visualOffset": [
-          0,
-          0
-        ],
-        "rotation": 0,
-        "tiltWithFlight": false,
-        "sequence": [],
         "useSequence": false,
-        "loop": true
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
       },
-      "boxCollider": true,
       "trigger": true
     },
     {
+      "boxCollider": true,
       "id": 11,
       "name": "Finish",
       "position": [
-        890,
-        408
+        899.7650756835938,
+        414.8354187011719
       ],
       "size": [
-        44,
-        64
+        39.1175537109375,
+        58.141082763671875
       ],
       "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 3,
+        "loop": true,
+        "preserveAspect": true,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
         "texture": "flag.png",
+        "textureMode": 2,
+        "tiltWithFlight": false,
         "tint": [
           255,
           255,
           255,
           255
         ],
-        "layer": 3,
-        "columns": 1,
-        "rows": 1,
-        "frames": 1,
-        "firstFrame": 0,
-        "fps": 8,
-        "animation": 0,
-        "flipWithDirection": false,
-        "preserveAspect": true,
-        "textureMode": 2,
-        "visualScale": 1,
-        "visualOffset": [
-          0,
-          0
-        ],
-        "rotation": 0,
-        "tiltWithFlight": false,
-        "sequence": [],
         "useSequence": false,
-        "loop": true
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
       },
-      "boxCollider": true,
       "trigger": true
     },
     {
+      "boxCollider": true,
+      "camera2d": {
+        "enabled": true,
+        "follow": 0,
+        "followY": false,
+        "offset": [
+          130.0,
+          0.0
+        ],
+        "rotation": 0.0,
+        "zoom": 1.149999976158142
+      },
       "id": 12,
       "name": "Player",
       "position": [
-        65,
-        402
+        23.010852813720703,
+        409.8119812011719
       ],
+      "rigidbody": {
+        "gravity": 980.0,
+        "type": 1,
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
+      "script": {
+        "enabled": true,
+        "file": "Adventure.lua"
+      },
       "size": [
-        32,
-        48
+        32.0,
+        48.0
       ],
       "sprite": {
+        "animation": 1,
+        "columns": 4,
+        "firstFrame": 0,
+        "flipWithDirection": true,
+        "fps": 9.0,
+        "frames": 4,
+        "layer": 10,
+        "loop": true,
+        "preserveAspect": true,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
         "texture": "hero.png",
+        "textureMode": 2,
+        "tiltWithFlight": false,
         "tint": [
           255,
           255,
           255,
           255
         ],
-        "layer": 10,
-        "columns": 4,
-        "rows": 1,
-        "frames": 4,
-        "firstFrame": 0,
-        "fps": 9,
-        "animation": 1,
-        "flipWithDirection": true,
-        "preserveAspect": true,
-        "textureMode": 2,
-        "visualScale": 1,
-        "visualOffset": [
-          0,
-          0
-        ],
-        "rotation": 0,
-        "tiltWithFlight": false,
-        "sequence": [],
         "useSequence": false,
-        "loop": true
-      },
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
+      }
+    },
+    {
       "boxCollider": true,
+      "id": 13,
+      "name": "Coin 4",
+      "position": [
+        623.2512817382813,
+        325.9058532714844
+      ],
+      "size": [
+        24.0,
+        24.0
+      ],
+      "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 5,
+        "loop": true,
+        "preserveAspect": true,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
+        "texture": "coin.png",
+        "textureMode": 2,
+        "tiltWithFlight": false,
+        "tint": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "useSequence": false,
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
+      },
+      "trigger": true
+    },
+    {
+      "boxCollider": true,
+      "id": 14,
+      "name": "New Platform",
+      "position": [
+        342.1880798339844,
+        174.81007385253906
+      ],
       "rigidbody": {
-        "type": 1,
-        "gravity": 980,
+        "gravity": 980.0,
+        "type": 0,
         "velocity": [
-          0,
-          0
+          0.0,
+          0.0
         ]
       },
-      "script": {
-        "file": "Adventure.lua",
-        "enabled": true
-      },
-      "camera2d": {
-        "enabled": true,
-        "zoom": 1.15,
-        "rotation": 0,
-        "offset": [
-          130,
-          0
+      "size": [
+        122.65829467773438,
+        31.835479736328125
+      ],
+      "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 0,
+        "loop": true,
+        "preserveAspect": false,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
+        "texture": "ground.png",
+        "textureMode": 1,
+        "tiltWithFlight": false,
+        "tint": [
+          255,
+          255,
+          255,
+          255
         ],
-        "follow": 0,
-        "followY": false
+        "useSequence": false,
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
       }
     }
-  ]
+  ],
+  "format": "nova2d-scene",
+  "version": 1
 }
