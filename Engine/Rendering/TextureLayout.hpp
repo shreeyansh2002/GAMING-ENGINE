@@ -2,6 +2,7 @@
 #include "Engine/ECS/Registry.hpp"
 #include <algorithm>
 #include <cmath>
+#include <array>
 
 namespace Nova::Rendering {
 // Legacy scenes retain their original aspect-ratio setting.
@@ -66,5 +67,24 @@ inline void DrawTextureLayout(Texture2D texture, Rectangle source, Rectangle vis
             dst.x=cx+dx*cs-dy*sn; dst.y=cy+dx*sn+dy*cs;
             DrawTexturePro(texture,src,dst,pivot,angle,s.tint);
         });
+}
+inline void DrawRepeatingBackground(Texture2D texture,Rectangle source,Rectangle destination,
+                                    const SpriteRenderer& s,Camera2D camera,float width,float height){
+    // Repeat full selected frame. World-space tile positions are camera-relative;
+    // camera bounds account for zoom and rotation.
+    float left=1e30f,right=-1e30f,top=1e30f,bottom=-1e30f;
+    for(Vector2 corner:std::array<Vector2,4>{{{0,0},{width,0},{0,height},{width,height}}}){
+        auto p=GetScreenToWorld2D(corner,camera);left=std::min(left,p.x);right=std::max(right,p.x);top=std::min(top,p.y);bottom=std::max(bottom,p.y);
+    }
+    float w=std::max(destination.width,(right-left)/64),h=std::max(destination.height,(bottom-top)/64);
+    float x=destination.x+(camera.target.x-width/2)*(1-s.parallax);
+    float y=destination.y+(camera.target.y-height/2)*(1-s.parallax);
+    // Start at or before the visible edge without iterating over old tiles.
+    if(s.repeatX)x=left-std::fmod(std::fmod(left-x,w)+w,w);
+    if(s.repeatY)y=top-std::fmod(std::fmod(top-y,h)+h,h);
+    int nx=s.repeatX?std::clamp(int(std::ceil((right-x)/w)),1,66):1;
+    int ny=s.repeatY?std::clamp(int(std::ceil((bottom-y)/h)),1,66):1;
+    for(int j=0;j<ny;++j)for(int i=0;i<nx;++i)
+        DrawTexturePro(texture,source,{x+i*w,y+j*h,w,h},{0,0},0,s.tint);
 }
 } // namespace Nova::Rendering

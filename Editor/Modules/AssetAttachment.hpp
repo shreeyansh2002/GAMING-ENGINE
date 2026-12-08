@@ -25,7 +25,13 @@ template<class VisualHit> inline Entity ResolveTextureTarget(const Registry& sce
     auto consider=[&](Entity id) {
         if(!scene.Exists(id) || !scene.transforms.count(id)) return;
         const bool physical=PhysicalEntity(scene,id);
-        const bool inside=CheckCollisionPointRec(p,scene.Bounds(id));
+        const auto r=scene.Bounds(id);
+        auto collider=scene.colliders.find(id);
+        float angle=(collider!=scene.colliders.end() && !collider->second.rotateWithEntity)
+            ? 0.f : scene.transforms.at(id).rotation;
+        float a=-angle*0.01745329252f,cs=std::cos(a),sn=std::sin(a);
+        float cx=r.x+r.width/2,cy=r.y+r.height/2,dx=p.x-cx,dy=p.y-cy;
+        const bool inside=CheckCollisionPointRec({cx+dx*cs-dy*sn,cy+dx*sn+dy*cs},r);
         if(!inside && (physical || !visualHit(id))) return;
         auto it=scene.sprites.find(id);
         int priority=physical?3:(it!=scene.sprites.end() && it->second.layer<0?1:2);

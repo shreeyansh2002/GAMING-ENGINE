@@ -11,6 +11,7 @@ using Entity = std::uint32_t;
 struct Transform {
     Vector2 position{0, 0};
     Vector2 size{40, 40};
+    float rotation=0; // degrees, around the centre of the transform
 };
 enum class AnimationMode { Always, Moving, Airborne };
 enum class TextureMode { Legacy=0, Stretch=1, Fit=2, Fill=3, Tile=4 };
@@ -33,6 +34,8 @@ struct SpriteRenderer {
     bool useSequence = false;
     bool loop = true;
     TextureMode textureMode = TextureMode::Legacy;
+    bool repeatX=false, repeatY=false;
+    float parallax=1; // 1 = world speed; 0 = camera locked
 };
 enum class BodyType { Static, Dynamic };
 struct Rigidbody {
@@ -42,7 +45,18 @@ struct Rigidbody {
     bool grounded = false;
 };
 enum class ControlMode { Platformer, Flappy };
-struct BoxCollider { bool trigger=false; };
+struct BoxCollider { bool trigger=false; bool rotateWithEntity=false; };
+enum class PlatformGeneration { Ground, Floating, Both };
+struct EndlessGenerator {
+    bool enabled=true;
+    Entity player=0;
+    PlatformGeneration mode=PlatformGeneration::Both;
+    int platformAsset=0, coinAsset=0;
+    float minWidth=140, maxWidth=240, minGap=45, maxGap=110;
+    float maxRise=100, coinChance=.85f;
+    float ahead=1200, behind=1200;
+    int seed=42;
+};
 struct CameraComponent { bool enabled=true; float zoom=1, rotation=0; Vector2 offset{}; Entity follow=0; bool followY=true; };
 struct ScriptComponent { std::string file; bool enabled = true; };
 struct Controller {
@@ -61,6 +75,7 @@ public:
     std::map<Entity, BoxCollider> colliders;
     std::map<Entity, ScriptComponent> scripts;
     std::map<Entity, CameraComponent> cameras;
+    std::map<Entity, EndlessGenerator> generators;
     Entity Create(const std::string& name, Vector2 position, Vector2 size, Color color) {
         return Restore(nextId, name, position, size, color);
     }
@@ -80,6 +95,8 @@ public:
         if (!Exists(id)) return 0;
         auto t=transforms.at(id);
         Entity copy=Create(names.at(id)+" Copy",{t.position.x+20,t.position.y+20},t.size,WHITE);
+        transforms[copy].rotation=t.rotation;
+        if(generators.count(id)) generators[copy]=generators.at(id);
         if(sprites.count(id)) sprites[copy]=sprites.at(id); else sprites.erase(copy);
         if(bodies.count(id)) bodies[copy]=bodies.at(id);
         if(controllers.count(id)) controllers[copy]=controllers.at(id);
@@ -92,6 +109,8 @@ public:
     void Destroy(Entity id) {
         names.erase(id); transforms.erase(id); sprites.erase(id);
         bodies.erase(id); controllers.erase(id); colliders.erase(id); scripts.erase(id); cameras.erase(id);
+        generators.erase(id);
+        for(auto& [other,g]:generators) if(g.player==id) g.player=0;
         for(auto& [other,camera]:cameras) if(camera.follow==id) camera.follow=0;
     }
     Rectangle Bounds(Entity id) const {

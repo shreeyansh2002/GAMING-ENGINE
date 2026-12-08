@@ -1,0 +1,1 @@
+-IE:/Nova2D -I"E:/Nova2D/build_mingw/_deps/raylib-src/src" -I"E:/Nova2D/build_mingw/_deps/raylib-src/src/external/glfw/include" -I"E:/Nova2D/build_mingw/_deps/imgui-src" -I"E:/Nova2D/build_mingw/_deps/rlimgui-src" -I"E:/Nova2D/build_mingw/_deps/nlohmann_json-src/include"

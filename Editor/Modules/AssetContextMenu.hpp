@@ -12,6 +12,8 @@ inline void RequireUnused(const Registry& scene, int id, const std::string& name
         if (s.asset == id || std::find(s.sequence.begin(), s.sequence.end(), id) != s.sequence.end())
             throw std::runtime_error("Asset is used in the current scene. Detach it or remove its animation frames, then save.");
     }
+    for(const auto& [entity,g]:scene.generators) if(g.platformAsset==id||g.coinAsset==id)
+        throw std::runtime_error("Asset is used by the current Endless Generator. Detach it and save first.");
     // Fail closed if any saved scene cannot be inspected. Backups are recoverable from trash.
     for (const auto& file : fs::directory_iterator(project / "Scenes")) {
         auto ext = file.path().extension().u8string();
@@ -23,6 +25,9 @@ inline void RequireUnused(const Registry& scene, int id, const std::string& name
             throw std::runtime_error("Unsupported scene: " + file.path().u8string());
         for (const auto& e : doc.at("entities")) {
             if (!e.is_object()) throw std::runtime_error("Invalid saved entity.");
+            if(e.contains("endlessGenerator")){const auto& g=e.at("endlessGenerator");
+                if(g.at("platformAsset")==name||g.at("coinAsset")==name)
+                    throw std::runtime_error("Asset is used by an Endless Generator in saved scene: "+file.path().filename().u8string());}
             if (!e.contains("sprite")) continue;
             const auto& s = e.at("sprite");
             const auto& sequence = s.at("sequence");

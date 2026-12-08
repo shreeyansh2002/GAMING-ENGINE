@@ -124,17 +124,79 @@ static Entity CreateSprite(Registry& scene, int asset, Vector2 pos, const AssetL
     AssignAsset(scene,id,asset,library,true);
     return id;
 }
+static Vector2 RotateAround(Vector2 p,Vector2 c,float angle){
+    float a=angle*0.01745329252f,cs=std::cos(a),sn=std::sin(a),x=p.x-c.x,y=p.y-c.y;
+    return {c.x+x*cs-y*sn,c.y+x*sn+y*cs};
+}
+static Vector2 Center(Rectangle r){return {r.x+r.width/2,r.y+r.height/2};}
+static bool HitRotated(Rectangle r,Vector2 p,float angle){return CheckCollisionPointRec(RotateAround(p,Center(r),-angle),r);}
+static void OutlineRotated(Rectangle r,float angle,Color color){
+    auto c=Center(r);Vector2 pts[]={{r.x,r.y},{r.x+r.width,r.y},{r.x+r.width,r.y+r.height},{r.x,r.y+r.height}};
+    for(int i=0;i<4;++i)DrawLineEx(RotateAround(pts[i],c,angle),RotateAround(pts[(i+1)%4],c,angle),2,color);
+}
+// Selection follows the actual rendered artwork, independently of collision settings.
+struct SelectionFrame { Rectangle rect; float angle; };
+static SelectionFrame SelectionBounds(const Registry& scene,Entity id,const AssetLibrary& library) {
+    Rectangle body=scene.Bounds(id);
+    float angle=scene.transforms.at(id).rotation;
+    auto it=scene.sprites.find(id);
+    if(it!=scene.sprites.end()) {
+        const auto& sprite=it->second;
+        auto frame=CurrentFrame(sprite,library);
+        if(frame.image) {
+            auto visual=VisualBounds(body,sprite,frame.source);
+            auto vc=Center(visual), rotated=RotateAround(vc,Center(body),angle);
+            visual.x+=rotated.x-vc.x; visual.y+=rotated.y-vc.y;
+            return {visual,angle+sprite.rotation};
+        }
+    }
+    return {body,angle};
+}
+static Vector2 FramePoint(const SelectionFrame& f,float x,float y) {
+    return RotateAround({f.rect.x+f.rect.width*x,f.rect.y+f.rect.height*y},Center(f.rect),f.angle);
+}
+static Vector2 RotationGrip(const SelectionFrame& f) {
+    return RotateAround({f.rect.x+f.rect.width/2,f.rect.y-24},Center(f.rect),f.angle);
+}
+static bool NearGrip(Vector2 p,Vector2 grip,float tolerance) {
+    return std::abs(p.x-grip.x)<=tolerance && std::abs(p.y-grip.y)<=tolerance;
+}
+static void ResizeSelection(Registry& scene,Entity id,const AssetLibrary& library,
+                            Vector2 positionStart,Vector2 sizeStart,const SelectionFrame& start,Vector2 delta) {
+    // Project the mouse displacement into the object's local axes.
+    auto local=RotateAround(delta,{0,0},-start.angle);
+    float sx=1+local.x/std::max(start.rect.width,0.001f);
+    float sy=1+local.y/std::max(start.rect.height,0.001f);
+    auto sprite=scene.sprites.find(id);
+    if(sprite!=scene.sprites.end() && CurrentFrame(sprite->second,library).image &&
+       Nova::Rendering::EffectiveTextureMode(sprite->second)==TextureMode::Fit) {
+        // Aspect-fit artwork must resize uniformly: project onto its diagonal.
+        float w=start.rect.width,h=start.rect.height;
+        sx=sy=1+(local.x*w+local.y*h)/std::max(w*w+h*h,0.001f);
+        sx=sy=std::clamp(sx,std::max(1.f/sizeStart.x,1.f/sizeStart.y),
+                                  std::min(10000.f/sizeStart.x,10000.f/sizeStart.y));
+    }
+    auto& t=scene.transforms.at(id);
+    t.position=positionStart;
+    t.size={std::clamp(sizeStart.x*sx,1.f,10000.f),std::clamp(sizeStart.y*sy,1.f,10000.f)};
+    // Hold the opposite visible corner fixed while resizing.
+    auto anchor=FramePoint(start,0,0);
+    auto next=FramePoint(SelectionBounds(scene,id,library),0,0);
+    t.position.x+=anchor.x-next.x; t.position.y+=anchor.y-next.y;
+}
 static Entity HitSprite(const Registry& scene,const AssetLibrary& library,Vector2 p,bool includeBackground) {
     auto order=scene.DrawOrder();
-    for (auto it=order.rbegin();it!=order.rend();++it) {
-        Entity id=*it; const auto& s=scene.sprites.at(id);
-        if (!includeBackground && s.layer<0) continue;
-        auto body=scene.Bounds(id); auto frame=CurrentFrame(s,library);
-        if (CheckCollisionPointRec(p,body) || (frame.image && CheckCollisionPointRec(p,VisualBounds(body,s,frame.source)))) return id;
+    for(auto it=order.rbegin();it!=order.rend();++it) {
+        Entity id=*it;
+        if(!includeBackground && scene.sprites.at(id).layer<0) continue;
+        auto f=SelectionBounds(scene,id,library);
+        if(HitRotated(f.rect,p,f.angle)) return id;
     }
-    // Transform-only entities can be selected and receive sprites too.
-    for(auto it=scene.transforms.rbegin();it!=scene.transforms.rend();++it)
-        if(!scene.sprites.count(it->first) && CheckCollisionPointRec(p,scene.Bounds(it->first))) return it->first;
+    for(auto it=scene.transforms.rbegin();it!=scene.transforms.rend();++it) {
+        if(scene.sprites.count(it->first)) continue;
+        auto f=SelectionBounds(scene,it->first,library);
+        if(HitRotated(f.rect,p,f.angle)) return it->first;
+    }
     return 0;
 }
 static Entity TextureTarget(const Registry& scene,const AssetLibrary& library,Vector2 p,Entity selected) {
@@ -142,7 +204,8 @@ static Entity TextureTarget(const Registry& scene,const AssetLibrary& library,Ve
         auto it=scene.sprites.find(id);
         if(it==scene.sprites.end()) return false;
         auto frame=CurrentFrame(it->second,library);
-        return frame.image && CheckCollisionPointRec(p,VisualBounds(scene.Bounds(id),it->second,frame.source));
+        auto body=scene.Bounds(id);auto local=RotateAround(p,Center(body),-scene.transforms.at(id).rotation);
+        return frame.image && HitRotated(VisualBounds(body,it->second,frame.source),local,it->second.rotation);
     });
 }
 static Entity DropSprite(Registry& scene,int asset,Vector2 p,const AssetLibrary& library,bool forceNew,Entity selected,std::string& status) {
@@ -175,19 +238,28 @@ static void UpdateAnimations(Registry& scene,const AssetLibrary& library,float d
 }
 static void RenderScene(const Registry& scene, const AssetLibrary& library, Color background, bool grid, bool edit, Entity selected) {
     ClearBackground(background);
+    const Camera2D camera=MakeGameCamera(scene,WORLD_WIDTH,WORLD_HEIGHT);
     auto draw = [&](Entity id) {
         const auto& s = scene.sprites.at(id);
         Rectangle destination = scene.Bounds(id);
         auto frame=CurrentFrame(s,library);
+        const float rotation=scene.transforms.at(id).rotation;
+        if(!edit && s.layer<0 && (s.repeatX || s.repeatY) && frame.image){
+            Nova::Rendering::DrawRepeatingBackground(frame.image->texture,frame.source,destination,s,camera,WORLD_WIDTH,WORLD_HEIGHT);
+            return;
+        }
         if (frame.image) {
             Rectangle visual=VisualBounds(destination,s,frame.source);
+            auto vc=Center(visual),rotated=RotateAround(vc,Center(destination),rotation);
+            visual.x+=rotated.x-vc.x;visual.y+=rotated.y-vc.y;
             Rectangle source=frame.source;
-            float angle=s.rotation;
+            float angle=s.rotation+rotation;
             auto c=scene.controllers.find(id); auto b=scene.bodies.find(id);
             if (!edit && s.tiltWithFlight && c!=scene.controllers.end() && c->second.mode==ControlMode::Flappy && b!=scene.bodies.end())
                 angle+=std::clamp(b->second.velocity.y*0.08f,-25.0f,65.0f);
             Nova::Rendering::DrawTextureLayout(frame.image->texture,source,visual,s,angle);
-        } else DrawRectangleRec(destination,s.tint);
+        } else if(rotation==0) DrawRectangleRec(destination,s.tint);
+        else {auto c=Center(destination);DrawRectanglePro({c.x,c.y,destination.width,destination.height},{destination.width/2,destination.height/2},rotation,s.tint);}
     };
     auto order = scene.DrawOrder();
     // Background layers are drawn first; the editing grid remains visible over them.
@@ -198,15 +270,23 @@ static void RenderScene(const Registry& scene, const AssetLibrary& library, Colo
     }
     for (Entity id : order) if (scene.sprites.at(id).layer >= 0) draw(id);
     if (edit && scene.Exists(selected)) {
-        Rectangle r = scene.Bounds(selected);
-        if(scene.sprites.count(selected)) {
-            auto frame=CurrentFrame(scene.sprites.at(selected),library);
-            if (frame.image) DrawRectangleLinesEx(VisualBounds(r,scene.sprites.at(selected),frame.source),1,SKYBLUE);
+        Rectangle body=scene.Bounds(selected);
+        auto f=SelectionBounds(scene,selected,library);
+        // Keep the true physics collider visible as a separate orange outline.
+        // It must not pretend to rotate when collider rotation is disabled.
+        if(scene.colliders.count(selected)) {
+            float angle=ColliderAngle(scene,selected);
+            OutlineRotated(body,angle,ORANGE);
         }
-        DrawRectangleLinesEx(r, 2, scene.colliders.count(selected)?GOLD:LIGHTGRAY);
-        float handle = std::min({12.0f, r.width, r.height});
-        DrawRectangleRec({r.x+r.width-handle, r.y+r.height-handle, handle, handle}, GOLD);
-        DrawText(scene.names.at(selected).c_str(), static_cast<int>(r.x), std::max(0, static_cast<int>(r.y)-18), 16, RAYWHITE);
+        OutlineRotated(f.rect,f.angle,GOLD);
+        auto grip=RotationGrip(f);
+        DrawLineEx(FramePoint(f,.5f,0),grip,1,SKYBLUE);
+        DrawCircleV(grip,5,SKYBLUE);
+        auto corner=FramePoint(f,1,1);
+        float handle=std::clamp(std::min(f.rect.width,f.rect.height),6.f,12.f);
+        DrawRectanglePro({corner.x,corner.y,handle,handle},{handle/2,handle/2},f.angle,GOLD);
+        auto label=FramePoint(f,0,0);
+        DrawText(scene.names.at(selected).c_str(),static_cast<int>(label.x),std::max(0,static_cast<int>(label.y)-18),16,RAYWHITE);
     }
 }
 struct ViewRect {
@@ -258,6 +338,9 @@ static void DrawInspector(Registry& scene, Entity selected, const AssetLibrary& 
             ImGui::DragFloat("Position Y", &t.position.y, 1);
             ImGui::DragFloat("Width", &t.size.x, 1, 1, 10000);
             ImGui::DragFloat("Height", &t.size.y, 1, 1, 10000);
+            ImGui::DragFloat("Entity rotation (degrees)",&t.rotation,1,-360,360);
+            t.rotation=std::clamp(t.rotation,-360.f,360.f);
+            if(ImGui::Button("Reset entity rotation"))t.rotation=0;
             t.size.x = std::clamp(t.size.x, 1.0f, 10000.0f);
             t.size.y = std::clamp(t.size.y, 1.0f, 10000.0f);
         }
@@ -271,6 +354,7 @@ static void DrawInspector(Registry& scene, Entity selected, const AssetLibrary& 
             }
             if (!scene.scripts.count(selected) && ImGui::Selectable("Script attachment")) scene.scripts[selected]={};
             Nova::Editor::AddCameraOption(scene,selected);
+            if(!scene.generators.count(selected)&&ImGui::Selectable("Endless Generator"))scene.generators[selected]={};
             ImGui::EndCombo();
         }
         if (scene.sprites.count(selected)) {
@@ -308,11 +392,16 @@ static void DrawInspector(Registry& scene, Entity selected, const AssetLibrary& 
             ImGui::DragFloat("Sprite offset Y", &s.visualOffset.y, 1);
             ImGui::DragFloat("Sprite rotation", &s.rotation, 1, -360, 360);
             s.visualScale=std::clamp(s.visualScale,0.05f,20.0f);
-            ImGui::TextWrapped("Gold: collider bounds. Grey: transform bounds without collider. Blue: visual bounds.");
+            ImGui::TextWrapped("Gold: visual selection and resize handle. Orange: actual collider (if different). Blue: rotation handle.");
             if (ImGui::Button("Reset visual alignment")) { s.visualScale=1; s.visualOffset={0,0}; s.rotation=0; }
             EditColor("Tint", s.tint);
             ImGui::DragInt("Layer", &s.layer, 1, -1000, 1000);
             ImGui::TextDisabled("Lower layers are behind.");
+            if(s.layer<0){
+                ImGui::Checkbox("Repeat background X",&s.repeatX);ImGui::Checkbox("Repeat background Y",&s.repeatY);
+                ImGui::SliderFloat("Background parallax",&s.parallax,0,1);
+                ImGui::TextWrapped("Repeats full PNG frame in Play mode; use seamless artwork. 0 = camera locked, 1 = world speed. Rotation ignored for repeating background.");
+            }
         }
         if (ImGui::CollapsingHeader("Sprite Animation", ImGuiTreeNodeFlags_DefaultOpen)) {
             const char* sources[]={"Sprite sheet","PNG frame sequence"};
@@ -375,10 +464,39 @@ static void DrawInspector(Registry& scene, Entity selected, const AssetLibrary& 
         if (ImGui::Button("Remove Sprite Renderer",{-1,0})) scene.sprites.erase(selected);
         }
         Nova::Editor::DrawCameraInspector(scene,selected);
+        if(scene.generators.count(selected)&&ImGui::CollapsingHeader("Endless Generator",ImGuiTreeNodeFlags_DefaultOpen)){
+            auto& g=scene.generators.at(selected);ImGui::Checkbox("Enable endless mode",&g.enabled);
+            const char* playerLabel=scene.Exists(g.player)?scene.names.at(g.player).c_str():"Choose player";
+            if(ImGui::BeginCombo("Player entity",playerLabel)){
+                for(const auto& [id,name]:scene.names){if(id==selected||!scene.bodies.count(id)||scene.bodies.at(id).type!=BodyType::Dynamic)continue;
+                    ImGui::PushID(static_cast<int>(id));if(ImGui::Selectable(name.c_str(),g.player==id))g.player=id;ImGui::PopID();}
+                ImGui::EndCombo();
+            }
+            int mode=static_cast<int>(g.mode);const char* modes[]={"Ground gaps","Floating platforms","Both"};
+            if(ImGui::Combo("Generation type",&mode,modes,3))g.mode=static_cast<PlatformGeneration>(mode);
+            auto assetPicker=[&](const char* label,int& value){auto* a=library.Get(value);
+                if(ImGui::BeginCombo(label,a?a->name.c_str():"Solid colour")){
+                    if(ImGui::Selectable("Solid colour",!value))value=0;
+                    for(const auto& [id,item]:library.All()){ImGui::PushID(id);if(ImGui::Selectable(item.name.c_str(),value==id))value=id;ImGui::PopID();}
+                    ImGui::EndCombo();}};
+            assetPicker("Platform PNG",g.platformAsset);assetPicker("Coin PNG",g.coinAsset);
+            ImGui::DragFloat("Min platform width",&g.minWidth,1,80,1000);g.minWidth=std::clamp(g.minWidth,80.f,1000.f);
+            ImGui::DragFloat("Max platform width",&g.maxWidth,1,g.minWidth,1000);g.maxWidth=std::clamp(g.maxWidth,g.minWidth,1000.f);
+            ImGui::DragFloat("Min gap",&g.minGap,1,0,500);g.minGap=std::clamp(g.minGap,0.f,500.f);
+            ImGui::DragFloat("Max gap",&g.maxGap,1,g.minGap,500);g.maxGap=std::clamp(g.maxGap,g.minGap,500.f);
+            ImGui::DragFloat("Maximum rise",&g.maxRise,1,0,300);g.maxRise=std::clamp(g.maxRise,0.f,300.f);
+            ImGui::SliderFloat("Coin probability",&g.coinChance,0,1);
+            ImGui::DragFloat("Generate ahead",&g.ahead,10,960,5000);g.ahead=std::clamp(g.ahead,960.f,5000.f);
+            ImGui::DragFloat("Keep behind",&g.behind,10,960,5000);g.behind=std::clamp(g.behind,960.f,5000.f);
+            ImGui::InputInt("Random seed",&g.seed);g.seed=std::max(0,g.seed);
+            ImGui::TextWrapped("Place this object's X/Y at the right edge and top of the starting ground. First enabled generator wins. Player script is disabled in runtime only; A/D and Space use native controls. R restarts.");
+            if(ImGui::Button("Remove Endless Generator",{-1,0}))scene.generators.erase(selected);
+        }
         if (scene.colliders.count(selected)) {
             if(ImGui::CollapsingHeader("Box Collider 2D",ImGuiTreeNodeFlags_DefaultOpen)) {
                 ImGui::Checkbox("Trigger (no physical blocking)",&scene.colliders.at(selected).trigger);
-                ImGui::TextWrapped("Uses Transform width and height. Collider without a body acts as a static obstacle.");
+                ImGui::Checkbox("Rotate collider with entity",&scene.colliders.at(selected).rotateWithEntity);
+                ImGui::TextWrapped("Uses Transform width and height. Enable Rotate collider with entity to rotate physics with Transform rotation. Sprite rotation is visual only. Collider without a body acts as a static obstacle.");
                 if(ImGui::Button("Remove Box Collider",{-1,0})) scene.colliders.erase(selected);
             }
         }
@@ -485,6 +603,7 @@ int main() {
     std::string status = "Create a project or open ForestAdventure to continue the legacy demo.";
     Registry scene, original;
     ScriptEngine scriptRuntime;
+    EndlessRuntime endless;
     bool scriptConsoleOpen=false, scriptReload=false;
     Entity selected = 0;
     bool manager=true;
@@ -495,9 +614,11 @@ int main() {
     Color background{37, 48, 65, 255};
     bool playing = false, paused = false, grid = true, previewAnimations = true;
     bool jumpRequested = false;
-    enum class Drag { None, Move, Resize };
+    enum class Drag { None, Move, Resize, Rotate };
+    float rotationStart=0;
     Drag drag = Drag::None;
     Vector2 dragStart{}, positionStart{}, sizeStart{};
+    SelectionFrame resizeStart{};
     float accumulator = 0;
     constexpr float fixedStep = 1.0f/60.0f;
     Nova::Editor::DisplayLayout displayLayout;
@@ -608,6 +729,10 @@ int main() {
             } else status="Stop the game before importing assets.";
             UnloadDroppedFiles(files);
         }
+        if(playing && endless.active && !paused && IsWindowFocused() && !ImGui::GetIO().WantTextInput && IsKeyPressed(KEY_R)){
+            scriptRuntime.Stop();scene=original;endless.Start(scene,WORLD_WIDTH,WORLD_HEIGHT,status);scriptRuntime.Start(scene,projectRoot);
+            accumulator=0;jumpRequested=false;
+        }
         // Script callbacks run before physics; direct transforms and physical velocity are separate APIs.
         if (playing) {
             Vector2 nativeMouse = GetMousePosition();
@@ -618,9 +743,9 @@ int main() {
             auto scriptInput = CaptureScriptInput(worldMouse, inside && !scriptConsoleOpen,
                 !ImGui::GetIO().WantTextInput);
             if (scriptReload) { scriptReload=false; scriptRuntime.Start(scene,projectRoot,scriptInput); }
-            if (!paused) scriptRuntime.Update(dt,scriptInput);
+            if (!paused && !endless.dead) scriptRuntime.Update(dt,scriptInput);
         }
-        if (playing && !paused) {
+        if (playing && !paused && !endless.dead) {
             float direction = 0;
             if (IsWindowFocused()) {
                 if (IsKeyDown(KEY_A) || IsKeyDown(KEY_LEFT)) direction -= 1;
@@ -629,12 +754,16 @@ int main() {
             } else jumpRequested = false;
             accumulator += dt;
             while (accumulator >= fixedStep) {
+                endless.Generate(scene);
                 UpdatePhysics(scene, fixedStep, {direction, jumpRequested});
                 scriptRuntime.AfterPhysics(scene);
+                endless.AfterPhysics(scene);
                 jumpRequested = false; accumulator -= fixedStep;
+                if(endless.dead){accumulator=0;break;}
             }
             for (auto& [id, body] : scene.bodies) {
                 auto& t = scene.transforms.at(id);
+                if (endless.active && id==endless.player)continue;
                 if (scene.controllers.count(id) && body.type == BodyType::Dynamic && (t.position.y > WORLD_HEIGHT+120 || t.position.x > WORLD_WIDTH+120 || t.position.x+t.size.x < -120 || t.position.y+t.size.y < -120)) {
                     if (original.Exists(id)) t = original.transforms.at(id);
                     body.velocity = {0,0}; body.grounded = false;
@@ -645,7 +774,10 @@ int main() {
         BeginTextureMode(viewport);
         if(playing) BeginMode2D(MakeGameCamera(scene,WORLD_WIDTH,WORLD_HEIGHT));
         RenderScene(scene, library, background, grid, !playing, selected);
-        if(playing){EndMode2D();scriptRuntime.DrawHUD();}
+        if(playing){EndMode2D();scriptRuntime.DrawHUD();
+            if(endless.active){std::string score="NOVA2D | COINS: "+std::to_string(endless.score);
+                DrawRectangle(8,8,380,64,Fade(BLACK,.7f));DrawText(score.c_str(),16,14,22,WHITE);
+                DrawText(endless.dead?"GAME OVER - R to restart":"A/D: move | SPACE: jump | R: restart",16,42,16,WHITE);}}
         if(playing)scriptRuntime.UpdateAudio(paused);
         EndTextureMode();
         BeginDrawing(); ClearBackground(BLACK); rlImGuiBegin();
@@ -684,11 +816,11 @@ int main() {
         ImGui::EndDisabled();
         ImGui::Separator();
         ImGui::BeginDisabled(playing);
-        if (ImGui::Button("Play", {66,28})) { original = scene; playing = true; paused = false; drag = Drag::None; accumulator = 0; jumpRequested = false; scriptReload=false; scriptRuntime.Start(scene,projectRoot); }
+        if (ImGui::Button("Play", {66,28})) { original = scene; playing = true; paused = false; drag = Drag::None; accumulator = 0; jumpRequested = false; scriptReload=false; endless.Start(scene,WORLD_WIDTH,WORLD_HEIGHT,status); scriptRuntime.Start(scene,projectRoot); }
         ImGui::EndDisabled(); ImGui::SameLine(); ImGui::BeginDisabled(!playing);
         if (ImGui::Button(paused ? "Resume" : "Pause", {68,28})) { paused = !paused; jumpRequested = false; }
         ImGui::SameLine();
-        if (ImGui::Button("Stop", {66,28})) { scriptRuntime.Stop(); scriptReload=false; scene = original; playing = paused = false; accumulator = 0; jumpRequested = false; drag = Drag::None; }
+        if (ImGui::Button("Stop", {66,28})) { scriptRuntime.Stop(); scriptReload=false; scene = original; endless.Reset(); playing = paused = false; accumulator = 0; jumpRequested = false; drag = Drag::None; }
         ImGui::EndDisabled(); ImGui::SameLine(); ImGui::Text("%s | %d FPS", playing ? (paused ? "PAUSED" : "PLAY MODE") : "EDIT MODE", GetFPS());
         Nova::Editor::DrawScriptToolbar(scriptRuntime,scriptConsoleOpen,scriptReload,playing);
         displayLayout.DrawToolbar();
@@ -750,11 +882,14 @@ int main() {
                         auto* dl=ImGui::GetWindowDrawList();
                         dl->PushClipRect(view.min,view.max,true);
                         if(target) {
-                            Rectangle r=scene.Bounds(target);
+                            auto f=SelectionBounds(scene,target,library);
+                            if(Nova::Editor::PhysicalEntity(scene,target))
+                                f={scene.Bounds(target),scene.colliders.count(target)?ColliderAngle(scene,target):scene.transforms.at(target).rotation};
                             const float sx=(view.max.x-view.min.x)/WORLD_WIDTH,sy=(view.max.y-view.min.y)/WORLD_HEIGHT;
-                            ImVec2 a{view.min.x+r.x*sx,view.min.y+r.y*sy};
-                            ImVec2 b{a.x+r.width*sx,a.y+r.height*sy};
-                            dl->AddRect(a,b,IM_COL32(100,255,155,255),0,0,3.0f);
+                            auto screen=[&](Vector2 v){return ImVec2{view.min.x+v.x*sx,view.min.y+v.y*sy};};
+                            ImVec2 corners[]={screen(FramePoint(f,0,0)),screen(FramePoint(f,1,0)),screen(FramePoint(f,1,1)),screen(FramePoint(f,0,1))};
+                            dl->AddPolyline(corners,4,IM_COL32(100,255,155,255),ImDrawFlags_Closed,3.0f);
+                            ImVec2 a=corners[0];
                             std::string label="Attach to: "+scene.names.at(target);
                             dl->AddText({a.x+3,std::max(view.min.y+2,a.y-18)},IM_COL32(100,255,155,255),label.c_str());
                         } else dl->AddText({view.min.x+6,view.min.y+6},IM_COL32(255,230,140,255),"Create new sprite");
@@ -765,24 +900,28 @@ int main() {
                 if (hovered && !ImGui::GetDragDropPayload() && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
                     drag = Drag::None;
                     if (scene.Exists(selected)) {
-                        Rectangle r = scene.Bounds(selected);
-                        float hx = r.x+r.width, hy = r.y+r.height;
-                        float tol = 12.0f*WORLD_WIDTH/(view.max.x-view.min.x);
-                        if (std::abs(p.x-hx) <= tol && std::abs(p.y-hy) <= tol) drag = Drag::Resize;
+                        auto f=SelectionBounds(scene,selected,library);
+                        float tol=12.0f*WORLD_WIDTH/(view.max.x-view.min.x);
+                        if(NearGrip(p,RotationGrip(f),tol)) drag=Drag::Rotate;
+                        else if(NearGrip(p,FramePoint(f,1,1),tol)) drag=Drag::Resize;
                     }
-                    if (drag != Drag::Resize) {
+                    if (drag == Drag::None) {
                         selected=HitSprite(scene,library,p,true);
                         if (selected) drag=Drag::Move;
                     }
                     if (scene.Exists(selected) && drag != Drag::None) {
-                        dragStart = p; positionStart = scene.transforms.at(selected).position; sizeStart = scene.transforms.at(selected).size;
+                        dragStart = p; positionStart = scene.transforms.at(selected).position; sizeStart = scene.transforms.at(selected).size;rotationStart=scene.transforms.at(selected).rotation;
+                        resizeStart=SelectionBounds(scene,selected,library);
                     }
                 }
                 if (!ImGui::IsMouseDown(ImGuiMouseButton_Left)) drag = Drag::None;
                 else if (scene.Exists(selected) && drag != Drag::None) {
                     auto& t = scene.transforms.at(selected);
                     if (drag == Drag::Move) t.position = {positionStart.x+p.x-dragStart.x, positionStart.y+p.y-dragStart.y};
-                    else t.size = {std::clamp(sizeStart.x+p.x-dragStart.x, 1.0f, 10000.0f), std::clamp(sizeStart.y+p.y-dragStart.y, 1.0f, 10000.0f)};
+                    else if(drag==Drag::Rotate){auto c=Center(scene.Bounds(selected));
+                        float a=std::atan2(p.y-c.y,p.x-c.x)-std::atan2(dragStart.y-c.y,dragStart.x-c.x);
+                        t.rotation=std::remainder(rotationStart+a*57.2957795f,360.f);}
+                    else ResizeSelection(scene,selected,library,positionStart,sizeStart,resizeStart,{p.x-dragStart.x,p.y-dragStart.y});
                 }
             }
         }

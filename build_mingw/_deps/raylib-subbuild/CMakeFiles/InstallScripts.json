@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"E:/Nova2D/build_mingw/_deps/raylib-subbuild/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

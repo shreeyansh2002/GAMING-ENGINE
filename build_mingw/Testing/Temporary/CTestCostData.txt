@@ -1,0 +1,9 @@
+Nova2D_CoreTests 0 0
+Nova2D_TextureTests 0 0
+Nova2D_ReviewTests 0 0
+Nova2D_ScriptTests 0 0
+---
+Nova2D_CoreTests
+Nova2D_TextureTests
+Nova2D_ReviewTests
+Nova2D_ScriptTests

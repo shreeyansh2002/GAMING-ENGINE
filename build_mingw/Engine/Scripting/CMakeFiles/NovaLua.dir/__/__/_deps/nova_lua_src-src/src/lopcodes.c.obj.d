@@ -1,0 +1,21 @@
+Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lopcodes.c.obj: \
+ E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lopcodes.c \
+ E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lprefix.h \
+ E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lopcodes.h \
+ E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\llimits.h \
+ C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/limits.h \
+ C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/syslimits.h \
+ C:/ProgramData/mingw64/mingw64/x86_64-w64-mingw32/include/limits.h \
+ C:/ProgramData/mingw64/mingw64/x86_64-w64-mingw32/include/crtdefs.h \
+ C:/ProgramData/mingw64/mingw64/x86_64-w64-mingw32/include/corecrt.h \
+ C:/ProgramData/mingw64/mingw64/x86_64-w64-mingw32/include/_mingw.h \
+ C:/ProgramData/mingw64/mingw64/x86_64-w64-mingw32/include/_mingw_mac.h \
+ C:/ProgramData/mingw64/mingw64/x86_64-w64-mingw32/include/_mingw_secapi.h \
+ C:/ProgramData/mingw64/mingw64/x86_64-w64-mingw32/include/vadefs.h \
+ C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/stddef.h \
+ C:/ProgramData/mingw64/mingw64/x86_64-w64-mingw32/include/stddef.h \
+ E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lua.h \
+ C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/stdarg.h \
+ C:/ProgramData/mingw64/mingw64/x86_64-w64-mingw32/include/stdarg.h \
+ C:/ProgramData/mingw64/mingw64/x86_64-w64-mingw32/include/_mingw_stdarg.h \
+ E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\luaconf.h

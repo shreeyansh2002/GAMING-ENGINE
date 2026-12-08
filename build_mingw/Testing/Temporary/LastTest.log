@@ -1,0 +1,63 @@
+Start testing: Dec 08 16:21 India Standard Time
+----------------------------------------------------------
+1/4 Testing: Nova2D_CoreTests
+1/4 Test: Nova2D_CoreTests
+Command: "E:/Nova2D/build_mingw/Nova2D_CoreTests.exe"
+Directory: E:/Nova2D/build_mingw
+"Nova2D_CoreTests" start time: Dec 08 16:21 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   3.17 sec
+----------------------------------------------------------
+Test Failed.
+"Nova2D_CoreTests" end time: Dec 08 16:21 India Standard Time
+"Nova2D_CoreTests" time elapsed: 00:00:03
+----------------------------------------------------------
+
+2/4 Testing: Nova2D_TextureTests
+2/4 Test: Nova2D_TextureTests
+Command: "E:/Nova2D/build_mingw/Nova2D_TextureTests.exe"
+Directory: E:/Nova2D/build_mingw
+"Nova2D_TextureTests" start time: Dec 08 16:21 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.56 sec
+----------------------------------------------------------
+Test Failed.
+"Nova2D_TextureTests" end time: Dec 08 16:21 India Standard Time
+"Nova2D_TextureTests" time elapsed: 00:00:01
+----------------------------------------------------------
+
+3/4 Testing: Nova2D_ReviewTests
+3/4 Test: Nova2D_ReviewTests
+Command: "E:/Nova2D/build_mingw/Nova2D_ReviewTests.exe"
+Directory: E:/Nova2D/build_mingw
+"Nova2D_ReviewTests" start time: Dec 08 16:21 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.99 sec
+----------------------------------------------------------
+Test Failed.
+"Nova2D_ReviewTests" end time: Dec 08 16:21 India Standard Time
+"Nova2D_ReviewTests" time elapsed: 00:00:01
+----------------------------------------------------------
+
+4/4 Testing: Nova2D_ScriptTests
+4/4 Test: Nova2D_ScriptTests
+Command: "E:/Nova2D/build_mingw/Engine/Scripting/Nova2D_ScriptTests.exe"
+Directory: E:/Nova2D/build_mingw/Engine/Scripting
+"Nova2D_ScriptTests" start time: Dec 08 16:21 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.42 sec
+----------------------------------------------------------
+Test Failed.
+"Nova2D_ScriptTests" end time: Dec 08 16:21 India Standard Time
+"Nova2D_ScriptTests" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Dec 08 16:21 India Standard Time

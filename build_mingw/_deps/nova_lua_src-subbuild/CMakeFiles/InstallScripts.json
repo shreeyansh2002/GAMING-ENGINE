@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

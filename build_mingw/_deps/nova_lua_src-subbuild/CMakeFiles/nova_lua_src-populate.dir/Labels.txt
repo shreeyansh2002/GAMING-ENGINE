@@ -1,0 +1,14 @@
+# Target labels
+ nova_lua_src-populate
+# Source files and their labels
+E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/CMakeFiles/nova_lua_src-populate
+E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/CMakeFiles/nova_lua_src-populate.rule
+E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/CMakeFiles/nova_lua_src-populate-complete.rule
+E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-build.rule
+E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-configure.rule
+E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-download.rule
+E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-install.rule
+E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-mkdir.rule
+E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-patch.rule
+E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-test.rule
+E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-update.rule

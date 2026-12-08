@@ -1,0 +1,3 @@
+"C:\Program Files\CMake\bin\cmake.exe" -E rm -f CMakeFiles\Nova2D_CoreTests.dir/objects.a
+C:\ProgramData\mingw64\mingw64\bin\ar.exe qc CMakeFiles\Nova2D_CoreTests.dir/objects.a @CMakeFiles\Nova2D_CoreTests.dir\objects1.rsp
+C:\ProgramData\mingw64\mingw64\bin\c++.exe -O3 -DNDEBUG -Wl,--whole-archive CMakeFiles\Nova2D_CoreTests.dir/objects.a -Wl,--no-whole-archive -o Nova2D_CoreTests.exe -Wl,--out-implib,libNova2D_CoreTests.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\Nova2D_CoreTests.dir\linkLibs.rsp

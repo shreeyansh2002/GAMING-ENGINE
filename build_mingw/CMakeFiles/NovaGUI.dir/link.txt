@@ -1,0 +1,2 @@
+C:\ProgramData\mingw64\mingw64\bin\ar.exe qc libNovaGUI.a "CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui.cpp.obj" "CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_draw.cpp.obj" "CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_tables.cpp.obj" "CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_widgets.cpp.obj" "CMakeFiles/NovaGUI.dir/_deps/rlimgui-src/rlImGui.cpp.obj"
+C:\ProgramData\mingw64\mingw64\bin\ranlib.exe libNovaGUI.a

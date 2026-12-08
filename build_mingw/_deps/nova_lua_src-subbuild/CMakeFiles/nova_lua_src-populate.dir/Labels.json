@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/CMakeFiles/nova_lua_src-populate"
+		},
+		{
+			"file" : "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/CMakeFiles/nova_lua_src-populate.rule"
+		},
+		{
+			"file" : "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/CMakeFiles/nova_lua_src-populate-complete.rule"
+		},
+		{
+			"file" : "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-build.rule"
+		},
+		{
+			"file" : "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-configure.rule"
+		},
+		{
+			"file" : "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-download.rule"
+		},
+		{
+			"file" : "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-install.rule"
+		},
+		{
+			"file" : "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-mkdir.rule"
+		},
+		{
+			"file" : "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-patch.rule"
+		},
+		{
+			"file" : "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-test.rule"
+		},
+		{
+			"file" : "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"nova_lua_src-populate"
+		],
+		"name" : "nova_lua_src-populate"
+	}
+}

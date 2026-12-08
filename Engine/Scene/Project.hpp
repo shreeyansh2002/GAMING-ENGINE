@@ -82,7 +82,7 @@ inline Json Serialize(const Registry& scene,const AssetLibrary& lib,Color backgr
     Json entities=Json::array();
     for(const auto& [id,name]:scene.names) {
         auto t=scene.transforms.at(id);
-        Json e={{"id",id},{"name",name},{"position",Vec(t.position)},{"size",Vec(t.size)}};
+        Json e={{"id",id},{"name",name},{"position",Vec(t.position)},{"size",Vec(t.size)},{"rotation",t.rotation}};
         if(scene.sprites.count(id)) {
             const auto& s=scene.sprites.at(id); Json seq=Json::array();
             for(int frame:s.sequence) seq.push_back(AssetName(lib,frame));
@@ -90,13 +90,19 @@ inline Json Serialize(const Registry& scene,const AssetLibrary& lib,Color backgr
               {"columns",s.columns},{"rows",s.rows},{"frames",s.frames},{"firstFrame",s.firstFrame},{"fps",s.fps},
               {"animation",static_cast<int>(s.animation)},{"flipWithDirection",s.flipWithDirection},{"preserveAspect",s.preserveAspect},{"textureMode",static_cast<int>(s.textureMode)},
               {"visualScale",s.visualScale},{"visualOffset",Vec(s.visualOffset)},{"rotation",s.rotation},{"tiltWithFlight",s.tiltWithFlight},
-              {"sequence",seq},{"useSequence",s.useSequence},{"loop",s.loop}};
+              {"sequence",seq},{"useSequence",s.useSequence},{"loop",s.loop},
+              {"repeatX",s.repeatX},{"repeatY",s.repeatY},{"parallax",s.parallax}};
         }
         if(scene.bodies.count(id)) {auto b=scene.bodies.at(id); e["rigidbody"]={{"type",static_cast<int>(b.type)},{"gravity",b.gravity},{"velocity",Vec(b.velocity)}};}
-        if(scene.colliders.count(id)) {e["boxCollider"]=true; if(scene.colliders.at(id).trigger)e["trigger"]=true;}
+        if(scene.colliders.count(id)) {e["boxCollider"]=true; if(scene.colliders.at(id).trigger)e["trigger"]=true; e["rotateCollider"]=scene.colliders.at(id).rotateWithEntity;}
         if(scene.cameras.count(id)){const auto& c=scene.cameras.at(id);e["camera2d"]={{"enabled",c.enabled},{"zoom",c.zoom},{"rotation",c.rotation},{"offset",Vec(c.offset)},{"follow",c.follow},{"followY",c.followY}};}
         if(scene.controllers.count(id)) {auto c=scene.controllers.at(id); e["controller"]={{"mode",static_cast<int>(c.mode)},{"speed",c.speed},{"jump",c.jump},{"autoSpeed",c.autoSpeed}};}
         if(scene.scripts.count(id)) {auto s=scene.scripts.at(id); if(!ValidScript(s.file)) throw std::runtime_error("Invalid script filename: "+s.file); e["script"]={{"file",s.file},{"enabled",s.enabled}};}
+        if(scene.generators.count(id)) {const auto& g=scene.generators.at(id);
+            e["endlessGenerator"]={{"enabled",g.enabled},{"player",g.player},{"mode",static_cast<int>(g.mode)},
+                {"platformAsset",AssetName(lib,g.platformAsset)},{"coinAsset",AssetName(lib,g.coinAsset)},
+                {"minWidth",g.minWidth},{"maxWidth",g.maxWidth},{"minGap",g.minGap},{"maxGap",g.maxGap},
+                {"maxRise",g.maxRise},{"coinChance",g.coinChance},{"ahead",g.ahead},{"behind",g.behind},{"seed",g.seed}};}
         entities.push_back(std::move(e));
     }
     return {{"format","nova2d-scene"},{"version",1},{"background",RGBA(background)},{"entities",entities}};
@@ -111,6 +117,7 @@ inline void Deserialize(const Json& doc,const AssetLibrary& lib,Registry& output
         if(next.Exists(id)) throw std::runtime_error("Duplicate entity ID.");
         auto name=e.at("name").get<std::string>(); if(name.size()>4096) throw std::runtime_error("Entity name too long.");
         next.Restore(id,name,ReadVec(e.at("position")),ReadVec(e.at("size"),1,10000),WHITE);
+        if(e.contains("rotation")) next.transforms[id].rotation=Number(e.at("rotation"),-360,360);
         if(!e.contains("sprite")) next.sprites.erase(id);
         else {
             const auto& j=e.at("sprite"); auto& s=next.sprites.at(id);
@@ -121,14 +128,26 @@ inline void Deserialize(const Json& doc,const AssetLibrary& lib,Registry& output
             if(j.contains("textureMode")) s.textureMode=static_cast<TextureMode>(Int(j.at("textureMode"),0,4));
             s.visualScale=Number(j.at("visualScale"),0.05f,20); s.visualOffset=ReadVec(j.at("visualOffset")); s.rotation=Number(j.at("rotation"));
             s.tiltWithFlight=j.at("tiltWithFlight").get<bool>(); s.useSequence=j.at("useSequence").get<bool>(); s.loop=j.at("loop").get<bool>();
+            s.repeatX=j.value("repeatX",false); s.repeatY=j.value("repeatY",false);
+            if(j.contains("parallax")) s.parallax=Number(j.at("parallax"),0,1);
             const auto& seq=j.at("sequence"); if(!seq.is_array()||seq.size()>16384) throw std::runtime_error("Invalid animation sequence.");
             for(const auto& frame:seq) {int aid=AssetId(lib,frame.get<std::string>());if(!aid) throw std::runtime_error("Empty frame asset.");s.sequence.push_back(aid);}
         }
         if(e.contains("rigidbody")) {const auto& j=e.at("rigidbody"); auto& b=next.bodies[id]; b.type=static_cast<BodyType>(Int(j.at("type"),0,1)); b.gravity=Number(j.at("gravity"),-5000,5000); b.velocity=ReadVec(j.at("velocity"),-5000,5000);}
-        if(e.value("boxCollider",false)) next.colliders[id]={e.value("trigger",false)};
+        if(e.value("boxCollider",false)) next.colliders[id]={e.value("trigger",false),e.value("rotateCollider",false)};
         if(e.contains("camera2d")){const auto& j=e.at("camera2d");auto& c=next.cameras[id];c.enabled=j.at("enabled").get<bool>();c.zoom=Number(j.at("zoom"),.1f,8);c.rotation=Number(j.at("rotation"),-360,360);c.offset=ReadVec(j.at("offset"),-10000,10000);c.follow=static_cast<Entity>(Int(j.at("follow"),0,100000000));c.followY=j.value("followY",true);}
         if(e.contains("controller")) {const auto& j=e.at("controller"); auto& c=next.controllers[id]; c.mode=static_cast<ControlMode>(Int(j.at("mode"),0,1)); c.speed=Number(j.at("speed"),0,1000); c.jump=Number(j.at("jump"),0,1500); c.autoSpeed=Number(j.at("autoSpeed"),-500,500);}
         if(e.contains("script")) {const auto& j=e.at("script");auto file=j.at("file").get<std::string>();if(!ValidScript(file))throw std::runtime_error("Invalid script filename.");next.scripts[id]={file,j.at("enabled").get<bool>()};}
+        if(e.contains("endlessGenerator")) {const auto& j=e.at("endlessGenerator"); auto& g=next.generators[id];
+            g.enabled=j.at("enabled").get<bool>(); g.player=static_cast<Entity>(Int(j.at("player"),0,100000000));
+            g.mode=static_cast<PlatformGeneration>(Int(j.at("mode"),0,2));
+            g.platformAsset=AssetId(lib,j.at("platformAsset").get<std::string>()); g.coinAsset=AssetId(lib,j.at("coinAsset").get<std::string>());
+            g.minWidth=Number(j.at("minWidth"),80,1000); g.maxWidth=Number(j.at("maxWidth"),g.minWidth,1000);
+            g.minGap=Number(j.at("minGap"),0,500); g.maxGap=Number(j.at("maxGap"),g.minGap,500);
+            g.maxRise=Number(j.at("maxRise"),0,300); g.coinChance=Number(j.at("coinChance"),0,1);
+            g.ahead=Number(j.at("ahead"),960,5000); g.behind=Number(j.at("behind"),960,5000);
+            g.seed=Int(j.at("seed"),0,2147483647);
+        }
     }
     output=std::move(next);background=bg;
 }
