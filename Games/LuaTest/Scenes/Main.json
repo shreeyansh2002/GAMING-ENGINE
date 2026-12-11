@@ -17,8 +17,8 @@
       "id": 5,
       "name": "Player",
       "position": [
-        151.39923095703125,
-        214.5564727783203
+        6.878456115722656,
+        382.26800537109375
       ],
       "rigidbody": {
         "gravity": 980.0,
@@ -28,325 +28,34 @@
           0.0
         ]
       },
+      "rotateCollider": false,
+      "rotation": 0.014029208570718765,
       "script": {
         "enabled": true,
         "file": "Behaviour_2.lua"
       },
       "size": [
-        44.105072021484375,
-        105.60000610351563
+        89.76152038574219,
+        96.83159637451172
       ],
       "sprite": {
         "animation": 0,
-        "columns": 1,
+        "columns": 4,
         "firstFrame": 0,
         "flipWithDirection": true,
-        "fps": 8.0,
-        "frames": 1,
+        "fps": 7.0,
+        "frames": 4,
         "layer": 10,
         "loop": true,
-        "preserveAspect": true,
-        "rotation": 0.0,
-        "rows": 1,
-        "sequence": [],
-        "texture": "",
-        "textureMode": 0,
-        "tiltWithFlight": false,
-        "tint": [
-          102,
-          191,
-          255,
-          255
-        ],
-        "useSequence": false,
-        "visualOffset": [
-          0.0,
-          0.0
-        ],
-        "visualScale": 1.0
-      }
-    },
-    {
-      "boxCollider": true,
-      "id": 7,
-      "name": "New Platform",
-      "position": [
-        230.22509765625,
-        366.1001892089844
-      ],
-      "rigidbody": {
-        "gravity": 980.0,
-        "type": 0,
-        "velocity": [
-          0.0,
-          0.0
-        ]
-      },
-      "size": [
-        123.8836669921875,
-        17.800018310546875
-      ],
-      "sprite": {
-        "animation": 0,
-        "columns": 1,
-        "firstFrame": 0,
-        "flipWithDirection": false,
-        "fps": 8.0,
-        "frames": 1,
-        "layer": 0,
-        "loop": true,
+        "parallax": 1.0,
         "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],
-        "texture": "",
-        "textureMode": 0,
-        "tiltWithFlight": false,
-        "tint": [
-          85,
-          145,
-          100,
-          255
-        ],
-        "useSequence": false,
-        "visualOffset": [
-          0.0,
-          0.0
-        ],
-        "visualScale": 1.0
-      }
-    },
-    {
-      "id": 11,
-      "name": "Background",
-      "position": [
-        11.490081787109375,
-        10.74139404296875
-      ],
-      "size": [
-        960.0,
-        540.0
-      ],
-      "sprite": {
-        "animation": 0,
-        "columns": 1,
-        "firstFrame": 0,
-        "flipWithDirection": false,
-        "fps": 8.0,
-        "frames": 1,
-        "layer": -100,
-        "loop": true,
-        "preserveAspect": true,
-        "rotation": 0.0,
-        "rows": 1,
-        "sequence": [],
-        "texture": "",
-        "textureMode": 0,
-        "tiltWithFlight": false,
-        "tint": [
-          50,
-          75,
-          100,
-          255
-        ],
-        "useSequence": false,
-        "visualOffset": [
-          0.0,
-          0.0
-        ],
-        "visualScale": 1.0
-      }
-    },
-    {
-      "id": 14,
-      "name": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW",
-      "position": [
-        -4.50274658203125,
-        492.29998779296875
-      ],
-      "size": [
-        283.3771057128906,
-        54.89996337890625
-      ],
-      "sprite": {
-        "animation": 0,
-        "columns": 1,
-        "firstFrame": 0,
-        "flipWithDirection": false,
-        "fps": 8.0,
-        "frames": 1,
-        "layer": 0,
-        "loop": true,
-        "preserveAspect": true,
-        "rotation": 0.0,
-        "rows": 1,
-        "sequence": [],
-        "texture": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_5.png",
-        "textureMode": 0,
-        "tiltWithFlight": false,
-        "tint": [
-          255,
-          255,
-          255,
-          255
-        ],
-        "useSequence": false,
-        "visualOffset": [
-          0.0,
-          0.0
-        ],
-        "visualScale": 1.0
-      }
-    },
-    {
-      "id": 15,
-      "name": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_2",
-      "position": [
-        295.3846435546875,
-        486.89990234375
-      ],
-      "size": [
-        268.9681396484375,
-        48.5999755859375
-      ],
-      "sprite": {
-        "animation": 0,
-        "columns": 1,
-        "firstFrame": 0,
-        "flipWithDirection": false,
-        "fps": 8.0,
-        "frames": 1,
-        "layer": 0,
-        "loop": true,
-        "preserveAspect": true,
-        "rotation": 0.0,
-        "rows": 1,
-        "sequence": [],
-        "texture": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_2.png",
-        "textureMode": 0,
-        "tiltWithFlight": false,
-        "tint": [
-          255,
-          255,
-          255,
-          255
-        ],
-        "useSequence": false,
-        "visualOffset": [
-          0.0,
-          0.0
-        ],
-        "visualScale": 1.0
-      }
-    },
-    {
-      "id": 16,
-      "name": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_3",
-      "position": [
-        515.1220092773438,
-        494.9999694824219
-      ],
-      "size": [
-        265.36578369140625,
-        46.79998779296875
-      ],
-      "sprite": {
-        "animation": 0,
-        "columns": 1,
-        "firstFrame": 0,
-        "flipWithDirection": false,
-        "fps": 8.0,
-        "frames": 1,
-        "layer": 0,
-        "loop": true,
-        "preserveAspect": true,
-        "rotation": 0.0,
-        "rows": 1,
-        "sequence": [],
-        "texture": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_3.png",
-        "textureMode": 0,
-        "tiltWithFlight": false,
-        "tint": [
-          255,
-          255,
-          255,
-          255
-        ],
-        "useSequence": false,
-        "visualOffset": [
-          0.0,
-          0.0
-        ],
-        "visualScale": 1.0
-      }
-    },
-    {
-      "id": 17,
-      "name": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_4",
-      "position": [
-        808.7052612304688,
-        304.20001220703125
-      ],
-      "size": [
-        288.780517578125,
-        53.100006103515625
-      ],
-      "sprite": {
-        "animation": 0,
-        "columns": 1,
-        "firstFrame": 0,
-        "flipWithDirection": false,
-        "fps": 8.0,
-        "frames": 1,
-        "layer": 0,
-        "loop": true,
-        "preserveAspect": true,
-        "rotation": 0.0,
-        "rows": 1,
-        "sequence": [],
-        "texture": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_4.png",
-        "textureMode": 0,
-        "tiltWithFlight": false,
-        "tint": [
-          255,
-          255,
-          255,
-          255
-        ],
-        "useSequence": false,
-        "visualOffset": [
-          0.0,
-          0.0
-        ],
-        "visualScale": 1.0
-      }
-    },
-    {
-      "id": 18,
-      "name": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_5",
-      "position": [
-        504.6046447753906,
-        286.9161071777344
-      ],
-      "size": [
-        160.00001525878906,
-        28.80000114440918
-      ],
-      "sprite": {
-        "animation": 0,
-        "columns": 1,
-        "firstFrame": 0,
-        "flipWithDirection": false,
-        "fps": 8.0,
-        "frames": 1,
-        "layer": 0,
-        "loop": true,
-        "preserveAspect": true,
-        "rotation": 0.0,
-        "rows": 1,
-        "sequence": [],
-        "texture": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_5.png",
-        "textureMode": 0,
+        "texture": "Gemini_Generated_Image_40znfp40znfp40zn_2.png",
+        "textureMode": 3,
         "tiltWithFlight": false,
         "tint": [
           255,
@@ -365,10 +74,10 @@
     {
       "boxCollider": true,
       "id": 19,
-      "name": "New Platform",
+      "name": "Ground",
       "position": [
-        18.59283447265625,
-        475.90008544921875
+        1.0159912109375,
+        484.6884765625
       ],
       "rigidbody": {
         "gravity": 980.0,
@@ -378,6 +87,8 @@
           0.0
         ]
       },
+      "rotateCollider": false,
+      "rotation": -0.08992627263069153,
       "size": [
         959.6058959960938,
         52.9000244140625
@@ -391,17 +102,381 @@
         "frames": 1,
         "layer": 0,
         "loop": true,
+        "parallax": 1.0,
         "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],
-        "texture": "",
-        "textureMode": 0,
+        "texture": "ground_texture_4.png",
+        "textureMode": 4,
         "tiltWithFlight": false,
         "tint": [
-          85,
-          145,
-          100,
+          255,
+          255,
+          255,
+          255
+        ],
+        "useSequence": false,
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
+      }
+    },
+    {
+      "boxCollider": true,
+      "id": 23,
+      "name": "New Platform",
+      "position": [
+        413.471923828125,
+        300.7775573730469
+      ],
+      "rigidbody": {
+        "gravity": 980.0,
+        "type": 0,
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
+      "rotateCollider": false,
+      "rotation": 0.0,
+      "size": [
+        229.0958251953125,
+        26.9530029296875
+      ],
+      "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 0,
+        "loop": true,
+        "parallax": 1.0,
+        "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
+        "texture": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_3.png",
+        "textureMode": 4,
+        "tiltWithFlight": false,
+        "tint": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "useSequence": false,
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
+      }
+    },
+    {
+      "boxCollider": true,
+      "id": 24,
+      "name": "Platform 1",
+      "position": [
+        167.39605712890625,
+        400.3796691894531
+      ],
+      "rigidbody": {
+        "gravity": 980.0,
+        "type": 0,
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
+      "rotateCollider": false,
+      "rotation": 0.0,
+      "size": [
+        259.3670959472656,
+        25.976503372192383
+      ],
+      "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 0,
+        "loop": true,
+        "parallax": 1.0,
+        "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
+        "texture": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_4.png",
+        "textureMode": 4,
+        "tiltWithFlight": false,
+        "tint": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "useSequence": false,
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
+      }
+    },
+    {
+      "boxCollider": true,
+      "id": 25,
+      "name": "New Platform",
+      "position": [
+        599.9820556640625,
+        190.4340057373047
+      ],
+      "rigidbody": {
+        "gravity": 980.0,
+        "type": 0,
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
+      "rotateCollider": false,
+      "rotation": 0.0,
+      "size": [
+        267.17901611328125,
+        25.976484298706055
+      ],
+      "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 0,
+        "loop": true,
+        "parallax": 1.0,
+        "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
+        "texture": "360_F_88981880_YjJManMJ6hJmKr5CZteFJAkEzXIh8mxW_2.png",
+        "textureMode": 4,
+        "tiltWithFlight": false,
+        "tint": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "useSequence": false,
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
+      }
+    },
+    {
+      "id": 28,
+      "name": "Enemy 3",
+      "position": [
+        647.5428466796875,
+        150.9764862060547
+      ],
+      "rotation": 0.0,
+      "size": [
+        40.83817672729492,
+        43.767662048339844
+      ],
+      "sprite": {
+        "animation": 0,
+        "columns": 4,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 4,
+        "layer": 0,
+        "loop": true,
+        "parallax": 1.0,
+        "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
+        "texture": "Enemy 1.png",
+        "textureMode": 3,
+        "tiltWithFlight": false,
+        "tint": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "useSequence": false,
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
+      }
+    },
+    {
+      "id": 30,
+      "name": "Enemy 1",
+      "position": [
+        235.93345642089844,
+        358.4629821777344
+      ],
+      "rotation": 0.0,
+      "size": [
+        40.83817672729492,
+        43.767662048339844
+      ],
+      "sprite": {
+        "animation": 0,
+        "columns": 4,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 4,
+        "layer": 0,
+        "loop": true,
+        "parallax": 1.0,
+        "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
+        "texture": "Enemy 1.png",
+        "textureMode": 3,
+        "tiltWithFlight": false,
+        "tint": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "useSequence": false,
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
+      }
+    },
+    {
+      "id": 31,
+      "name": "Enemy 2",
+      "position": [
+        448.3023376464844,
+        259.3309020996094
+      ],
+      "rotation": 0.0,
+      "size": [
+        40.83817672729492,
+        43.767662048339844
+      ],
+      "sprite": {
+        "animation": 0,
+        "columns": 4,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 4,
+        "layer": 0,
+        "loop": true,
+        "parallax": 1.0,
+        "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
+        "texture": "Enemy 1.png",
+        "textureMode": 3,
+        "tiltWithFlight": false,
+        "tint": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "useSequence": false,
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
+      }
+    },
+    {
+      "boxCollider": true,
+      "controller": {
+        "autoSpeed": 0.0,
+        "jump": 540.0,
+        "mode": 0,
+        "speed": 250.0
+      },
+      "id": 33,
+      "name": "Fire 1",
+      "position": [
+        89.25856018066406,
+        410.144775390625
+      ],
+      "rigidbody": {
+        "gravity": 980.0,
+        "type": 1,
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
+      "rotateCollider": false,
+      "rotation": 0.0,
+      "size": [
+        111.18986511230469,
+        33.352630615234375
+      ],
+      "sprite": {
+        "animation": 0,
+        "columns": 4,
+        "firstFrame": 0,
+        "flipWithDirection": true,
+        "fps": 15.0,
+        "frames": 4,
+        "layer": 10,
+        "loop": true,
+        "parallax": 1.0,
+        "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
+        "texture": "Gemini_Generated_Image_qvruoyqvruoyqvru.png",
+        "textureMode": 3,
+        "tiltWithFlight": false,
+        "tint": [
+          255,
+          255,
+          255,
           255
         ],
         "useSequence": false,
