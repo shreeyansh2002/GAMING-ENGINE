@@ -9,6 +9,7 @@ int main() {
     auto base=fs::temp_directory_path()/ ("Nova2D_test_"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
     try {
         if(!fs::create_directory(base)) throw std::runtime_error("Cannot create test folder.");
+        struct Cleanup { fs::path root; ~Cleanup(){std::error_code ec;fs::remove_all(root,ec);} } cleanup{base};
         auto a=base/"Chess", b=base/"Platformer"; EnsureFolders(a); EnsureFolders(b);
         AssetLibrary lib(a/"Assets"/"Imported");
         Registry scene;
@@ -38,6 +39,6 @@ int main() {
         Registry blank;AssetLibrary other(b/"Assets"/"Imported");SaveScene(b,"Main",blank,other,bg);
         Registry second;LoadScene(b,"Main",other,second,actual);Check(second.names.empty(),"Independent project not blank");
         Check(!ValidName("../bad")&&!ValidName("CON")&&ValidName("Stickman Fighter"),"Project name validation failed");
-        fs::remove_all(base);std::cout<<"Nova2D v0.3 core tests passed\n";return 0;
+        std::cout<<"Nova2D core tests passed\n";return 0;
     }catch(const std::exception& ex){std::cerr<<ex.what()<<"\n";return 1;}
 }

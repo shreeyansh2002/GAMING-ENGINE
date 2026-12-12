@@ -1,0 +1,604 @@
+{
+  "format": "nova2d-scene",
+  "version": 1,
+  "background": [
+    17,
+    28,
+    52,
+    255
+  ],
+  "cameraTarget": 1,
+  "entities": [
+    {
+      "id": 1,
+      "name": "Runner",
+      "position": [
+        100,
+        400
+      ],
+      "size": [
+        32,
+        44
+      ],
+      "sprite": {
+        "texture": "",
+        "tint": [
+          255,
+          193,
+          88,
+          255
+        ],
+        "layer": 5,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "firstFrame": 0,
+        "fps": 8,
+        "animation": 0,
+        "flipWithDirection": false,
+        "preserveAspect": false,
+        "visualScale": 1,
+        "visualOffset": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "tiltWithFlight": false,
+        "sequence": [],
+        "useSequence": false,
+        "loop": true
+      },
+      "boxCollider": true,
+      "rigidbody": {
+        "type": 1,
+        "gravity": 980,
+        "velocity": [
+          0,
+          0
+        ]
+      },
+      "controller": {
+        "mode": 0,
+        "speed": 260,
+        "jump": 520,
+        "autoSpeed": 0
+      },
+      "script": {
+        "file": "Runner.lua",
+        "enabled": true
+      }
+    },
+    {
+      "id": 2,
+      "name": "Island 1",
+      "position": [
+        -180,
+        450
+      ],
+      "size": [
+        460,
+        65
+      ],
+      "sprite": {
+        "texture": "",
+        "tint": [
+          40,
+          73,
+          94,
+          255
+        ],
+        "layer": 0,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "firstFrame": 0,
+        "fps": 8,
+        "animation": 0,
+        "flipWithDirection": false,
+        "preserveAspect": false,
+        "visualScale": 1,
+        "visualOffset": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "tiltWithFlight": false,
+        "sequence": [],
+        "useSequence": false,
+        "loop": true
+      },
+      "boxCollider": true
+    },
+    {
+      "id": 3,
+      "name": "Moss 1",
+      "position": [
+        -180,
+        450
+      ],
+      "size": [
+        460,
+        7
+      ],
+      "sprite": {
+        "texture": "",
+        "tint": [
+          83,
+          218,
+          181,
+          255
+        ],
+        "layer": 0,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "firstFrame": 0,
+        "fps": 8,
+        "animation": 0,
+        "flipWithDirection": false,
+        "preserveAspect": false,
+        "visualScale": 1,
+        "visualOffset": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "tiltWithFlight": false,
+        "sequence": [],
+        "useSequence": false,
+        "loop": true
+      }
+    },
+    {
+      "id": 4,
+      "name": "Island 2",
+      "position": [
+        330,
+        375
+      ],
+      "size": [
+        180,
+        65
+      ],
+      "sprite": {
+        "texture": "",
+        "tint": [
+          40,
+          73,
+          94,
+          255
+        ],
+        "layer": 0,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "firstFrame": 0,
+        "fps": 8,
+        "animation": 0,
+        "flipWithDirection": false,
+        "preserveAspect": false,
+        "visualScale": 1,
+        "visualOffset": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "tiltWithFlight": false,
+        "sequence": [],
+        "useSequence": false,
+        "loop": true
+      },
+      "boxCollider": true
+    },
+    {
+      "id": 5,
+      "name": "Moss 2",
+      "position": [
+        330,
+        375
+      ],
+      "size": [
+        180,
+        7
+      ],
+      "sprite": {
+        "texture": "",
+        "tint": [
+          83,
+          218,
+          181,
+          255
+        ],
+        "layer": 0,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "firstFrame": 0,
+        "fps": 8,
+        "animation": 0,
+        "flipWithDirection": false,
+        "preserveAspect": false,
+        "visualScale": 1,
+        "visualOffset": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "tiltWithFlight": false,
+        "sequence": [],
+        "useSequence": false,
+        "loop": true
+      }
+    },
+    {
+      "id": 6,
+      "name": "Island 3",
+      "position": [
+        570,
+        290
+      ],
+      "size": [
+        190,
+        65
+      ],
+      "sprite": {
+        "texture": "",
+        "tint": [
+          40,
+          73,
+          94,
+          255
+        ],
+        "layer": 0,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "firstFrame": 0,
+        "fps": 8,
+        "animation": 0,
+        "flipWithDirection": false,
+        "preserveAspect": false,
+        "visualScale": 1,
+        "visualOffset": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "tiltWithFlight": false,
+        "sequence": [],
+        "useSequence": false,
+        "loop": true
+      },
+      "boxCollider": true
+    },
+    {
+      "id": 7,
+      "name": "Moss 3",
+      "position": [
+        570,
+        290
+      ],
+      "size": [
+        190,
+        7
+      ],
+      "sprite": {
+        "texture": "",
+        "tint": [
+          83,
+          218,
+          181,
+          255
+        ],
+        "layer": 0,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "firstFrame": 0,
+        "fps": 8,
+        "animation": 0,
+        "flipWithDirection": false,
+        "preserveAspect": false,
+        "visualScale": 1,
+        "visualOffset": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "tiltWithFlight": false,
+        "sequence": [],
+        "useSequence": false,
+        "loop": true
+      }
+    },
+    {
+      "id": 8,
+      "name": "Island 4",
+      "position": [
+        840,
+        360
+      ],
+      "size": [
+        240,
+        65
+      ],
+      "sprite": {
+        "texture": "",
+        "tint": [
+          40,
+          73,
+          94,
+          255
+        ],
+        "layer": 0,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "firstFrame": 0,
+        "fps": 8,
+        "animation": 0,
+        "flipWithDirection": false,
+        "preserveAspect": false,
+        "visualScale": 1,
+        "visualOffset": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "tiltWithFlight": false,
+        "sequence": [],
+        "useSequence": false,
+        "loop": true
+      },
+      "boxCollider": true
+    },
+    {
+      "id": 9,
+      "name": "Moss 4",
+      "position": [
+        840,
+        360
+      ],
+      "size": [
+        240,
+        7
+      ],
+      "sprite": {
+        "texture": "",
+        "tint": [
+          83,
+          218,
+          181,
+          255
+        ],
+        "layer": 0,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "firstFrame": 0,
+        "fps": 8,
+        "animation": 0,
+        "flipWithDirection": false,
+        "preserveAspect": false,
+        "visualScale": 1,
+        "visualOffset": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "tiltWithFlight": false,
+        "sequence": [],
+        "useSequence": false,
+        "loop": true
+      }
+    },
+    {
+      "id": 10,
+      "name": "Island 5",
+      "position": [
+        1160,
+        280
+      ],
+      "size": [
+        220,
+        65
+      ],
+      "sprite": {
+        "texture": "",
+        "tint": [
+          40,
+          73,
+          94,
+          255
+        ],
+        "layer": 0,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "firstFrame": 0,
+        "fps": 8,
+        "animation": 0,
+        "flipWithDirection": false,
+        "preserveAspect": false,
+        "visualScale": 1,
+        "visualOffset": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "tiltWithFlight": false,
+        "sequence": [],
+        "useSequence": false,
+        "loop": true
+      },
+      "boxCollider": true
+    },
+    {
+      "id": 11,
+      "name": "Moss 5",
+      "position": [
+        1160,
+        280
+      ],
+      "size": [
+        220,
+        7
+      ],
+      "sprite": {
+        "texture": "",
+        "tint": [
+          83,
+          218,
+          181,
+          255
+        ],
+        "layer": 0,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "firstFrame": 0,
+        "fps": 8,
+        "animation": 0,
+        "flipWithDirection": false,
+        "preserveAspect": false,
+        "visualScale": 1,
+        "visualOffset": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "tiltWithFlight": false,
+        "sequence": [],
+        "useSequence": false,
+        "loop": true
+      }
+    },
+    {
+      "id": 12,
+      "name": "Island 6",
+      "position": [
+        1460,
+        230
+      ],
+      "size": [
+        400,
+        65
+      ],
+      "sprite": {
+        "texture": "",
+        "tint": [
+          40,
+          73,
+          94,
+          255
+        ],
+        "layer": 0,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "firstFrame": 0,
+        "fps": 8,
+        "animation": 0,
+        "flipWithDirection": false,
+        "preserveAspect": false,
+        "visualScale": 1,
+        "visualOffset": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "tiltWithFlight": false,
+        "sequence": [],
+        "useSequence": false,
+        "loop": true
+      },
+      "boxCollider": true
+    },
+    {
+      "id": 13,
+      "name": "Moss 6",
+      "position": [
+        1460,
+        230
+      ],
+      "size": [
+        400,
+        7
+      ],
+      "sprite": {
+        "texture": "",
+        "tint": [
+          83,
+          218,
+          181,
+          255
+        ],
+        "layer": 0,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "firstFrame": 0,
+        "fps": 8,
+        "animation": 0,
+        "flipWithDirection": false,
+        "preserveAspect": false,
+        "visualScale": 1,
+        "visualOffset": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "tiltWithFlight": false,
+        "sequence": [],
+        "useSequence": false,
+        "loop": true
+      }
+    },
+    {
+      "id": 14,
+      "name": "Finish gate",
+      "position": [
+        1700,
+        140
+      ],
+      "size": [
+        24,
+        90
+      ],
+      "sprite": {
+        "texture": "",
+        "tint": [
+          247,
+          122,
+          138,
+          255
+        ],
+        "layer": 0,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "firstFrame": 0,
+        "fps": 8,
+        "animation": 0,
+        "flipWithDirection": false,
+        "preserveAspect": false,
+        "visualScale": 1,
+        "visualOffset": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "tiltWithFlight": false,
+        "sequence": [],
+        "useSequence": false,
+        "loop": true
+      },
+      "boxCollider": true,
+      "trigger": true,
+      "script": {
+        "file": "Gate.lua",
+        "enabled": true
+      }
+    }
+  ]
+}

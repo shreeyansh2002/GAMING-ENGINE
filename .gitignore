@@ -11,3 +11,10 @@ imgui.ini
 /build-v03/
 /_backup_v03_*/
 
+
+/.tools/
+/build-*/
+_backups/
+.AssetTrash/
+Dist/
+*.json.bak

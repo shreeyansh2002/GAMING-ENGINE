@@ -36,16 +36,16 @@ inline void RequireUnused(const Registry& scene, int id, const std::string& name
 inline fs::path MoveUnusedToTrash(const fs::path& path, const fs::path& project) {
     const auto root = fs::canonical(project);
     const auto imported = root / "Assets" / "Imported";
-    if (fs::canonical(imported) != imported || !fs::is_regular_file(fs::symlink_status(path)))
+    if (fs::is_symlink(root/"Assets") || fs::is_symlink(imported) || !fs::is_regular_file(fs::symlink_status(path)))
         throw std::runtime_error("Unsafe imported asset path. No file moved.");
     const auto source = fs::canonical(path);
     auto ext = source.extension().u8string();
     std::transform(ext.begin(), ext.end(), ext.begin(), [](unsigned char c){ return static_cast<char>(std::tolower(c)); });
-    if (source.parent_path() != imported || source.filename() != path.filename() || ext != ".png")
+    if (!fs::equivalent(source.parent_path(),imported) || ext != ".png")
         throw std::runtime_error("Only project-owned imported PNGs may be moved.");
     const auto trash = root / ".AssetTrash";
     fs::create_directory(trash);
-    if (!fs::is_directory(trash) || fs::canonical(trash) != trash)
+    if (!fs::is_directory(trash) || fs::is_symlink(trash))
         throw std::runtime_error("Unsafe trash directory. No file moved.");
     auto destination = trash / source.filename();
     for (int suffix = 2; fs::exists(fs::symlink_status(destination)); ++suffix) {

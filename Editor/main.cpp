@@ -1,10 +1,12 @@
 #include "raylib.h"
+#include "Editor/Modules/History.hpp"
+#include "Engine/Scene/Export.hpp"
 #include "imgui.h"
 #include "rlImGui.h"
 #include "Editor/Modules/PluginManager.hpp"
 #include "Editor/Modules/AssetContextMenu.hpp"
 #include "Engine/ECS/Registry.hpp"
-#include "Engine/Physics/Physics.hpp"
+#include "Engine/Game.hpp"
 #include "Engine/Resources/AssetLibrary.hpp"
 #include "Engine/Scene/Project.hpp"
 #include <algorithm>
@@ -14,9 +16,6 @@
 #include <string>
 
 using namespace Nova;
-constexpr int WORLD_WIDTH = 960;
-constexpr int WORLD_HEIGHT = 540;
-
 static Entity AddPlatform(Registry& scene, const char* name, Vector2 pos, Vector2 size) {
     Entity id = scene.Create(name, pos, size, Color{85, 145, 100, 255});
     scene.bodies[id] = {BodyType::Static};
@@ -52,46 +51,6 @@ static Entity MakeDemo(Registry& scene, bool bird) {
     }
     return player;
 }
-static void NormalizeSprite(SpriteRenderer& s, const ImageAsset* asset) {
-    const int w = asset ? asset->texture.width : 1;
-    const int h = asset ? asset->texture.height : 1;
-    s.columns = std::clamp(s.columns, 1, std::min(128, w));
-    s.rows = std::clamp(s.rows, 1, std::min(128, h));
-    s.firstFrame = std::clamp(s.firstFrame, 0, s.columns*s.rows-1);
-    s.frames = std::clamp(s.frames, 1, s.columns*s.rows-s.firstFrame);
-    s.fps = std::clamp(s.fps, 1.0f, 60.0f);
-    s.visualScale = std::clamp(s.visualScale, 0.05f, 20.0f);
-}
-static int FrameCount(const SpriteRenderer& s) {
-    return s.useSequence && !s.sequence.empty() ? static_cast<int>(s.sequence.size()) : std::max(1,s.frames);
-}
-struct FrameView { const ImageAsset* image = nullptr; Rectangle source{}; };
-static FrameView CurrentFrame(const SpriteRenderer& s, const AssetLibrary& library) {
-    const int count = FrameCount(s);
-    const int index = std::clamp(static_cast<int>(s.elapsed*s.fps),0,count-1);
-    if (s.useSequence && !s.sequence.empty()) {
-        if (const auto* a = library.Get(s.sequence[index]))
-            return {a,{0,0,static_cast<float>(a->texture.width),static_cast<float>(a->texture.height)}};
-    }
-    if (const auto* a = library.Get(s.asset)) {
-        int cols = std::clamp(s.columns,1,a->texture.width), rows = std::clamp(s.rows,1,a->texture.height);
-        int cell = std::clamp(s.firstFrame+index,0,cols*rows-1);
-        float w = static_cast<float>(a->texture.width/cols), h = static_cast<float>(a->texture.height/rows);
-        return {a,{(cell%cols)*w,(cell/cols)*h,w,h}};
-    }
-    return {};
-}
-static Rectangle VisualBounds(Rectangle body, const SpriteRenderer& s, Rectangle source) {
-    float w=body.width,h=body.height;
-    if (s.preserveAspect && source.width>0 && source.height>0) {
-        float fit=std::min(w/source.width,h/source.height);
-        w=source.width*fit; h=source.height*fit;
-    }
-    w*=s.visualScale; h*=s.visualScale;
-    // Bottom-center anchor keeps feet on the collision ground; offsets are visual only.
-    return {body.x+(body.width-w)*0.5f+s.visualOffset.x,
-            body.y+body.height-h+s.visualOffset.y,w,h};
-}
 static void FitFrame(Registry& scene, Entity id, const AssetLibrary& library, bool limit) {
     auto& s=scene.sprites.at(id);
     auto f=CurrentFrame(s,library);
@@ -113,27 +72,15 @@ static void AddSequenceFrame(Registry& scene,Entity id,int asset,const AssetLibr
     if (!scene.Exists(id) || !library.Get(asset)) return;
     auto& s=scene.sprites[id];
     if (!s.asset) s.asset=asset;
+    if(s.sequence.size()>=16384) return;
     s.useSequence=true; s.sequence.push_back(asset); s.elapsed=0; s.tint=WHITE;
 }
 static Entity CreateSprite(Registry& scene, int asset, Vector2 pos, const AssetLibrary& library) {
     const auto* a=library.Get(asset);
-    if (!a) return 0;
+    if (!a || scene.names.size()>=20000) return 0;
     Entity id=scene.Create(a->path.stem().u8string(),pos,{64,64},WHITE);
     AssignAsset(scene,id,asset,library,true);
     return id;
-}
-static Entity HitSprite(const Registry& scene,const AssetLibrary& library,Vector2 p,bool includeBackground) {
-    auto order=scene.DrawOrder();
-    for (auto it=order.rbegin();it!=order.rend();++it) {
-        Entity id=*it; const auto& s=scene.sprites.at(id);
-        if (!includeBackground && s.layer<0) continue;
-        auto body=scene.Bounds(id); auto frame=CurrentFrame(s,library);
-        if (CheckCollisionPointRec(p,body) || (frame.image && CheckCollisionPointRec(p,VisualBounds(body,s,frame.source)))) return id;
-    }
-    // Transform-only entities can be selected and receive sprites too.
-    for(auto it=scene.transforms.rbegin();it!=scene.transforms.rend();++it)
-        if(!scene.sprites.count(it->first) && CheckCollisionPointRec(p,scene.Bounds(it->first))) return it->first;
-    return 0;
 }
 static Entity DropSprite(Registry& scene,int asset,Vector2 p,const AssetLibrary& library,bool forceNew,std::string& status) {
     if (!library.Get(asset)) return 0;
@@ -146,61 +93,6 @@ static Entity DropSprite(Registry& scene,int asset,Vector2 p,const AssetLibrary&
     target=CreateSprite(scene,asset,p,library);
     if (target) status="Created sprite: "+scene.names.at(target);
     return target;
-}
-static void UpdateAnimations(Registry& scene,const AssetLibrary& library,float dt,bool playing) {
-    for (auto& [id,s]:scene.sprites) {
-        NormalizeSprite(s,library.Get(s.asset));
-        bool animate=true;
-        if (playing && s.animation!=AnimationMode::Always) {
-            auto body=scene.bodies.find(id);
-            animate=body!=scene.bodies.end() && body->second.type==BodyType::Dynamic &&
-                (s.animation==AnimationMode::Moving?std::abs(body->second.velocity.x)>0.1f:!body->second.grounded);
-        }
-        int count=FrameCount(s);
-        if (animate && count>1) {
-            float duration=static_cast<float>(count)/s.fps;
-            s.elapsed=s.loop?std::fmod(s.elapsed+dt,duration):std::min(s.elapsed+dt,static_cast<float>(count-1)/s.fps);
-        } else s.elapsed=0;
-    }
-}
-static void RenderScene(const Registry& scene, const AssetLibrary& library, Color background, bool grid, bool edit, Entity selected) {
-    ClearBackground(background);
-    auto draw = [&](Entity id) {
-        const auto& s = scene.sprites.at(id);
-        Rectangle destination = scene.Bounds(id);
-        auto frame=CurrentFrame(s,library);
-        if (frame.image) {
-            Rectangle visual=VisualBounds(destination,s,frame.source);
-            Rectangle source=frame.source;
-            if (s.flipWithDirection && s.facingLeft) source.width=-source.width;
-            float angle=s.rotation;
-            auto c=scene.controllers.find(id); auto b=scene.bodies.find(id);
-            if (!edit && s.tiltWithFlight && c!=scene.controllers.end() && c->second.mode==ControlMode::Flappy && b!=scene.bodies.end())
-                angle+=std::clamp(b->second.velocity.y*0.08f,-25.0f,65.0f);
-            Vector2 pivot{visual.width/2,visual.height/2};
-            visual.x+=pivot.x; visual.y+=pivot.y;
-            DrawTexturePro(frame.image->texture,source,visual,pivot,angle,s.tint);
-        } else DrawRectangleRec(destination,s.tint);
-    };
-    auto order = scene.DrawOrder();
-    // Background layers are drawn first; the editing grid remains visible over them.
-    for (Entity id : order) if (scene.sprites.at(id).layer < 0) draw(id);
-    if (edit && grid) {
-        for (int x = 0; x < WORLD_WIDTH; x += 32) DrawLine(x, 0, x, WORLD_HEIGHT, Color{155, 170, 190, 40});
-        for (int y = 0; y < WORLD_HEIGHT; y += 32) DrawLine(0, y, WORLD_WIDTH, y, Color{155, 170, 190, 40});
-    }
-    for (Entity id : order) if (scene.sprites.at(id).layer >= 0) draw(id);
-    if (edit && scene.Exists(selected)) {
-        Rectangle r = scene.Bounds(selected);
-        if(scene.sprites.count(selected)) {
-            auto frame=CurrentFrame(scene.sprites.at(selected),library);
-            if (frame.image) DrawRectangleLinesEx(VisualBounds(r,scene.sprites.at(selected),frame.source),1,SKYBLUE);
-        }
-        DrawRectangleLinesEx(r, 2, scene.colliders.count(selected)?GOLD:LIGHTGRAY);
-        float handle = std::min({12.0f, r.width, r.height});
-        DrawRectangleRec({r.x+r.width-handle, r.y+r.height-handle, handle, handle}, GOLD);
-        DrawText(scene.names.at(selected).c_str(), static_cast<int>(r.x), std::max(0, static_cast<int>(r.y)-18), 16, RAYWHITE);
-    }
 }
 struct ViewRect {
     ImVec2 min{0, 0}, max{0, 0};
@@ -232,9 +124,11 @@ static void DrawInspector(Registry& scene, Entity selected, const AssetLibrary& 
     ImGui::BeginDisabled(playing);
     if (scene.Exists(selected)) {
         ImGui::PushID(static_cast<int>(selected));
-        char name[128];
+        char name[4097];
         std::snprintf(name, sizeof(name), "%s", scene.names.at(selected).c_str());
         if (ImGui::InputText("Name", name, sizeof(name))) scene.names[selected] = name;
+        bool follow=scene.cameraTarget==selected;
+        if(ImGui::Checkbox("Follow with game camera",&follow)) scene.cameraTarget=follow?selected:0;
         auto& t = scene.transforms.at(selected);
         if (ImGui::CollapsingHeader("Transform", ImGuiTreeNodeFlags_DefaultOpen)) {
             ImGui::DragFloat("Position X", &t.position.x, 1);
@@ -338,7 +232,7 @@ static void DrawInspector(Registry& scene, Entity selected, const AssetLibrary& 
             if (ImGui::Combo("Animate when",&mode,modes,3)) {s.animation=static_cast<AnimationMode>(mode);s.elapsed=0;}
             ImGui::Checkbox("Flip with direction",&s.flipWithDirection);
             ImGui::Checkbox("Tilt while flying",&s.tiltWithFlight);
-            ImGui::Text("Frame %d / %d",std::clamp(static_cast<int>(s.elapsed*s.fps)+1,1,FrameCount(s)),FrameCount(s));
+            ImGui::Text("Frame %d / %d",std::clamp(static_cast<int>(s.elapsed*s.fps+0.0001f)+1,1,FrameCount(s)),FrameCount(s));
             auto current=CurrentFrame(s,library);
             if (current.image) {
                 float fit=std::min(120.0f/current.source.width,80.0f/current.source.height);
@@ -352,6 +246,7 @@ static void DrawInspector(Registry& scene, Entity selected, const AssetLibrary& 
         }
         if (scene.colliders.count(selected)) {
             if(ImGui::CollapsingHeader("Box Collider 2D",ImGuiTreeNodeFlags_DefaultOpen)) {
+                ImGui::Checkbox("Trigger (no collision)",&scene.colliders.at(selected).trigger);
                 ImGui::TextWrapped("Uses Transform width and height. Collider without a body acts as a static obstacle.");
                 if(ImGui::Button("Remove Box Collider",{-1,0})) scene.colliders.erase(selected);
             }
@@ -362,14 +257,15 @@ static void DrawInspector(Registry& scene, Entity selected, const AssetLibrary& 
                 char file[128]; std::snprintf(file,sizeof(file),"%s",script.file.c_str());
                 if(ImGui::InputText("Lua filename",file,sizeof(file))) script.file=file;
                 ImGui::Checkbox("Enabled",&script.enabled);
-                ImGui::TextWrapped("Script reference is saved with the scene. Lua execution is not available in v0.3.");
+                ImGui::TextWrapped("Scripts reload on Play. on_update(dt) can edit x, y, vx and vy.");
                 if(ImGui::Button("Create starter Lua file",{-1,0})) {
                     try {
                         if(script.file.empty()) script.file="Behaviour_"+std::to_string(selected)+".lua";
                         if(!ValidScript(script.file)) throw std::runtime_error("Enter a simple .lua filename.");
                         auto path=projectRoot/"Scripts"/fs::u8path(script.file);
+                        if(fs::is_symlink(path.parent_path()) || fs::is_symlink(path)) throw std::runtime_error("Linked script path.");
                         if(fs::exists(path)) status="Script already exists: "+path.u8string();
-                        else { std::ofstream out(path); out<<"-- Nova2D script template (runtime planned)\nfunction on_start()\nend\n\nfunction on_update(dt)\nend\n"; out.close(); if(!out) throw std::runtime_error("Cannot create script."); status="Created "+path.u8string(); }
+                        else { std::ofstream out(path); out<<"-- Nova2D fixed-step script\nfunction on_start()\nend\n\nfunction on_update(dt)\nend\n"; out.close(); if(!out) throw std::runtime_error("Cannot create script."); status="Created "+path.u8string(); }
                     } catch(const std::exception& ex) {status=ex.what();}
                 }
                 if(ImGui::Button("Remove Script attachment",{-1,0})) scene.scripts.erase(selected);
@@ -403,10 +299,10 @@ static void DrawInspector(Registry& scene, Entity selected, const AssetLibrary& 
             }
             if (type == 2) {
                 auto& body = scene.bodies.at(selected);
-                ImGui::DragFloat("Gravity", &body.gravity, 10, 0, 5000);
-                ImGui::DragFloat("Initial velocity X", &body.velocity.x, 1, -1600, 1600);
-                ImGui::DragFloat("Initial velocity Y", &body.velocity.y, 1, -1600, 1600);
-                body.gravity = std::clamp(body.gravity, 0.0f, 5000.0f);
+                ImGui::DragFloat("Gravity", &body.gravity, 10, -5000, 5000);
+                ImGui::DragFloat("Initial velocity X", &body.velocity.x, 1, -5000, 5000);
+                ImGui::DragFloat("Initial velocity Y", &body.velocity.y, 1, -5000, 5000);
+                body.gravity = std::clamp(body.gravity, -5000.0f, 5000.0f);
                 int movement = 0;
                 if (scene.controllers.count(selected)) movement = scene.controllers.at(selected).mode == ControlMode::Platformer ? 1 : 2;
                 const char* movements[] = {"None", "Platformer", "Flappy bird"};
@@ -439,20 +335,22 @@ static void DrawInspector(Registry& scene, Entity selected, const AssetLibrary& 
     ImGui::EndDisabled();
 }
 
-int main() {
-    SetConfigFlags(FLAG_WINDOW_RESIZABLE);
-    InitWindow(1440, 850, "Nova2D Engine - Visual Editor v0.3");
+static int RunEditor(bool smoke) {
+    SetConfigFlags(FLAG_WINDOW_RESIZABLE | (smoke ? FLAG_WINDOW_HIDDEN : 0));
+    InitWindow(1440, 850, "Nova2D Engine - Visual Editor v0.4");
+    if(!IsWindowReady()) return 1;
+    struct WindowGuard { ~WindowGuard(){ CloseWindow(); } } window;
     SetWindowMinSize(1080, 690); SetExitKey(KEY_NULL); SetTargetFPS(60);
     rlImGuiSetup(true);
+    struct GuiGuard { ~GuiGuard(){ Nova::Editor::ShutdownPlugins(); rlImGuiShutdown(); } } gui;
     ImGuiStyle& style = ImGui::GetStyle();
     style.WindowRounding = 4; style.ChildRounding = 4; style.FrameRounding = 4;
     ImGui::GetIO().IniFilename = nullptr;
     RenderTexture2D viewport = LoadRenderTexture(WORLD_WIDTH, WORLD_HEIGHT);
-    if (!viewport.id) { rlImGuiShutdown(); CloseWindow(); return 1; }
-    std::error_code ec;
-    fs::path root = fs::current_path(ec);
-    fs::path candidate = (fs::u8path(GetApplicationDirectory()) / "..").lexically_normal();
-    if (fs::exists(candidate / "CMakeLists.txt", ec)) root = candidate;
+    if (!viewport.id) return 1;
+    struct ViewGuard { RenderTexture2D rt; ~ViewGuard(){ UnloadRenderTexture(rt); } } guard{viewport};
+    const auto app=fs::u8path(GetApplicationDirectory());
+    const auto root=fs::exists(app/"Games") ? app : fs::u8path(NOVA_SOURCE_ROOT);
     const fs::path projectsRoot=root/"Games";
     AssetLibrary library(projectsRoot/"ForestAdventure"/"Assets"/"Imported");
     std::string status = "Create a project or open ForestAdventure to continue the legacy demo.";
@@ -469,16 +367,23 @@ int main() {
     Drag drag = Drag::None;
     Vector2 dragStart{}, positionStart{}, sizeStart{};
     float accumulator = 0;
-    constexpr float fixedStep = 1.0f/60.0f;
+    Scripts scripts;
+    Camera2D camera{{},{},0,1};
+    bool snap=false,refresh=false,quit=false,profiler=false;
+    Nova::Editor::History history;
+    enum class Action { None, Exit, Projects, Open, Create };
+    Action pending=Action::None;
+    std::string destination;
     ViewRect previousView, previousInspector;
     std::map<Entity,ViewRect> previousHierarchy;
     int chosenAsset=0;
     Nova::Editor::AssetContextMenu assetContext;
     bool forceNewSprite=false;
     char importPath[1024] = {};
+    ImGuiTextFilter assetFilter;
     int pendingTemplate = -1;
     auto saveCurrent=[&]() {
-        try { SaveScene(projectRoot,sceneName,scene,library,background); SaveProject(projectRoot,projectName,sceneName); status="Saved "+sceneName; return true; }
+        try { SaveScene(projectRoot,sceneName,scene,library,background); SaveProject(projectRoot,projectName,sceneName); history.MarkSaved(); status="Saved "+sceneName; return true; }
         catch(const std::exception& ex) {status=std::string("Save failed: ")+ex.what(); return false;}
     };
     auto openProject=[&](const std::string& name,bool create) {
@@ -488,18 +393,32 @@ int main() {
             if(create && fs::exists(dir)) throw std::runtime_error("Project already exists. Open it instead.");
             bool legacy=!create && name=="ForestAdventure" && !fs::exists(dir/"project.json");
             if(!create && !legacy && !fs::exists(dir/"project.json")) throw std::runtime_error("Project manifest is missing.");
-            EnsureFolders(dir);
-            library.Reset(dir/"Assets"/"Imported",status);
+            auto working=dir;
+            if(create) {
+                fs::create_directories(projectsRoot);
+                working=projectsRoot/(".creating-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
+                if(!fs::create_directory(working)) throw std::runtime_error("Cannot create project staging directory.");
+            }
+            struct Cleanup {
+                fs::path path;
+                ~Cleanup(){ if(!path.empty()) { std::error_code ec; fs::remove_all(path,ec); } }
+            } cleanup{create?working:fs::path{}};
+            EnsureFolders(working);
+            AssetLibrary nextLibrary(dir/"Assets"/"Imported");
+            if(!create) nextLibrary.Scan(status);
             Registry next; Color bg{37,48,65,255}; std::string nextScene="Main";
             if(create || legacy) {
                 if(fs::exists(ScenePath(dir,nextScene))) throw std::runtime_error("Main scene already exists; restore its project.json rather than overwrite it.");
                 if(legacy) MakeDemo(next,false);
-                SaveScene(dir,nextScene,next,library,bg); SaveProject(dir,name,nextScene);
-            } else { nextScene=LastScene(dir); LoadScene(dir,nextScene,library,next,bg); }
+                SaveScene(working,nextScene,next,nextLibrary,bg); SaveProject(working,name,nextScene);
+                if(create) {fs::rename(working,dir);cleanup.path.clear();}
+            } else { nextScene=LastScene(dir); LoadScene(dir,nextScene,nextLibrary,next,bg); }
+            library=std::move(nextLibrary);
             scene=std::move(next); original=Registry{}; background=bg; projectRoot=dir;projectName=name;sceneName=nextScene;
             selected=scene.names.empty()?0:scene.names.begin()->first;
             assetContext.Reset(); chosenAsset=0; drag=Drag::None; previousView={};previousInspector={};previousHierarchy.clear(); pendingTemplate=-1;
             playing=paused=false; accumulator=0;jumpRequested=false;manager=false;newScene[0]=0;
+            newProject[0]=0; history.Reset(scene,background); camera={{},{},0,1};
             status="Opened "+name+" / "+sceneName;
         } catch(const std::exception& ex) {status=std::string("Open/create failed: ")+ex.what();}
     };
@@ -508,22 +427,46 @@ int main() {
             auto path=ScenePath(projectRoot,name);
             if(create && fs::exists(path)) throw std::runtime_error("Scene already exists.");
             if(!create && name==sceneName) return;
-            if(!saveCurrent()) return;
             Registry next; Color bg{37,48,65,255};
             if(create) SaveScene(projectRoot,name,next,library,bg); else LoadScene(projectRoot,name,library,next,bg);
             SaveProject(projectRoot,projectName,name);
             scene=std::move(next);background=bg;sceneName=name;selected=0;drag=Drag::None;previousView={};previousInspector={};previousHierarchy.clear();
+            history.Reset(scene,background); camera={{},{},0,1}; newScene[0]=0;
             status="Opened scene: "+name;
         } catch(const std::exception& ex) {status=std::string("Scene operation failed: ")+ex.what();}
     };
-    while (!WindowShouldClose()) {
+    auto stop=[&](){
+        scripts.Stop(); scene=std::move(original); playing=paused=false;
+        accumulator=0; jumpRequested=false; drag=Drag::None;
+    };
+    auto proceed=[&]() {
+        auto action=pending;
+        pending=Action::None;
+        if(action==Action::Exit) quit=true;
+        if(action==Action::Projects) manager=true;
+        if(action==Action::Open || action==Action::Create) switchScene(destination,action==Action::Create);
+    };
+    int frames=0;
+    if(smoke) {
+        manager=false;
+        selected=MakeDemo(scene,false);
+        history.Reset(scene,background);
+    }
+    while (!quit) {
+        if(smoke && ++frames>5) break;
+        if(WindowShouldClose()) {
+            if(manager || !history.Dirty()) break;
+            if(playing) stop();
+            pending=Action::Exit;
+        }
+        if(IsKeyPressed(KEY_F9)) profiler=!profiler;
         if(manager) {
             if(IsFileDropped()) {auto dropped=LoadDroppedFiles();UnloadDroppedFiles(dropped);}
             std::string requested;bool create=false;
             BeginDrawing();ClearBackground(BLACK);rlImGuiBegin();
             ImGui::SetNextWindowPos({0,0});ImGui::SetNextWindowSize({static_cast<float>(GetScreenWidth()),static_cast<float>(GetScreenHeight())});
             ImGui::Begin("Project Manager",nullptr,ImGuiWindowFlags_NoTitleBar|ImGuiWindowFlags_NoResize|ImGuiWindowFlags_NoMove|ImGuiWindowFlags_NoSavedSettings);
-            ImGui::TextUnformatted("NOVA2D v0.3  |  PROJECT MANAGER");ImGui::Separator();
+            ImGui::TextUnformatted("NOVA2D v0.4  |  PROJECT MANAGER");ImGui::Separator();
             ImGui::TextWrapped("Each game has independent scenes, assets and scripts. Start with an empty project or open an existing one.");
             ImGui::Text("Projects: %s",projectsRoot.u8string().c_str());
             ImGui::SetNextItemWidth(360);ImGui::InputText("New project name",newProject,sizeof(newProject));ImGui::SameLine();
@@ -539,106 +482,92 @@ int main() {
             }
             ImGui::EndChild();ImGui::TextWrapped("%s",status.c_str());
             ImGui::End();
-            Nova::Editor::DrawPluginManager(root / "Plugins", IsKeyPressed(KEY_F8));
+            Nova::Editor::DrawPluginManager(app / "Plugins", IsKeyPressed(KEY_F8) || (smoke && frames==1));
             rlImGuiEnd(); EndDrawing();
             if(!requested.empty()) openProject(requested,create);
             continue;
         }
         float dt = std::min(GetFrameTime(), 0.1f);
-        // Native Explorer drops: on an entity/Inspector = attach, on empty canvas = create.
-        if (IsFileDropped()) {
-            FilePathList files=LoadDroppedFiles();
-            if (!playing) {
-                Vector2 m=GetMousePosition(); ImVec2 mouse{m.x,m.y};
-                std::vector<int> imported;
-                for (unsigned int i=0;i<files.count;++i) {
-                    int id=library.Import(fs::u8path(files.paths[i]),status);
-                    if (id) imported.push_back(id);
-                }
-                if (!imported.empty()) {
-                    chosenAsset=imported.front();
-                    Entity target=0;
-                    if (!forceNewSprite && previousView.Contains(mouse)) target=HitSprite(scene,library,previousView.World(mouse),false);
-                    if (!target && previousInspector.Contains(mouse) && scene.Exists(selected)) target=selected;
-                    if (!target) for (const auto& [id,rect]:previousHierarchy) if (rect.Contains(mouse) && scene.Exists(id)) {target=id;break;}
-                    if (target) {
-                        selected=target;
-                        AssignAsset(scene,target,imported.front(),library,false);
-                        if (imported.size()>1) {
-                            std::stable_sort(imported.begin(),imported.end(),[&](int a,int b){return library.Get(a)->name<library.Get(b)->name;});
-                            for (int id:imported) AddSequenceFrame(scene,target,id,library);
-                            status="PNG sequence attached to "+scene.names.at(target)+" (filename order).";
-                        } else status="Texture attached to "+scene.names.at(target)+" (movement preserved).";
-                    } else if (previousView.Contains(mouse)) {
-                        Vector2 p=previousView.World(mouse);
-                        for (int id:imported) {selected=CreateSprite(scene,id,p,library);p.x+=20;p.y+=20;}
-                    } else status="Imported PNG(s). Select a character and attach an asset or add animation frames.";
-                    drag=Drag::None;
-                }
-            } else status="Stop the game before importing assets.";
-            UnloadDroppedFiles(files);
-        }
         if (playing && !paused) {
-            float direction = 0;
-            if (IsWindowFocused()) {
-                if (IsKeyDown(KEY_A) || IsKeyDown(KEY_LEFT)) direction -= 1;
-                if (IsKeyDown(KEY_D) || IsKeyDown(KEY_RIGHT)) direction += 1;
-                if (IsKeyPressed(KEY_SPACE)) jumpRequested = true;
-            } else jumpRequested = false;
-            accumulator += dt;
-            while (accumulator >= fixedStep) {
-                UpdatePhysics(scene, fixedStep, {direction, jumpRequested});
-                jumpRequested = false; accumulator -= fixedStep;
+            bool capture=ImGui::GetIO().WantCaptureKeyboard || !IsWindowFocused();
+            auto input=capture?GameInput{}:PollInput();
+            jumpRequested=!capture && (jumpRequested || input.jump);
+            accumulator+=dt;
+            while(accumulator>=FixedStep) {
+                Tick(scene,library,scripts,{input.direction,jumpRequested});
+                accumulator-=FixedStep;
+                jumpRequested=false;
             }
-            for (auto& [id, body] : scene.bodies) {
-                auto& t = scene.transforms.at(id);
-                if (scene.controllers.count(id) && body.type == BodyType::Dynamic && (t.position.y > WORLD_HEIGHT+120 || t.position.x > WORLD_WIDTH+120 || t.position.x+t.size.x < -120 || t.position.y+t.size.y < -120)) {
-                    if (original.Exists(id)) t = original.transforms.at(id);
-                    body.velocity = {0,0}; body.grounded = false;
-                }
-            }
-            UpdateAnimations(scene, library, dt, true);
+            if(!scripts.error.empty()) status=scripts.error;
         } else if (!playing && previewAnimations) UpdateAnimations(scene, library, dt, false);
         BeginTextureMode(viewport);
-        RenderScene(scene, library, background, grid, !playing, selected);
+        auto viewCamera=playing?GameCamera(scene):camera;
+        BeginMode2D(viewCamera);
+        RenderScene(scene, library, background, grid, !playing, selected,viewCamera);
+        EndMode2D();
         EndTextureMode();
         BeginDrawing(); ClearBackground(BLACK); rlImGuiBegin();
         ImGui::SetNextWindowPos({0,0});
         ImGui::SetNextWindowSize({static_cast<float>(GetScreenWidth()), static_cast<float>(GetScreenHeight())});
         ImGui::Begin("Nova2D", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoSavedSettings);
-        ImGui::Text("NOVA2D v0.3 | %s / %s",projectName.c_str(),sceneName.c_str());
+        ImGui::Text("NOVA2D v0.4 | %s / %s%s",projectName.c_str(),sceneName.c_str(),history.Dirty()?" *":"");
+        if(profiler) {
+            static float times[180]{};
+            static int offset=0;
+            times[offset]=GetFrameTime()*1000;
+            offset=(offset+1)%180;
+            ImGui::Begin("Frame profiler (F9)",&profiler);
+            ImGui::Text("%.2f ms | %zu entities | %zu bodies",GetFrameTime()*1000,scene.names.size(),scene.bodies.size());
+            ImGui::PlotLines("ms",times,180,offset,nullptr,0,50,{320,90});
+            ImGui::End();
+        }
         ImGui::SameLine(); Nova::Editor::DrawPluginToggle();
         ImGui::BeginDisabled(playing);
         if(ImGui::Button("Save Scene")) saveCurrent();ImGui::SameLine();
-        if(ImGui::Button("Save & Projects")) {if(saveCurrent()) manager=true;}
+        if(ImGui::Button("Projects")) pending=Action::Projects;
+        ImGui::SameLine();
+        if(ImGui::Button("Export game") && saveCurrent()) {
+            try {
+                auto path=ExportGame(projectRoot,app/"Nova2D_Runtime" NOVA_EXE_SUFFIX);
+                status="Exported to "+path.u8string();
+            } catch(const std::exception& ex) { status=ex.what(); }
+        }
+        bool shortcuts=!playing && !ImGui::GetIO().WantTextInput && ImGui::GetIO().KeyCtrl && pending==Action::None;
+        ImGui::SameLine();
+        if(ImGui::Button("Undo") || (shortcuts && IsKeyPressed(KEY_Z))) history.Move(-1,scene,background);
+        ImGui::SameLine();
+        if(ImGui::Button("Redo") || (shortcuts && IsKeyPressed(KEY_Y))) history.Move(1,scene,background);
+        if(!scene.Exists(selected)) selected=0;
         ImGui::SameLine();
         if(ImGui::BeginCombo("Open scene",sceneName.c_str())) {
             for(const auto& name:ListNames(projectRoot/"Scenes",false))
-                if(ImGui::Selectable(name.c_str(),name==sceneName)) switchScene(name,false);
+                if(ImGui::Selectable(name.c_str(),name==sceneName)) {pending=Action::Open;destination=name;}
             ImGui::EndCombo();
         }
         ImGui::SetNextItemWidth(180);ImGui::InputTextWithHint("##newscene","New scene name",newScene,sizeof(newScene));ImGui::SameLine();
-        if(ImGui::Button("New blank scene")) {switchScene(newScene,true);}
+        if(ImGui::Button("New blank scene")) {pending=Action::Create;destination=newScene;}
         if(!playing && (IsKeyDown(KEY_LEFT_CONTROL)||IsKeyDown(KEY_RIGHT_CONTROL)) && IsKeyPressed(KEY_S)) saveCurrent();
         ImGui::EndDisabled();
         ImGui::Separator();
         ImGui::BeginDisabled(playing);
-        if (ImGui::Button("Play", {66,28})) { original = scene; playing = true; paused = false; drag = Drag::None; accumulator = 0; jumpRequested = false; }
+        if (ImGui::Button("Play", {66,28})) { original = scene; scripts.Start(scene,projectRoot); playing = true; paused = false; drag = Drag::None; accumulator = 0; jumpRequested = false; }
         ImGui::EndDisabled(); ImGui::SameLine(); ImGui::BeginDisabled(!playing);
-        if (ImGui::Button(paused ? "Resume" : "Pause", {68,28})) { paused = !paused; jumpRequested = false; }
+        if (ImGui::Button(paused ? "Resume" : "Pause", {68,28})) { paused = !paused; scripts.audio.Pause(paused); jumpRequested = false; }
         ImGui::SameLine();
-        if (ImGui::Button("Stop", {66,28})) { scene = original; playing = paused = false; accumulator = 0; jumpRequested = false; drag = Drag::None; }
+        if (ImGui::Button("Stop", {66,28})) { stop(); }
         ImGui::EndDisabled(); ImGui::SameLine(); ImGui::Text("%s | %d FPS", playing ? (paused ? "PAUSED" : "PLAY MODE") : "EDIT MODE", GetFPS());
         ImGui::Separator();
         float top = std::max(100.0f, ImGui::GetContentRegionAvail().y - 185.0f - style.ItemSpacing.y);
         ImGui::BeginChild("Hierarchy", {205,top}, ImGuiChildFlags_Borders);
         ImGui::TextUnformatted("SCENE HIERARCHY"); ImGui::Separator(); ImGui::BeginDisabled(playing);
+        ImGui::BeginDisabled(scene.names.size()>=20000);
         if (ImGui::Button("+ Empty Object", {-1,26})) selected=scene.CreateEmpty("Empty Object",{350,150});
         if (ImGui::Button("+ Sprite Object", {-1,26})) selected = scene.Create("New Object", {350,150}, {50,50}, ORANGE);
         if (ImGui::Button("+ Platform", {-1,26})) selected = AddPlatform(scene, "New Platform", {350,250}, {150,25});
         if (ImGui::Button("+ Player", {-1,26})) selected = AddCharacter(scene, false, {100,250});
         if (ImGui::Button("+ Bird", {-1,26})) selected = AddCharacter(scene, true, {140,180});
         if (ImGui::Button("+ Background", {-1,26})) { selected = scene.Create("Background", {0,0}, {960,540}, Color{50,75,100,255}); scene.sprites[selected].layer = -100; scene.sprites[selected].preserveAspect=false; }
+        ImGui::EndDisabled();
         if (ImGui::BeginCombo("Template", "Choose...")) {
             if (ImGui::Selectable("Empty scene")) pendingTemplate = 0;
             if (ImGui::Selectable("Platformer test")) pendingTemplate = 1;
@@ -649,13 +578,22 @@ int main() {
         previousHierarchy.clear();
         for (const auto& [id,name]:scene.names) {
             ImGui::PushID(static_cast<int>(id));
-            if (ImGui::Selectable(name.c_str(),selected==id)) {selected=id;drag=Drag::None;}
-            previousHierarchy[id]={ImGui::GetItemRectMin(),ImGui::GetItemRectMax()};
+            auto labelPos=ImGui::GetCursorScreenPos();
+            if (ImGui::Selectable("##entity",selected==id)) {selected=id;drag=Drag::None;}
+            if (ImGui::IsItemVisible()) {
+                auto list=ImGui::GetWindowDrawList();
+                list->AddText(labelPos,ImGui::GetColorU32(ImGuiCol_Text),name.empty()?"(unnamed)":name.c_str());
+                auto lo=ImGui::GetItemRectMin(), hi=ImGui::GetItemRectMax();
+                auto a=list->GetClipRectMin(), b=list->GetClipRectMax();
+                previousHierarchy[id]={{std::max(lo.x,a.x),std::max(lo.y,a.y)},{std::min(hi.x,b.x),std::min(hi.y,b.y)}};
+            }
             if (!playing) if (int asset=AssetPayload()) {AssignAsset(scene,id,asset,library,false);selected=id;drag=Drag::None;status="Texture attached to "+name;}
             ImGui::PopID();
         }
         ImGui::Separator(); ImGui::BeginDisabled(playing || !scene.Exists(selected));
+        ImGui::BeginDisabled(scene.names.size()>=20000);
         if(ImGui::Button("Duplicate selected",{-1,26})) {selected=scene.Duplicate(selected);drag=Drag::None;}
+        ImGui::EndDisabled();
         if (ImGui::Button("Delete selected", {-1,26})) { scene.Destroy(selected); selected = 0; drag = Drag::None; }
         ImGui::EndDisabled(); ImGui::Text("Entities: %d", static_cast<int>(scene.names.size()));
         ImGui::EndChild(); ImGui::SameLine();
@@ -664,8 +602,10 @@ int main() {
         ImGui::TextUnformatted(playing ? "GAME VIEW" : "SCENE VIEW");
         if (playing) ImGui::TextDisabled("A/D or arrows: move | SPACE: jump/flap");
         else { ImGui::Checkbox("Grid",&grid); ImGui::SameLine(); ImGui::Checkbox("Preview animations",&previewAnimations);
+            ImGui::SameLine(); ImGui::Checkbox("Snap 32",&snap); ImGui::SameLine();
+            if(ImGui::Button("Reset view")) camera={{},{},0,1};
             ImGui::Checkbox("Always create new sprite on canvas drop",&forceNewSprite);
-            ImGui::TextDisabled("Drop onto object to attach; empty canvas creates sprite. Gold corner resizes body."); }
+            ImGui::TextDisabled("Wheel to zoom | Middle drag to pan | F to frame | Gold corner resizes"); }
         ImGui::Separator();
         ViewRect view;
         ImVec2 avail = ImGui::GetContentRegionAvail();
@@ -674,15 +614,33 @@ int main() {
             view = {ImGui::GetItemRectMin(), ImGui::GetItemRectMax()};
             if (!playing && view.Valid()) {
                 ImVec2 mouse = ImGui::GetIO().MousePos;
-                Vector2 p = view.World(mouse);
+                Vector2 p = GetScreenToWorld2D(view.World(mouse),camera);
                 const bool hovered = ImGui::IsItemHovered();
+                if(hovered) {
+                    float wheel=ImGui::GetIO().MouseWheel;
+                    if(wheel!=0) {
+                        camera.zoom=std::clamp(camera.zoom*std::pow(1.15f,wheel),0.1f,12.f);
+                        auto after=GetScreenToWorld2D(view.World(mouse),camera);
+                        camera.target.x+=p.x-after.x;camera.target.y+=p.y-after.y;
+                    }
+                    if(ImGui::IsMouseDown(ImGuiMouseButton_Middle)) {
+                        auto delta=ImGui::GetIO().MouseDelta;
+                        float scale=WORLD_WIDTH/((view.max.x-view.min.x)*camera.zoom);
+                        camera.target.x-=delta.x*scale; camera.target.y-=delta.y*scale;
+                    }
+                    if(IsKeyPressed(KEY_F) && scene.Exists(selected) && !ImGui::GetIO().WantTextInput) {
+                        auto r=scene.Bounds(selected);
+                        camera.target={r.x+r.width/2-WORLD_WIDTH/(2*camera.zoom),r.y+r.height/2-WORLD_HEIGHT/(2*camera.zoom)};
+                    }
+                }
                 if (int asset=AssetPayload()) {Entity target=DropSprite(scene,asset,p,library,forceNewSprite,status);if(target) selected=target;drag=Drag::None;}
                 if (hovered && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
                     drag = Drag::None;
                     if (scene.Exists(selected)) {
                         Rectangle r = scene.Bounds(selected);
                         float hx = r.x+r.width, hy = r.y+r.height;
-                        float tol = 12.0f*WORLD_WIDTH/(view.max.x-view.min.x);
+                        auto hit=HitSprite(scene,library,p,true);
+                        float tol = (!hit || hit==selected) ? std::min({10.f,r.width/3,r.height/3}) : -1.f;
                         if (std::abs(p.x-hx) <= tol && std::abs(p.y-hy) <= tol) drag = Drag::Resize;
                     }
                     if (drag != Drag::Resize) {
@@ -697,7 +655,8 @@ int main() {
                 else if (scene.Exists(selected) && drag != Drag::None) {
                     auto& t = scene.transforms.at(selected);
                     if (drag == Drag::Move) t.position = {positionStart.x+p.x-dragStart.x, positionStart.y+p.y-dragStart.y};
-                    else t.size = {std::clamp(sizeStart.x+p.x-dragStart.x, 1.0f, 10000.0f), std::clamp(sizeStart.y+p.y-dragStart.y, 1.0f, 10000.0f)};
+                    if (drag==Drag::Move && snap) t.position={32*std::round(t.position.x/32),32*std::round(t.position.y/32)};
+                    if (drag==Drag::Resize) t.size = {std::clamp(sizeStart.x+p.x-dragStart.x, 1.0f, 10000.0f), std::clamp(sizeStart.y+p.y-dragStart.y, 1.0f, 10000.0f)};
                 }
             }
         }
@@ -707,9 +666,42 @@ int main() {
         DrawInspector(scene,selected,library,background,playing,chosenAsset,status,projectRoot);
         ImGui::EndChild();
         previousInspector={ImGui::GetItemRectMin(),ImGui::GetItemRectMax()};
+        // Native Explorer drops: on an entity/Inspector = attach, on empty canvas = create.
+        if (IsFileDropped()) {
+            FilePathList files=LoadDroppedFiles();
+            if (!playing) {
+                Vector2 m=GetMousePosition(); ImVec2 mouse{m.x,m.y};
+                std::vector<int> imported;
+                for (unsigned int i=0;i<files.count;++i) {
+                    int id=library.Import(fs::u8path(files.paths[i]),status);
+                    if (id) imported.push_back(id);
+                }
+                if (!imported.empty()) {
+                    chosenAsset=imported.front();
+                    Entity target=0;
+                    if (!forceNewSprite && previousView.Contains(mouse)) target=HitSprite(scene,library,GetScreenToWorld2D(previousView.World(mouse),camera),false);
+                    if (!target && previousInspector.Contains(mouse) && scene.Exists(selected)) target=selected;
+                    if (!target) for (const auto& [id,rect]:previousHierarchy) if (rect.Contains(mouse) && scene.Exists(id)) {target=id;break;}
+                    if (target) {
+                        selected=target;
+                        AssignAsset(scene,target,imported.front(),library,false);
+                        if (imported.size()>1) {
+                            std::stable_sort(imported.begin(),imported.end(),[&](int a,int b){return library.Get(a)->name<library.Get(b)->name;});
+                            for (int id:imported) AddSequenceFrame(scene,target,id,library);
+                            status="PNG sequence attached to "+scene.names.at(target)+" (filename order).";
+                        } else status="Texture attached to "+scene.names.at(target)+" (movement preserved).";
+                    } else if (previousView.Contains(mouse)) {
+                        Vector2 p=GetScreenToWorld2D(previousView.World(mouse),camera);
+                        for (int id:imported) {selected=CreateSprite(scene,id,p,library);p.x+=20;p.y+=20;}
+                    } else status="Imported PNG(s). Select a character and attach an asset or add animation frames.";
+                    drag=Drag::None;
+                }
+            } else status="Stop the game before importing assets.";
+            UnloadDroppedFiles(files);
+        }
         // Asset panel. Thumbnails are stable map entries until the render is complete.
         ImGui::BeginChild("Assets", {0,185}, ImGuiChildFlags_Borders);
-        ImGui::TextUnformatted("ASSET BROWSER | PNG & SPRITE SHEETS"); ImGui::SameLine();
+        ImGui::TextUnformatted("PNG ASSETS"); ImGui::SameLine();
         ImGui::BeginDisabled(playing);
         ImGui::SetNextItemWidth(260);
         ImGui::InputText("##importPath", importPath, sizeof(importPath)); ImGui::SameLine();
@@ -718,11 +710,37 @@ int main() {
             if (path.size() >= 2 && path.front() == '"' && path.back() == '"') path = path.substr(1, path.size()-2);
             if (int id=library.Import(fs::u8path(path),status)) chosenAsset=id;
         }
-        ImGui::SameLine(); if (ImGui::Button("Refresh")) library.Scan(status);
+        ImGui::SameLine(); if (ImGui::Button("Refresh")) refresh=true;
+        ImGui::SameLine();
+        if(ImGui::Button("Restore PNG")) ImGui::OpenPopup("Restore from trash");
+        if(ImGui::BeginPopup("Restore from trash")) {
+            try {
+                auto trash=projectRoot/".AssetTrash";
+                bool empty=true;
+                if(fs::is_directory(trash) && !fs::is_symlink(trash)) {
+                    for(auto& file:fs::directory_iterator(trash)) {
+                        if(!fs::is_regular_file(file.symlink_status()) || !HasExtension(file.path(),".png")) continue;
+                        empty=false;
+                        if(ImGui::Selectable(file.path().filename().u8string().c_str())) {
+                            auto dir=projectRoot/"Assets"/"Imported";
+                            if(fs::is_symlink(dir) || fs::is_symlink(dir.parent_path())) throw std::runtime_error("Linked asset folder.");
+                            auto dest=dir/file.path().filename();
+                            fs::copy_file(file.path(),dest,fs::copy_options::none);
+                            refresh=true;
+                            fs::remove(file.path());
+                            break;
+                        }
+                    }
+                }
+                if(empty) ImGui::TextDisabled("Trash is empty.");
+            } catch(const std::exception& ex) {status=ex.what();}
+            ImGui::EndPopup();
+        }
         ImGui::EndDisabled();
         ImGui::BeginDisabled(playing || !scene.Exists(selected) || !library.Get(chosenAsset));
         if (ImGui::Button("Attach selected PNG to object")) {AssignAsset(scene,selected,chosenAsset,library,false);status="Texture attached to "+scene.names.at(selected);}
         ImGui::EndDisabled(); ImGui::SameLine();
+        assetFilter.Draw("Filter",135); ImGui::SameLine();
         ImGui::Text("Selected asset: %s",library.Get(chosenAsset)?library.Get(chosenAsset)->name.c_str():"click a thumbnail");
         ImGui::TextWrapped("%s",status.c_str());
         ImGui::Separator();
@@ -730,6 +748,11 @@ int main() {
         ImGui::BeginDisabled(playing);
         if (library.All().empty()) ImGui::TextDisabled("Drag PNGs from Explorer here, then drag a thumbnail onto the scene or Inspector.");
         for (const auto& [id, asset] : library.All()) {
+            if(!assetFilter.PassFilter(asset.name.c_str())) continue;
+            if(!asset.texture.id) {
+                ImGui::TextColored({1,.45f,.5f,1},"Missing: %s",asset.name.c_str());
+                ImGui::SameLine(); continue;
+            }
             ImGui::PushID(id); ImGui::BeginGroup();
             float scale = std::min(80.0f/asset.texture.width, 60.0f/asset.texture.height);
             Vector2 size{std::max(1.0f, asset.texture.width*scale), std::max(1.0f, asset.texture.height*scale)};
@@ -739,7 +762,7 @@ int main() {
                 ImGui::TextUnformatted(asset.name.c_str()); rlImGuiImageSizeV(&asset.texture, size); ImGui::EndDragDropSource();
             }
             ImGui::Text("%s%.18s",chosenAsset==id?"> ":"",asset.name.c_str());
-            ImGui::EndGroup(); assetContext.DrawThumbnail(root / "Plugins", id, asset, playing, chosenAsset); ImGui::PopID(); ImGui::SameLine();
+            ImGui::EndGroup(); assetContext.DrawThumbnail(app / "Plugins", id, asset, playing, chosenAsset); ImGui::PopID(); ImGui::SameLine();
         }
         ImGui::EndDisabled(); ImGui::EndChild(); ImGui::EndChild();
         assetContext.DrawConfirmation(library, playing || manager);
@@ -756,11 +779,34 @@ int main() {
         }
         // If Escape dismisses the modal, cancel the pending replacement.
         if (pendingTemplate >= 0 && !ImGui::IsPopupOpen("Replace scene?")) pendingTemplate = -1;
+        if(!playing) {
+            history.Capture(scene,background,drag!=Drag::None || ImGui::IsAnyItemActive());
+        }
+        if(pending!=Action::None && !history.Dirty()) proceed();
+        if(pending!=Action::None && !ImGui::IsPopupOpen("Unsaved changes")) ImGui::OpenPopup("Unsaved changes");
+        if(ImGui::BeginPopupModal("Unsaved changes",nullptr,ImGuiWindowFlags_AlwaysAutoResize)) {
+            ImGui::Text("Save changes to %s?",sceneName.c_str());
+            ImGui::TextUnformatted(status.c_str());
+            if(ImGui::Button("Save") && saveCurrent()) {proceed(); ImGui::CloseCurrentPopup();}
+            ImGui::SameLine();
+            if(ImGui::Button("Discard")) {proceed(); ImGui::CloseCurrentPopup();}
+            ImGui::SameLine();
+            if(ImGui::Button("Cancel")) {pending=Action::None; ImGui::CloseCurrentPopup();}
+            ImGui::EndPopup();
+        }
         ImGui::End();
-        Nova::Editor::DrawPluginManager(root / "Plugins", IsKeyPressed(KEY_F8));
+        Nova::Editor::DrawPluginManager(app / "Plugins", IsKeyPressed(KEY_F8) || (smoke && frames==1));
         rlImGuiEnd(); EndDrawing();
+        if(refresh) {library.Scan(status);refresh=false;}
         assetContext.Process(scene, library, projectRoot, playing || manager, chosenAsset, status);
     }
-    rlImGuiShutdown(); library.Clear(); UnloadRenderTexture(viewport); CloseWindow();
-    return 0;
+
+    return smoke && !Nova::Editor::BundledPluginsReady() ? 1 : 0;
+}
+
+int main(int argc,char** argv) try {
+    return RunEditor(argc==2 && std::string(argv[1])=="--smoke-test");
+} catch(const std::exception& ex) {
+    std::fprintf(stderr,"Editor failed: %s\n",ex.what());
+    return 1;
 }
