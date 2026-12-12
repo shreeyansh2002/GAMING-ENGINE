@@ -10,7 +10,15 @@ GameInput PollInput() {
     if (IsKeyDown(KEY_A)||IsKeyDown(KEY_LEFT)) --input.direction;
     if (IsKeyDown(KEY_D)||IsKeyDown(KEY_RIGHT)) ++input.direction;
     input.jump=IsKeyPressed(KEY_SPACE);
+    input.punch=IsKeyDown(KEY_J);
+    input.kick=IsKeyDown(KEY_K);
+    input.block=IsKeyDown(KEY_L);
+    input.restart=IsKeyDown(KEY_R);
     if (IsGamepadAvailable(0)) {
+        input.punch |= IsGamepadButtonDown(0,GAMEPAD_BUTTON_RIGHT_FACE_LEFT);
+        input.kick |= IsGamepadButtonDown(0,GAMEPAD_BUTTON_RIGHT_FACE_UP);
+        input.block |= IsGamepadButtonDown(0,GAMEPAD_BUTTON_RIGHT_TRIGGER_1);
+        input.restart |= IsGamepadButtonDown(0,GAMEPAD_BUTTON_MIDDLE_RIGHT);
         float axis=GetGamepadAxisMovement(0,GAMEPAD_AXIS_LEFT_X);
         if (std::abs(axis)>0.2f) input.direction=axis;
         input.jump |= IsGamepadButtonPressed(0,GAMEPAD_BUTTON_RIGHT_FACE_DOWN);

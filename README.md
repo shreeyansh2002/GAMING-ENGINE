@@ -2,9 +2,26 @@
 
 A C++17 2D editor and desktop player. Start with **SkySteps** to try a scrolling platformer with scripted respawn, a trigger gate, and a short WAV effect. **ForestAdventure** remains a separate project.
 
+## Stickman Rivals
+
+![Stickman Rivals rooftop arena](Games/StickmanRivals/Assets/Imported/Rooftop.png)
+
+Open **StickmanRivals** and press **Play**, or run `./build/Release/Nova2D_Runtime.exe Games/StickmanRivals`. You control Tide on the left. Win two rounds against Ember by knockout or by having more health when the 60-second clock runs out. Tied rounds replay without awarding a point.
+
+| Action | Keyboard | Gamepad |
+| --- | --- | --- |
+| Move | A/D or arrows | Left stick |
+| Jump | Space | Bottom face |
+| Quick jab | J | Left face |
+| Long kick | K | Top face |
+| Guard | Hold L | Right bumper |
+| Restart match | R | Start |
+
+Tap once per attack. Kicks reach further and leave a longer opening. Guard reduces damage on the ground. Jump over your opponent to switch sides. The scene's Lua director owns combat, timing, and drawing. Its position records the round score for replay tests. The PNG is an editor preview captured from the game.
+
 ## Windows bundle
 
-Extract Nova2D-Windows-x64.zip to a writable folder, run Nova2D_Editor.exe, and open SkySteps. The bundle includes a private copy of the sample. For a standalone run from that folder use `./Nova2D_Runtime.exe Games/SkySteps`. A matching Microsoft Visual C++ x64 runtime may be required. To package a local Release build, run `./Tools/Package.ps1 -Build build` from the repository root.
+Extract Nova2D-Windows-x64.zip to a writable folder, run Nova2D_Editor.exe, and open SkySteps or StickmanRivals. The bundle includes both samples. For a standalone run from that folder use `./Nova2D_Runtime.exe Games/SkySteps`. A matching Microsoft Visual C++ x64 runtime may be required. To package a local Release build, run `./Tools/Package.ps1 -Build build` from the repository root.
 
 ## Build and test
 
@@ -51,6 +68,8 @@ end
 Updates run before physics at 60 Hz. Scripts may change x and y, and vx and vy on bodies. Input supplies direction and jump. Bodies also expose grounded. Controller speed adds to horizontal body velocity. A trigger reports overlap from the previous physics step and does not block motion. Movement uses axis-aligned boxes. Sprite rotation affects artwork and picking only.
 
 Place short WAV effects in Audio. Playback accepts gain from 0 to 1. Use mono or stereo, 8–96 kHz, at most ten seconds and 4 MiB per file. The mixer loads up to 64 clips with a 32 MiB source budget. The last sound requested by each instance in a tick plays. Replaying a clip restarts it.
+
+The optional `on_draw()` callback runs in screen coordinates after scene rendering. Keep simulation changes in `on_update` because headless runs skip drawing. Primitives use 0xRRGGBB colors and include `line(x1,y1,x2,y2,width,color)`, `disc(x,y,radius,color)`, `rect(x,y,w,h,color)`, `gradient(x,y,w,h,top,bottom)`, and `label(x,y,text,size,color,centered)`. The draw budget is 2048 calls per instance per frame. Lua and replay inputs also support punch, kick, block and restart as held booleans.
 
 Scripts have a 256 KiB file limit, a 4 MiB Lua allocator budget per instance, and an instruction hook. Up to 64 instances run. The VM exposes selected base functions and math, with no package loader or filesystem APIs. Treat projects as trusted content. Resource controls are not process isolation.
 

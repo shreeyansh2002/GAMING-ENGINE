@@ -4,7 +4,7 @@
 #include <cmath>
 
 namespace Nova {
-struct GameInput { float direction = 0; bool jump = false; };
+struct GameInput { float direction = 0; bool jump = false; bool punch=false, kick=false, block=false, restart=false; };
 inline void UpdatePhysics(Registry& scene, float dt, GameInput input) {
     scene.contacts.clear();
     for (auto& [id, body] : scene.bodies) {

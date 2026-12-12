@@ -27,6 +27,7 @@ public:
     std::string error;
     void Start(Registry&,const fs::path&);
     void Update(Registry&, GameInput);
+    void Draw();
     void Stop() { state.reset(); audio.Stop(); }
 };
 inline void Tick(Registry& scene,const AssetLibrary& library,Scripts& scripts,GameInput input) {

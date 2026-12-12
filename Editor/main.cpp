@@ -494,7 +494,8 @@ static int RunEditor(bool smoke) {
             jumpRequested=!capture && (jumpRequested || input.jump);
             accumulator+=dt;
             while(accumulator>=FixedStep) {
-                Tick(scene,library,scripts,{input.direction,jumpRequested});
+                input.jump=jumpRequested;
+                Tick(scene,library,scripts,input);
                 accumulator-=FixedStep;
                 jumpRequested=false;
             }
@@ -505,6 +506,7 @@ static int RunEditor(bool smoke) {
         BeginMode2D(viewCamera);
         RenderScene(scene, library, background, grid, !playing, selected,viewCamera);
         EndMode2D();
+        if(playing) scripts.Draw();
         EndTextureMode();
         BeginDrawing(); ClearBackground(BLACK); rlImGuiBegin();
         ImGui::SetNextWindowPos({0,0});

@@ -1,0 +1,56 @@
+{
+  "format": "nova2d-scene",
+  "version": 1,
+  "background": [
+    24,
+    18,
+    48,
+    255
+  ],
+  "entities": [
+    {
+      "id": 1,
+      "name": "Stickman Rivals - Press Play",
+      "position": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "sprite": {
+        "texture": "Rooftop.png",
+        "tint": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "layer": -1,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "firstFrame": 0,
+        "fps": 8,
+        "animation": 0,
+        "flipWithDirection": false,
+        "preserveAspect": false,
+        "visualScale": 1,
+        "visualOffset": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "tiltWithFlight": false,
+        "sequence": [],
+        "useSequence": false,
+        "loop": true
+      },
+      "script": {
+        "enabled": true,
+        "file": "Rivals.lua"
+      }
+    }
+  ]
+}
