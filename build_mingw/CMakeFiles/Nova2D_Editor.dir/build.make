@@ -52,10 +52,10 @@ RM = "C:\Program Files\CMake\bin\cmake.exe" -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = E:\Nova2D
+CMAKE_SOURCE_DIR = C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = E:\Nova2D\build_mingw
+CMAKE_BINARY_DIR = C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw
 
 # Include any dependencies generated for this target.
 include CMakeFiles/Nova2D_Editor.dir/depend.make
@@ -73,33 +73,33 @@ CMakeFiles/Nova2D_Editor.dir/codegen:
 
 CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.obj: CMakeFiles/Nova2D_Editor.dir/flags.make
 CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.obj: CMakeFiles/Nova2D_Editor.dir/includes_CXX.rsp
-CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.obj: E:/Nova2D/Editor/main.cpp
+CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.obj: C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/Editor/main.cpp
 CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.obj: CMakeFiles/Nova2D_Editor.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.obj"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.obj -MF CMakeFiles\Nova2D_Editor.dir\Editor\main.cpp.obj.d -o CMakeFiles\Nova2D_Editor.dir\Editor\main.cpp.obj -c E:\Nova2D\Editor\main.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.obj"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.obj -MF CMakeFiles\Nova2D_Editor.dir\Editor\main.cpp.obj.d -o CMakeFiles\Nova2D_Editor.dir\Editor\main.cpp.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\Editor\main.cpp
 
 CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.i"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Nova2D\Editor\main.cpp > CMakeFiles\Nova2D_Editor.dir\Editor\main.cpp.i
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\Editor\main.cpp > CMakeFiles\Nova2D_Editor.dir\Editor\main.cpp.i
 
 CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.s"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Nova2D\Editor\main.cpp -o CMakeFiles\Nova2D_Editor.dir\Editor\main.cpp.s
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\Editor\main.cpp -o CMakeFiles\Nova2D_Editor.dir\Editor\main.cpp.s
 
 CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.obj: CMakeFiles/Nova2D_Editor.dir/flags.make
 CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.obj: CMakeFiles/Nova2D_Editor.dir/includes_CXX.rsp
-CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.obj: E:/Nova2D/Editor/Modules/PluginManager.cpp
+CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.obj: C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/Editor/Modules/PluginManager.cpp
 CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.obj: CMakeFiles/Nova2D_Editor.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.obj"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.obj -MF CMakeFiles\Nova2D_Editor.dir\Editor\Modules\PluginManager.cpp.obj.d -o CMakeFiles\Nova2D_Editor.dir\Editor\Modules\PluginManager.cpp.obj -c E:\Nova2D\Editor\Modules\PluginManager.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.obj"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.obj -MF CMakeFiles\Nova2D_Editor.dir\Editor\Modules\PluginManager.cpp.obj.d -o CMakeFiles\Nova2D_Editor.dir\Editor\Modules\PluginManager.cpp.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\Editor\Modules\PluginManager.cpp
 
 CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.i"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Nova2D\Editor\Modules\PluginManager.cpp > CMakeFiles\Nova2D_Editor.dir\Editor\Modules\PluginManager.cpp.i
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\Editor\Modules\PluginManager.cpp > CMakeFiles\Nova2D_Editor.dir\Editor\Modules\PluginManager.cpp.i
 
 CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.s"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Nova2D\Editor\Modules\PluginManager.cpp -o CMakeFiles\Nova2D_Editor.dir\Editor\Modules\PluginManager.cpp.s
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\Editor\Modules\PluginManager.cpp -o CMakeFiles\Nova2D_Editor.dir\Editor\Modules\PluginManager.cpp.s
 
 # Object files for target Nova2D_Editor
 Nova2D_Editor_OBJECTS = \
@@ -120,7 +120,7 @@ Nova2D_Editor.exe: Engine/Scripting/libNovaLua.a
 Nova2D_Editor.exe: CMakeFiles/Nova2D_Editor.dir/linkLibs.rsp
 Nova2D_Editor.exe: CMakeFiles/Nova2D_Editor.dir/objects1.rsp
 Nova2D_Editor.exe: CMakeFiles/Nova2D_Editor.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX executable Nova2D_Editor.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX executable Nova2D_Editor.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\Nova2D_Editor.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -132,6 +132,6 @@ CMakeFiles/Nova2D_Editor.dir/clean:
 .PHONY : CMakeFiles/Nova2D_Editor.dir/clean
 
 CMakeFiles/Nova2D_Editor.dir/depend:
-	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" E:\Nova2D E:\Nova2D E:\Nova2D\build_mingw E:\Nova2D\build_mingw E:\Nova2D\build_mingw\CMakeFiles\Nova2D_Editor.dir\DependInfo.cmake "--color=$(COLOR)" Nova2D_Editor
+	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles\Nova2D_Editor.dir\DependInfo.cmake "--color=$(COLOR)" Nova2D_Editor
 .PHONY : CMakeFiles/Nova2D_Editor.dir/depend
 

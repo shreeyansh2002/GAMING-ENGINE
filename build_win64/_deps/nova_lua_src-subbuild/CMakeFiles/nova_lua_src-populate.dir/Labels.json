@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_win64/_deps/nova_lua_src-subbuild/CMakeFiles/nova_lua_src-populate"
+		},
+		{
+			"file" : "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_win64/_deps/nova_lua_src-subbuild/CMakeFiles/nova_lua_src-populate.rule"
+		},
+		{
+			"file" : "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_win64/_deps/nova_lua_src-subbuild/CMakeFiles/nova_lua_src-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_win64/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-build.rule"
+		},
+		{
+			"file" : "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_win64/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_win64/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-download.rule"
+		},
+		{
+			"file" : "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_win64/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-install.rule"
+		},
+		{
+			"file" : "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_win64/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_win64/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_win64/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-test.rule"
+		},
+		{
+			"file" : "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_win64/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"nova_lua_src-populate"
+		],
+		"name" : "nova_lua_src-populate"
+	}
+}

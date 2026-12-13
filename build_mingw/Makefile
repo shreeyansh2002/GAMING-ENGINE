@@ -56,10 +56,10 @@ RM = "C:\Program Files\CMake\bin\cmake.exe" -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = E:\Nova2D
+CMAKE_SOURCE_DIR = C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = E:\Nova2D\build_mingw
+CMAKE_BINARY_DIR = C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -161,9 +161,9 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles E:\Nova2D\build_mingw\\CMakeFiles\progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\\CMakeFiles\progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -187,7 +187,7 @@ preinstall/fast:
 
 # clear depends
 depend:
-	$(CMAKE_COMMAND) -P E:\Nova2D\build_mingw\CMakeFiles\VerifyGlobs.cmake
+	$(CMAKE_COMMAND) -P C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles\VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles\Makefile.cmake 1
 .PHONY : depend
 
@@ -655,7 +655,7 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	$(CMAKE_COMMAND) -P E:\Nova2D\build_mingw\CMakeFiles\VerifyGlobs.cmake
+	$(CMAKE_COMMAND) -P C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles\VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles\Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

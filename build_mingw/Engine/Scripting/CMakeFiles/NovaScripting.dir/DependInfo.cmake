@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "E:/Nova2D/Engine/Scripting/ScriptEngine.cpp" "Engine/Scripting/CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.obj" "gcc" "Engine/Scripting/CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.obj.d"
+  "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/Engine/Scripting/ScriptEngine.cpp" "Engine/Scripting/CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.obj" "gcc" "Engine/Scripting/CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

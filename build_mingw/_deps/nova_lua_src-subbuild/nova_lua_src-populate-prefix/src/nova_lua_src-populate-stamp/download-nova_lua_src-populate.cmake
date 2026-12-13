@@ -22,14 +22,14 @@ function(check_file_hash has_hash hash_is_good)
   set("${has_hash}" TRUE PARENT_SCOPE)
 
   message(VERBOSE "verifying file...
-       file='E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz'")
+       file='C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz'")
 
-  file("SHA256" "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz" actual_value)
+  file("SHA256" "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz" actual_value)
 
   if(NOT "${actual_value}" STREQUAL "2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6")
     set("${hash_is_good}" FALSE PARENT_SCOPE)
     message(VERBOSE "SHA256 hash of
-    E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz
+    C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz
   does not match expected value
     expected: '2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6'
       actual: '${actual_value}'")
@@ -71,32 +71,32 @@ function(sleep_before_download attempt)
   execute_process(COMMAND "${CMAKE_COMMAND}" -E sleep "${sleep_seconds}")
 endfunction()
 
-if(EXISTS "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz")
+if(EXISTS "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz")
   check_file_hash(has_hash hash_is_good)
   if(has_hash)
     if(hash_is_good)
       message(VERBOSE "File already exists and hash match (skip download):
-  file='E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz'
+  file='C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz'
   SHA256='2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6'"
       )
       return()
     else()
       message(VERBOSE "File already exists but hash mismatch. Removing...")
-      file(REMOVE "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz")
+      file(REMOVE "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz")
     endif()
   else()
     message(VERBOSE "File already exists but no hash specified (use URL_HASH):
-  file='E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz'
+  file='C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz'
 Old file will be removed and new file downloaded from URL."
     )
-    file(REMOVE "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz")
+    file(REMOVE "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz")
   endif()
 endif()
 
 set(retry_number 5)
 
 message(VERBOSE "Downloading...
-   dst='E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz'
+   dst='C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz'
    timeout='none'
    inactivity timeout='none'"
 )
@@ -119,7 +119,7 @@ foreach(i RANGE ${retry_number})
 
       file(
         DOWNLOAD
-        "${url}" "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz"
+        "${url}" "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz"
         SHOW_PROGRESS
         # no TIMEOUT
         # no INACTIVITY_TIMEOUT
@@ -136,7 +136,7 @@ foreach(i RANGE ${retry_number})
         check_file_hash(has_hash hash_is_good)
         if(has_hash AND NOT hash_is_good)
           message(VERBOSE "Hash mismatch, removing...")
-          file(REMOVE "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz")
+          file(REMOVE "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz")
         else()
           message(VERBOSE "Downloading... done")
           return()

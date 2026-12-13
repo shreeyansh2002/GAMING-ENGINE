@@ -1,13 +1,13 @@
 
 -- Panel Review Adventure: game logic, not engine code.
 
-local speed = 235
-local jump = 900
+local speed = 500
+local jump = 700
 local coins = {}
 local score = 0
 local totalCoins = 4
 local mode = "play"
-local spawnX, spawnY = 65, 402
+local spawnX, spawnY = 0, 0
 
 local function refresh()
     hud.set(1, "NOVA2D | COINS " .. score .. " / " .. totalCoins)

@@ -18,18 +18,18 @@ project(imgui-populate NONE)
 
 # Pass through things we've already detected in the main project to avoid
 # paying the cost of redetecting them again in ExternalProject_Add()
-set(GIT_EXECUTABLE [==[E:/nakshatech-erp-shreeyansh1/Git/cmd/git.exe]==])
-set(Git_VERSION [==[2.56.0.windows.4]==])
+set(GIT_EXECUTABLE [==[H:/Git/cmd/git.exe]==])
+set(Git_VERSION [==[2.51.2.windows.1]==])
 set_property(GLOBAL PROPERTY _CMAKE_FindGit_GIT_EXECUTABLE_VERSION
-  [==[E:/nakshatech-erp-shreeyansh1/Git/cmd/git.exe;2.56.0.windows.4]==]
+  [==[H:/Git/cmd/git.exe;2.51.2.windows.1]==]
 )
 
 
 include(ExternalProject)
 ExternalProject_Add(imgui-populate
                      "UPDATE_DISCONNECTED" "False" "GIT_REPOSITORY" "https://github.com/ocornut/imgui.git" "EXTERNALPROJECT_INTERNAL_ARGUMENT_SEPARATOR" "GIT_TAG" "v1.92.7" "GIT_SHALLOW" "TRUE" "SOURCE_SUBDIR" "_nova_no_cmake"
-                    SOURCE_DIR          "E:/Nova2D/build_mingw/_deps/imgui-src"
-                    BINARY_DIR          "E:/Nova2D/build_mingw/_deps/imgui-build"
+                    SOURCE_DIR          "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/imgui-src"
+                    BINARY_DIR          "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/imgui-build"
                     CONFIGURE_COMMAND   ""
                     BUILD_COMMAND       ""
                     INSTALL_COMMAND     ""

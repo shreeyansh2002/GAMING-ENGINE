@@ -1,0 +1,11 @@
+# Hashes of file build rules.
+47616cd354deeeaf5e301da752647d4a CMakeFiles/raylib-populate
+d5eaca63c09074fb98786ec6d0c68034 CMakeFiles/raylib-populate-complete
+64d77e30ad3aeedb776dc8bad6782f42 raylib-populate-prefix/src/raylib-populate-stamp/raylib-populate-build
+656b823c876016221034520f9d6d352e raylib-populate-prefix/src/raylib-populate-stamp/raylib-populate-configure
+161ff374c4cfa9c96ce20efe998ea3d4 raylib-populate-prefix/src/raylib-populate-stamp/raylib-populate-download
+22b06edcc4d7bcfafa6dcf7c1f444962 raylib-populate-prefix/src/raylib-populate-stamp/raylib-populate-install
+7f76594d392411dc316175ccadff72c4 raylib-populate-prefix/src/raylib-populate-stamp/raylib-populate-mkdir
+e179731eda1d93b0761ffeb7b43bc03f raylib-populate-prefix/src/raylib-populate-stamp/raylib-populate-patch
+2df8a75155f39a329ac82f606adc996a raylib-populate-prefix/src/raylib-populate-stamp/raylib-populate-test
+b81cbf326f825fe7b884d90146efbd0b raylib-populate-prefix/src/raylib-populate-stamp/raylib-populate-update

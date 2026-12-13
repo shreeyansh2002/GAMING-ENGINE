@@ -1,8 +1,8 @@
-if(NOT EXISTS "E:/Nova2D/build_mingw/install_manifest.txt")
-  message(FATAL_ERROR "Cannot find install manifest: E:/Nova2D/build_mingw/install_manifest.txt")
+if(NOT EXISTS "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/install_manifest.txt")
+  message(FATAL_ERROR "Cannot find install manifest: C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/install_manifest.txt")
 endif()
 
-file(READ "E:/Nova2D/build_mingw/install_manifest.txt" files)
+file(READ "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/install_manifest.txt" files)
 string(REGEX REPLACE "\n" ";" files "${files}")
 foreach(file ${files})
   message(STATUS "Uninstalling $ENV{DESTDIR}${file}")

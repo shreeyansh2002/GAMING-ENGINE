@@ -1,0 +1,2 @@
+C:\Users\bhupa\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin\ar.exe qc libNovaScripting.a CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.obj
+C:\Users\bhupa\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin\ranlib.exe libNovaScripting.a

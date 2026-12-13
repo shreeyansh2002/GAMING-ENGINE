@@ -8,71 +8,6 @@
   "entities": [
     {
       "boxCollider": true,
-      "controller": {
-        "autoSpeed": 0.0,
-        "jump": 540.0,
-        "mode": 0,
-        "speed": 250.0
-      },
-      "id": 5,
-      "name": "Player",
-      "position": [
-        6.878456115722656,
-        382.26800537109375
-      ],
-      "rigidbody": {
-        "gravity": 980.0,
-        "type": 1,
-        "velocity": [
-          0.0,
-          0.0
-        ]
-      },
-      "rotateCollider": false,
-      "rotation": 0.014029208570718765,
-      "script": {
-        "enabled": true,
-        "file": "Behaviour_2.lua"
-      },
-      "size": [
-        89.76152038574219,
-        96.83159637451172
-      ],
-      "sprite": {
-        "animation": 0,
-        "columns": 4,
-        "firstFrame": 0,
-        "flipWithDirection": true,
-        "fps": 7.0,
-        "frames": 4,
-        "layer": 10,
-        "loop": true,
-        "parallax": 1.0,
-        "preserveAspect": false,
-        "repeatX": false,
-        "repeatY": false,
-        "rotation": 0.0,
-        "rows": 1,
-        "sequence": [],
-        "texture": "Gemini_Generated_Image_40znfp40znfp40zn_2.png",
-        "textureMode": 3,
-        "tiltWithFlight": false,
-        "tint": [
-          255,
-          255,
-          255,
-          255
-        ],
-        "useSequence": false,
-        "visualOffset": [
-          0.0,
-          0.0
-        ],
-        "visualScale": 1.0
-      }
-    },
-    {
-      "boxCollider": true,
       "id": 19,
       "name": "Ground",
       "position": [
@@ -187,7 +122,7 @@
       "name": "Platform 1",
       "position": [
         167.39605712890625,
-        400.3796691894531
+        397.4395446777344
       ],
       "rigidbody": {
         "gravity": 980.0,
@@ -434,11 +369,11 @@
         "mode": 0,
         "speed": 250.0
       },
-      "id": 33,
-      "name": "Fire 1",
+      "id": 34,
+      "name": "Player",
       "position": [
-        89.25856018066406,
-        410.144775390625
+        18.195899963378906,
+        379.5281066894531
       ],
       "rigidbody": {
         "gravity": 980.0,
@@ -451,15 +386,15 @@
       "rotateCollider": false,
       "rotation": 0.0,
       "size": [
-        111.18986511230469,
-        33.352630615234375
+        75.11497497558594,
+        91.33296966552734
       ],
       "sprite": {
         "animation": 0,
         "columns": 4,
         "firstFrame": 0,
         "flipWithDirection": true,
-        "fps": 15.0,
+        "fps": 8.0,
         "frames": 4,
         "layer": 10,
         "loop": true,
@@ -470,7 +405,7 @@
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],
-        "texture": "Gemini_Generated_Image_qvruoyqvruoyqvru.png",
+        "texture": "Gemini_Generated_Image_40znfp40znfp40zn_2.png",
         "textureMode": 3,
         "tiltWithFlight": false,
         "tint": [

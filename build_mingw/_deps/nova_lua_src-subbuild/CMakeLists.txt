@@ -20,8 +20,8 @@ project(nova_lua_src-populate NONE)
 include(ExternalProject)
 ExternalProject_Add(nova_lua_src-populate
                      "UPDATE_DISCONNECTED" "False" "DOWNLOAD_EXTRACT_TIMESTAMP" "TRUE" "EXTERNALPROJECT_INTERNAL_ARGUMENT_SEPARATOR" "URL" "https://www.lua.org/ftp/lua-5.4.9.tar.gz" "URL_HASH" "SHA256=2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6" "SOURCE_SUBDIR" "_nova_no_cmake"
-                    SOURCE_DIR          "E:/Nova2D/build_mingw/_deps/nova_lua_src-src"
-                    BINARY_DIR          "E:/Nova2D/build_mingw/_deps/nova_lua_src-build"
+                    SOURCE_DIR          "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-src"
+                    BINARY_DIR          "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-build"
                     CONFIGURE_COMMAND   ""
                     BUILD_COMMAND       ""
                     INSTALL_COMMAND     ""

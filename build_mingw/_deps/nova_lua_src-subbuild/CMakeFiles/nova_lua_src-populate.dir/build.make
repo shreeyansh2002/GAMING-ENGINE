@@ -52,10 +52,10 @@ RM = "C:\Program Files\CMake\bin\cmake.exe" -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = E:\Nova2D\build_mingw\_deps\nova_lua_src-subbuild
+CMAKE_SOURCE_DIR = C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-subbuild
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = E:\Nova2D\build_mingw\_deps\nova_lua_src-subbuild
+CMAKE_BINARY_DIR = C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-subbuild
 
 # Utility rule file for nova_lua_src-populate.
 
@@ -76,57 +76,57 @@ CMakeFiles/nova_lua_src-populate-complete: nova_lua_src-populate-prefix/src/nova
 CMakeFiles/nova_lua_src-populate-complete: nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-build
 CMakeFiles/nova_lua_src-populate-complete: nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-install
 CMakeFiles/nova_lua_src-populate-complete: nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-test
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=E:\Nova2D\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Completed 'nova_lua_src-populate'"
-	"C:\Program Files\CMake\bin\cmake.exe" -E make_directory E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/CMakeFiles
-	"C:\Program Files\CMake\bin\cmake.exe" -E touch E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/CMakeFiles/nova_lua_src-populate-complete
-	"C:\Program Files\CMake\bin\cmake.exe" -E touch E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-done
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Completed 'nova_lua_src-populate'"
+	"C:\Program Files\CMake\bin\cmake.exe" -E make_directory C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/CMakeFiles
+	"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/CMakeFiles/nova_lua_src-populate-complete
+	"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-done
 
 nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-build: nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-configure
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=E:\Nova2D\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "No build step for 'nova_lua_src-populate'"
-	cd /d E:\Nova2D\build_mingw\_deps\nova_lua_src-build && "C:\Program Files\CMake\bin\cmake.exe" -E echo_append
-	cd /d E:\Nova2D\build_mingw\_deps\nova_lua_src-build && "C:\Program Files\CMake\bin\cmake.exe" -E touch E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "No build step for 'nova_lua_src-populate'"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-build && "C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-build && "C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-build
 
 nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-configure: nova_lua_src-populate-prefix/tmp/nova_lua_src-populate-cfgcmd.txt
 nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-configure: nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-patch
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=E:\Nova2D\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "No configure step for 'nova_lua_src-populate'"
-	cd /d E:\Nova2D\build_mingw\_deps\nova_lua_src-build && "C:\Program Files\CMake\bin\cmake.exe" -E echo_append
-	cd /d E:\Nova2D\build_mingw\_deps\nova_lua_src-build && "C:\Program Files\CMake\bin\cmake.exe" -E touch E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-configure
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "No configure step for 'nova_lua_src-populate'"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-build && "C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-build && "C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-configure
 
 nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-download: nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/download-nova_lua_src-populate.cmake
 nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-download: nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-urlinfo.txt
 nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-download: nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-mkdir
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=E:\Nova2D\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Performing download step (download, verify and extract) for 'nova_lua_src-populate'"
-	cd /d E:\Nova2D\build_mingw\_deps && "C:\Program Files\CMake\bin\cmake.exe" -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/download-nova_lua_src-populate.cmake
-	cd /d E:\Nova2D\build_mingw\_deps && "C:\Program Files\CMake\bin\cmake.exe" -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/verify-nova_lua_src-populate.cmake
-	cd /d E:\Nova2D\build_mingw\_deps && "C:\Program Files\CMake\bin\cmake.exe" -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/extract-nova_lua_src-populate.cmake
-	cd /d E:\Nova2D\build_mingw\_deps && "C:\Program Files\CMake\bin\cmake.exe" -E touch E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-download
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Performing download step (download, verify and extract) for 'nova_lua_src-populate'"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps && "C:\Program Files\CMake\bin\cmake.exe" -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/download-nova_lua_src-populate.cmake
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps && "C:\Program Files\CMake\bin\cmake.exe" -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/verify-nova_lua_src-populate.cmake
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps && "C:\Program Files\CMake\bin\cmake.exe" -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/extract-nova_lua_src-populate.cmake
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps && "C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-download
 
 nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-install: nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=E:\Nova2D\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "No install step for 'nova_lua_src-populate'"
-	cd /d E:\Nova2D\build_mingw\_deps\nova_lua_src-build && "C:\Program Files\CMake\bin\cmake.exe" -E echo_append
-	cd /d E:\Nova2D\build_mingw\_deps\nova_lua_src-build && "C:\Program Files\CMake\bin\cmake.exe" -E touch E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-install
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "No install step for 'nova_lua_src-populate'"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-build && "C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-build && "C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-install
 
 nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-mkdir:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=E:\Nova2D\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Creating directories for 'nova_lua_src-populate'"
-	"C:\Program Files\CMake\bin\cmake.exe" -Dcfgdir= -P E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/tmp/nova_lua_src-populate-mkdirs.cmake
-	"C:\Program Files\CMake\bin\cmake.exe" -E touch E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-mkdir
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Creating directories for 'nova_lua_src-populate'"
+	"C:\Program Files\CMake\bin\cmake.exe" -Dcfgdir= -P C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/tmp/nova_lua_src-populate-mkdirs.cmake
+	"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-mkdir
 
 nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-patch: nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-patch-info.txt
 nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-patch: nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-update
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=E:\Nova2D\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "No patch step for 'nova_lua_src-populate'"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "No patch step for 'nova_lua_src-populate'"
 	"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
-	"C:\Program Files\CMake\bin\cmake.exe" -E touch E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-patch
+	"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-patch
 
 nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-test: nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-install
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=E:\Nova2D\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "No test step for 'nova_lua_src-populate'"
-	cd /d E:\Nova2D\build_mingw\_deps\nova_lua_src-build && "C:\Program Files\CMake\bin\cmake.exe" -E echo_append
-	cd /d E:\Nova2D\build_mingw\_deps\nova_lua_src-build && "C:\Program Files\CMake\bin\cmake.exe" -E touch E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-test
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "No test step for 'nova_lua_src-populate'"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-build && "C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-build && "C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-test
 
 nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-update: nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-update-info.txt
 nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-update: nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-download
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=E:\Nova2D\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "No update step for 'nova_lua_src-populate'"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "No update step for 'nova_lua_src-populate'"
 	"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
-	"C:\Program Files\CMake\bin\cmake.exe" -E touch E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-update
+	"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/nova_lua_src-populate-stamp/nova_lua_src-populate-update
 
 CMakeFiles/nova_lua_src-populate.dir/codegen:
 .PHONY : CMakeFiles/nova_lua_src-populate.dir/codegen
@@ -153,6 +153,6 @@ CMakeFiles/nova_lua_src-populate.dir/clean:
 .PHONY : CMakeFiles/nova_lua_src-populate.dir/clean
 
 CMakeFiles/nova_lua_src-populate.dir/depend:
-	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" E:\Nova2D\build_mingw\_deps\nova_lua_src-subbuild E:\Nova2D\build_mingw\_deps\nova_lua_src-subbuild E:\Nova2D\build_mingw\_deps\nova_lua_src-subbuild E:\Nova2D\build_mingw\_deps\nova_lua_src-subbuild E:\Nova2D\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles\nova_lua_src-populate.dir\DependInfo.cmake "--color=$(COLOR)" nova_lua_src-populate
+	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-subbuild C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-subbuild C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-subbuild C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-subbuild C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-subbuild\CMakeFiles\nova_lua_src-populate.dir\DependInfo.cmake "--color=$(COLOR)" nova_lua_src-populate
 .PHONY : CMakeFiles/nova_lua_src-populate.dir/depend
 

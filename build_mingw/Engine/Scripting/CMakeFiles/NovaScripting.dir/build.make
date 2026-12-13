@@ -52,10 +52,10 @@ RM = "C:\Program Files\CMake\bin\cmake.exe" -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = E:\Nova2D
+CMAKE_SOURCE_DIR = C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = E:\Nova2D\build_mingw
+CMAKE_BINARY_DIR = C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw
 
 # Include any dependencies generated for this target.
 include Engine/Scripting/CMakeFiles/NovaScripting.dir/depend.make
@@ -73,18 +73,18 @@ Engine/Scripting/CMakeFiles/NovaScripting.dir/codegen:
 
 Engine/Scripting/CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.obj: Engine/Scripting/CMakeFiles/NovaScripting.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.obj: Engine/Scripting/CMakeFiles/NovaScripting.dir/includes_CXX.rsp
-Engine/Scripting/CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.obj: E:/Nova2D/Engine/Scripting/ScriptEngine.cpp
+Engine/Scripting/CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.obj: C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/Engine/Scripting/ScriptEngine.cpp
 Engine/Scripting/CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.obj: Engine/Scripting/CMakeFiles/NovaScripting.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object Engine/Scripting/CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.obj -MF CMakeFiles\NovaScripting.dir\ScriptEngine.cpp.obj.d -o CMakeFiles\NovaScripting.dir\ScriptEngine.cpp.obj -c E:\Nova2D\Engine\Scripting\ScriptEngine.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object Engine/Scripting/CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.obj -MF CMakeFiles\NovaScripting.dir\ScriptEngine.cpp.obj.d -o CMakeFiles\NovaScripting.dir\ScriptEngine.cpp.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\Engine\Scripting\ScriptEngine.cpp
 
 Engine/Scripting/CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Nova2D\Engine\Scripting\ScriptEngine.cpp > CMakeFiles\NovaScripting.dir\ScriptEngine.cpp.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\Engine\Scripting\ScriptEngine.cpp > CMakeFiles\NovaScripting.dir\ScriptEngine.cpp.i
 
 Engine/Scripting/CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Nova2D\Engine\Scripting\ScriptEngine.cpp -o CMakeFiles\NovaScripting.dir\ScriptEngine.cpp.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\Engine\Scripting\ScriptEngine.cpp -o CMakeFiles\NovaScripting.dir\ScriptEngine.cpp.s
 
 # Object files for target NovaScripting
 NovaScripting_OBJECTS = \
@@ -96,19 +96,19 @@ NovaScripting_EXTERNAL_OBJECTS =
 Engine/Scripting/libNovaScripting.a: Engine/Scripting/CMakeFiles/NovaScripting.dir/ScriptEngine.cpp.obj
 Engine/Scripting/libNovaScripting.a: Engine/Scripting/CMakeFiles/NovaScripting.dir/build.make
 Engine/Scripting/libNovaScripting.a: Engine/Scripting/CMakeFiles/NovaScripting.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX static library libNovaScripting.a"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && $(CMAKE_COMMAND) -P CMakeFiles\NovaScripting.dir\cmake_clean_target.cmake
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\NovaScripting.dir\link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX static library libNovaScripting.a"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && $(CMAKE_COMMAND) -P CMakeFiles\NovaScripting.dir\cmake_clean_target.cmake
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\NovaScripting.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
 Engine/Scripting/CMakeFiles/NovaScripting.dir/build: Engine/Scripting/libNovaScripting.a
 .PHONY : Engine/Scripting/CMakeFiles/NovaScripting.dir/build
 
 Engine/Scripting/CMakeFiles/NovaScripting.dir/clean:
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && $(CMAKE_COMMAND) -P CMakeFiles\NovaScripting.dir\cmake_clean.cmake
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && $(CMAKE_COMMAND) -P CMakeFiles\NovaScripting.dir\cmake_clean.cmake
 .PHONY : Engine/Scripting/CMakeFiles/NovaScripting.dir/clean
 
 Engine/Scripting/CMakeFiles/NovaScripting.dir/depend:
-	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" E:\Nova2D E:\Nova2D\Engine\Scripting E:\Nova2D\build_mingw E:\Nova2D\build_mingw\Engine\Scripting E:\Nova2D\build_mingw\Engine\Scripting\CMakeFiles\NovaScripting.dir\DependInfo.cmake "--color=$(COLOR)" NovaScripting
+	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\Engine\Scripting C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting\CMakeFiles\NovaScripting.dir\DependInfo.cmake "--color=$(COLOR)" NovaScripting
 .PHONY : Engine/Scripting/CMakeFiles/NovaScripting.dir/depend
 

@@ -3,11 +3,11 @@
 
 cmake_minimum_required(VERSION ${CMAKE_VERSION}) # this file comes with cmake
 
-if(EXISTS "E:/Nova2D/build_mingw/_deps/rlimgui-subbuild/rlimgui-populate-prefix/src/rlimgui-populate-stamp/rlimgui-populate-gitclone-lastrun.txt" AND EXISTS "E:/Nova2D/build_mingw/_deps/rlimgui-subbuild/rlimgui-populate-prefix/src/rlimgui-populate-stamp/rlimgui-populate-gitinfo.txt" AND
-  "E:/Nova2D/build_mingw/_deps/rlimgui-subbuild/rlimgui-populate-prefix/src/rlimgui-populate-stamp/rlimgui-populate-gitclone-lastrun.txt" IS_NEWER_THAN "E:/Nova2D/build_mingw/_deps/rlimgui-subbuild/rlimgui-populate-prefix/src/rlimgui-populate-stamp/rlimgui-populate-gitinfo.txt")
+if(EXISTS "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/rlimgui-subbuild/rlimgui-populate-prefix/src/rlimgui-populate-stamp/rlimgui-populate-gitclone-lastrun.txt" AND EXISTS "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/rlimgui-subbuild/rlimgui-populate-prefix/src/rlimgui-populate-stamp/rlimgui-populate-gitinfo.txt" AND
+  "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/rlimgui-subbuild/rlimgui-populate-prefix/src/rlimgui-populate-stamp/rlimgui-populate-gitclone-lastrun.txt" IS_NEWER_THAN "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/rlimgui-subbuild/rlimgui-populate-prefix/src/rlimgui-populate-stamp/rlimgui-populate-gitinfo.txt")
   message(VERBOSE
     "Avoiding repeated git clone, stamp file is up to date: "
-    "'E:/Nova2D/build_mingw/_deps/rlimgui-subbuild/rlimgui-populate-prefix/src/rlimgui-populate-stamp/rlimgui-populate-gitclone-lastrun.txt'"
+    "'C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/rlimgui-subbuild/rlimgui-populate-prefix/src/rlimgui-populate-stamp/rlimgui-populate-gitclone-lastrun.txt'"
   )
   return()
 endif()
@@ -22,12 +22,12 @@ else()
 endif()
 
 execute_process(
-  COMMAND ${CMAKE_COMMAND} -E rm -rf "E:/Nova2D/build_mingw/_deps/rlimgui-src"
+  COMMAND ${CMAKE_COMMAND} -E rm -rf "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/rlimgui-src"
   RESULT_VARIABLE error_code
   ${maybe_show_command}
 )
 if(error_code)
-  message(FATAL_ERROR "Failed to remove directory: 'E:/Nova2D/build_mingw/_deps/rlimgui-src'")
+  message(FATAL_ERROR "Failed to remove directory: 'C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/rlimgui-src'")
 endif()
 
 # try the clone 1 + N times in case there is an odd git clone issue
@@ -40,9 +40,9 @@ while(error_code AND number_of_tries LESS ${max_tries})
     execute_process(COMMAND ${CMAKE_COMMAND} -E sleep 0)
   endif()
   execute_process(
-    COMMAND "E:/nakshatech-erp-shreeyansh1/Git/cmd/git.exe"
+    COMMAND "H:/Git/cmd/git.exe"
             clone --no-checkout --depth 1 --no-single-branch --config "advice.detachedHead=false" "https://github.com/raylib-extras/rlImGui.git" "rlimgui-src"
-    WORKING_DIRECTORY "E:/Nova2D/build_mingw/_deps"
+    WORKING_DIRECTORY "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps"
     RESULT_VARIABLE error_code
     ${maybe_show_command}
   )
@@ -56,9 +56,9 @@ if(error_code)
 endif()
 
 execute_process(
-  COMMAND "E:/nakshatech-erp-shreeyansh1/Git/cmd/git.exe"
+  COMMAND "H:/Git/cmd/git.exe"
           checkout "Raylib_5_5" --
-  WORKING_DIRECTORY "E:/Nova2D/build_mingw/_deps/rlimgui-src"
+  WORKING_DIRECTORY "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/rlimgui-src"
   RESULT_VARIABLE error_code
   ${maybe_show_command}
 )
@@ -69,24 +69,24 @@ endif()
 set(init_submodules TRUE)
 if(init_submodules)
   execute_process(
-    COMMAND "E:/nakshatech-erp-shreeyansh1/Git/cmd/git.exe" 
+    COMMAND "H:/Git/cmd/git.exe" 
             submodule update --recursive --init 
-    WORKING_DIRECTORY "E:/Nova2D/build_mingw/_deps/rlimgui-src"
+    WORKING_DIRECTORY "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/rlimgui-src"
     RESULT_VARIABLE error_code
     ${maybe_show_command}
   )
 endif()
 if(error_code)
-  message(FATAL_ERROR "Failed to update submodules in: 'E:/Nova2D/build_mingw/_deps/rlimgui-src'")
+  message(FATAL_ERROR "Failed to update submodules in: 'C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/rlimgui-src'")
 endif()
 
 # Complete success, update the script-last-run stamp file:
 #
 execute_process(
-  COMMAND ${CMAKE_COMMAND} -E copy "E:/Nova2D/build_mingw/_deps/rlimgui-subbuild/rlimgui-populate-prefix/src/rlimgui-populate-stamp/rlimgui-populate-gitinfo.txt" "E:/Nova2D/build_mingw/_deps/rlimgui-subbuild/rlimgui-populate-prefix/src/rlimgui-populate-stamp/rlimgui-populate-gitclone-lastrun.txt"
+  COMMAND ${CMAKE_COMMAND} -E copy "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/rlimgui-subbuild/rlimgui-populate-prefix/src/rlimgui-populate-stamp/rlimgui-populate-gitinfo.txt" "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/rlimgui-subbuild/rlimgui-populate-prefix/src/rlimgui-populate-stamp/rlimgui-populate-gitclone-lastrun.txt"
   RESULT_VARIABLE error_code
   ${maybe_show_command}
 )
 if(error_code)
-  message(FATAL_ERROR "Failed to copy script-last-run stamp file: 'E:/Nova2D/build_mingw/_deps/rlimgui-subbuild/rlimgui-populate-prefix/src/rlimgui-populate-stamp/rlimgui-populate-gitclone-lastrun.txt'")
+  message(FATAL_ERROR "Failed to copy script-last-run stamp file: 'C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/rlimgui-subbuild/rlimgui-populate-prefix/src/rlimgui-populate-stamp/rlimgui-populate-gitclone-lastrun.txt'")
 endif()

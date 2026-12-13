@@ -5,8 +5,8 @@ cmake_minimum_required(VERSION ${CMAKE_VERSION}) # this file comes with cmake
 
 # Make file names absolute:
 #
-get_filename_component(filename "E:/Nova2D/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz" ABSOLUTE)
-get_filename_component(directory "E:/Nova2D/build_mingw/_deps/nova_lua_src-src" ABSOLUTE)
+get_filename_component(filename "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-subbuild/nova_lua_src-populate-prefix/src/lua-5.4.9.tar.gz" ABSOLUTE)
+get_filename_component(directory "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nova_lua_src-src" ABSOLUTE)
 
 message(VERBOSE "extracting...
      src='${filename}'

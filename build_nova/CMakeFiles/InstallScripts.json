@@ -1,0 +1,13 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_nova/cmake_install.cmake",
+		"C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_nova/_deps/raylib-build/cmake_install.cmake",
+		"C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_nova/_deps/raylib-build/raylib/cmake_install.cmake",
+		"C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_nova/_deps/raylib-build/raylib/external/glfw/cmake_install.cmake",
+		"C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_nova/_deps/raylib-build/raylib/external/glfw/src/cmake_install.cmake",
+		"C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_nova/_deps/nlohmann_json-build/cmake_install.cmake",
+		"C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_nova/Engine/Scripting/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

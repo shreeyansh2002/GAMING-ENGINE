@@ -5,8 +5,8 @@ cmake_minimum_required(VERSION ${CMAKE_VERSION}) # this file comes with cmake
 
 # Make file names absolute:
 #
-get_filename_component(filename "E:/Nova2D/build_mingw/_deps/nlohmann_json-subbuild/nlohmann_json-populate-prefix/src/json.tar.xz" ABSOLUTE)
-get_filename_component(directory "E:/Nova2D/build_mingw/_deps/nlohmann_json-src" ABSOLUTE)
+get_filename_component(filename "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nlohmann_json-subbuild/nlohmann_json-populate-prefix/src/json.tar.xz" ABSOLUTE)
+get_filename_component(directory "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/nlohmann_json-src" ABSOLUTE)
 
 message(VERBOSE "extracting...
      src='${filename}'

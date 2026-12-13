@@ -53,10 +53,10 @@ RM = "C:\Program Files\CMake\bin\cmake.exe" -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = E:\Nova2D
+CMAKE_SOURCE_DIR = C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = E:\Nova2D\build_mingw
+CMAKE_BINARY_DIR = C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw
 
 #=============================================================================
 # Directory level rules for the build root directory
@@ -233,14 +233,14 @@ CMakeFiles/NovaGUI.dir/all: _deps/raylib-build/raylib/CMakeFiles/raylib.dir/all
 CMakeFiles/NovaGUI.dir/all: _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\NovaGUI.dir\build.make CMakeFiles/NovaGUI.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\NovaGUI.dir\build.make CMakeFiles/NovaGUI.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=12,13,14,15,16,17 "Built target NovaGUI"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=12,13,14,15,16,17 "Built target NovaGUI"
 .PHONY : CMakeFiles/NovaGUI.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/NovaGUI.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 35
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 35
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/NovaGUI.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 0
 .PHONY : CMakeFiles/NovaGUI.dir/rule
 
 # Convenience name for target.
@@ -250,7 +250,7 @@ NovaGUI: CMakeFiles/NovaGUI.dir/rule
 # codegen rule for target.
 CMakeFiles/NovaGUI.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\NovaGUI.dir\build.make CMakeFiles/NovaGUI.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=12,13,14,15,16,17 "Finished codegen for target NovaGUI"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=12,13,14,15,16,17 "Finished codegen for target NovaGUI"
 .PHONY : CMakeFiles/NovaGUI.dir/codegen
 
 # clean rule for target.
@@ -265,18 +265,18 @@ CMakeFiles/NovaGUI.dir/clean:
 CMakeFiles/Nova2D_Editor.dir/all: CMakeFiles/NovaGUI.dir/all
 CMakeFiles/Nova2D_Editor.dir/all: _deps/raylib-build/raylib/CMakeFiles/raylib.dir/all
 CMakeFiles/Nova2D_Editor.dir/all: _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/all
-CMakeFiles/Nova2D_Editor.dir/all: Engine/Scripting/CMakeFiles/NovaScripting.dir/all
 CMakeFiles/Nova2D_Editor.dir/all: Engine/Scripting/CMakeFiles/NovaLua.dir/all
+CMakeFiles/Nova2D_Editor.dir/all: Engine/Scripting/CMakeFiles/NovaScripting.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Nova2D_Editor.dir\build.make CMakeFiles/Nova2D_Editor.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Nova2D_Editor.dir\build.make CMakeFiles/Nova2D_Editor.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=3,4,5 "Built target Nova2D_Editor"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=3,4,5 "Built target Nova2D_Editor"
 .PHONY : CMakeFiles/Nova2D_Editor.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/Nova2D_Editor.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 73
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 73
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/Nova2D_Editor.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 0
 .PHONY : CMakeFiles/Nova2D_Editor.dir/rule
 
 # Convenience name for target.
@@ -286,7 +286,7 @@ Nova2D_Editor: CMakeFiles/Nova2D_Editor.dir/rule
 # codegen rule for target.
 CMakeFiles/Nova2D_Editor.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Nova2D_Editor.dir\build.make CMakeFiles/Nova2D_Editor.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=3,4,5 "Finished codegen for target Nova2D_Editor"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=3,4,5 "Finished codegen for target Nova2D_Editor"
 .PHONY : CMakeFiles/Nova2D_Editor.dir/codegen
 
 # clean rule for target.
@@ -302,14 +302,14 @@ CMakeFiles/Nova2D_CoreTests.dir/all: _deps/raylib-build/raylib/CMakeFiles/raylib
 CMakeFiles/Nova2D_CoreTests.dir/all: _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Nova2D_CoreTests.dir\build.make CMakeFiles/Nova2D_CoreTests.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Nova2D_CoreTests.dir\build.make CMakeFiles/Nova2D_CoreTests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=1,2 "Built target Nova2D_CoreTests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=1,2 "Built target Nova2D_CoreTests"
 .PHONY : CMakeFiles/Nova2D_CoreTests.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/Nova2D_CoreTests.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 31
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 31
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/Nova2D_CoreTests.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 0
 .PHONY : CMakeFiles/Nova2D_CoreTests.dir/rule
 
 # Convenience name for target.
@@ -319,7 +319,7 @@ Nova2D_CoreTests: CMakeFiles/Nova2D_CoreTests.dir/rule
 # codegen rule for target.
 CMakeFiles/Nova2D_CoreTests.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Nova2D_CoreTests.dir\build.make CMakeFiles/Nova2D_CoreTests.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=1,2 "Finished codegen for target Nova2D_CoreTests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=1,2 "Finished codegen for target Nova2D_CoreTests"
 .PHONY : CMakeFiles/Nova2D_CoreTests.dir/codegen
 
 # clean rule for target.
@@ -335,14 +335,14 @@ CMakeFiles/Nova2D_TextureTests.dir/all: _deps/raylib-build/raylib/CMakeFiles/ray
 CMakeFiles/Nova2D_TextureTests.dir/all: _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Nova2D_TextureTests.dir\build.make CMakeFiles/Nova2D_TextureTests.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Nova2D_TextureTests.dir\build.make CMakeFiles/Nova2D_TextureTests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=10,11 "Built target Nova2D_TextureTests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=10,11 "Built target Nova2D_TextureTests"
 .PHONY : CMakeFiles/Nova2D_TextureTests.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/Nova2D_TextureTests.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 31
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 31
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/Nova2D_TextureTests.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 0
 .PHONY : CMakeFiles/Nova2D_TextureTests.dir/rule
 
 # Convenience name for target.
@@ -352,7 +352,7 @@ Nova2D_TextureTests: CMakeFiles/Nova2D_TextureTests.dir/rule
 # codegen rule for target.
 CMakeFiles/Nova2D_TextureTests.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Nova2D_TextureTests.dir\build.make CMakeFiles/Nova2D_TextureTests.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=10,11 "Finished codegen for target Nova2D_TextureTests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=10,11 "Finished codegen for target Nova2D_TextureTests"
 .PHONY : CMakeFiles/Nova2D_TextureTests.dir/codegen
 
 # clean rule for target.
@@ -366,18 +366,18 @@ CMakeFiles/Nova2D_TextureTests.dir/clean:
 # All Build rule for target.
 CMakeFiles/Nova2D_ReviewTests.dir/all: _deps/raylib-build/raylib/CMakeFiles/raylib.dir/all
 CMakeFiles/Nova2D_ReviewTests.dir/all: _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/all
-CMakeFiles/Nova2D_ReviewTests.dir/all: Engine/Scripting/CMakeFiles/NovaScripting.dir/all
 CMakeFiles/Nova2D_ReviewTests.dir/all: Engine/Scripting/CMakeFiles/NovaLua.dir/all
+CMakeFiles/Nova2D_ReviewTests.dir/all: Engine/Scripting/CMakeFiles/NovaScripting.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Nova2D_ReviewTests.dir\build.make CMakeFiles/Nova2D_ReviewTests.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Nova2D_ReviewTests.dir\build.make CMakeFiles/Nova2D_ReviewTests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=6,7 "Built target Nova2D_ReviewTests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=6,7 "Built target Nova2D_ReviewTests"
 .PHONY : CMakeFiles/Nova2D_ReviewTests.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/Nova2D_ReviewTests.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 66
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 66
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/Nova2D_ReviewTests.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 0
 .PHONY : CMakeFiles/Nova2D_ReviewTests.dir/rule
 
 # Convenience name for target.
@@ -387,7 +387,7 @@ Nova2D_ReviewTests: CMakeFiles/Nova2D_ReviewTests.dir/rule
 # codegen rule for target.
 CMakeFiles/Nova2D_ReviewTests.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Nova2D_ReviewTests.dir\build.make CMakeFiles/Nova2D_ReviewTests.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=6,7 "Finished codegen for target Nova2D_ReviewTests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=6,7 "Finished codegen for target Nova2D_ReviewTests"
 .PHONY : CMakeFiles/Nova2D_ReviewTests.dir/codegen
 
 # clean rule for target.
@@ -402,14 +402,14 @@ CMakeFiles/Nova2D_ReviewTests.dir/clean:
 _deps/raylib-build/CMakeFiles/uninstall.dir/all:
 	$(MAKE) $(MAKESILENT) -f _deps\raylib-build\CMakeFiles\uninstall.dir\build.make _deps/raylib-build/CMakeFiles/uninstall.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps\raylib-build\CMakeFiles\uninstall.dir\build.make _deps/raylib-build/CMakeFiles/uninstall.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num= "Built target uninstall"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num= "Built target uninstall"
 .PHONY : _deps/raylib-build/CMakeFiles/uninstall.dir/all
 
 # Build rule for subdir invocation for target.
 _deps/raylib-build/CMakeFiles/uninstall.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 _deps/raylib-build/CMakeFiles/uninstall.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 0
 .PHONY : _deps/raylib-build/CMakeFiles/uninstall.dir/rule
 
 # Convenience name for target.
@@ -419,7 +419,7 @@ uninstall: _deps/raylib-build/CMakeFiles/uninstall.dir/rule
 # codegen rule for target.
 _deps/raylib-build/CMakeFiles/uninstall.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f _deps\raylib-build\CMakeFiles\uninstall.dir\build.make _deps/raylib-build/CMakeFiles/uninstall.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num= "Finished codegen for target uninstall"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num= "Finished codegen for target uninstall"
 .PHONY : _deps/raylib-build/CMakeFiles/uninstall.dir/codegen
 
 # clean rule for target.
@@ -434,14 +434,14 @@ _deps/raylib-build/CMakeFiles/uninstall.dir/clean:
 _deps/raylib-build/raylib/CMakeFiles/raylib.dir/all: _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/all
 	$(MAKE) $(MAKESILENT) -f _deps\raylib-build\raylib\CMakeFiles\raylib.dir\build.make _deps/raylib-build/raylib/CMakeFiles/raylib.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps\raylib-build\raylib\CMakeFiles\raylib.dir\build.make _deps/raylib-build/raylib/CMakeFiles/raylib.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=74,75,76,77,78,79,80,81 "Built target raylib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=74,75,76,77,78,79,80,81 "Built target raylib"
 .PHONY : _deps/raylib-build/raylib/CMakeFiles/raylib.dir/all
 
 # Build rule for subdir invocation for target.
 _deps/raylib-build/raylib/CMakeFiles/raylib.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 29
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 29
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 _deps/raylib-build/raylib/CMakeFiles/raylib.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 0
 .PHONY : _deps/raylib-build/raylib/CMakeFiles/raylib.dir/rule
 
 # Convenience name for target.
@@ -451,7 +451,7 @@ raylib: _deps/raylib-build/raylib/CMakeFiles/raylib.dir/rule
 # codegen rule for target.
 _deps/raylib-build/raylib/CMakeFiles/raylib.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f _deps\raylib-build\raylib\CMakeFiles\raylib.dir\build.make _deps/raylib-build/raylib/CMakeFiles/raylib.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=74,75,76,77,78,79,80,81 "Finished codegen for target raylib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=74,75,76,77,78,79,80,81 "Finished codegen for target raylib"
 .PHONY : _deps/raylib-build/raylib/CMakeFiles/raylib.dir/codegen
 
 # clean rule for target.
@@ -466,14 +466,14 @@ _deps/raylib-build/raylib/CMakeFiles/raylib.dir/clean:
 _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/all:
 	$(MAKE) $(MAKESILENT) -f _deps\raylib-build\raylib\external\glfw\src\CMakeFiles\glfw.dir\build.make _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps\raylib-build\raylib\external\glfw\src\CMakeFiles\glfw.dir\build.make _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73 "Built target glfw"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73 "Built target glfw"
 .PHONY : _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/all
 
 # Build rule for subdir invocation for target.
 _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 21
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 21
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 0
 .PHONY : _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/rule
 
 # Convenience name for target.
@@ -483,7 +483,7 @@ glfw: _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/rule
 # codegen rule for target.
 _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f _deps\raylib-build\raylib\external\glfw\src\CMakeFiles\glfw.dir\build.make _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73 "Finished codegen for target glfw"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73 "Finished codegen for target glfw"
 .PHONY : _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/codegen
 
 # clean rule for target.
@@ -498,14 +498,14 @@ _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/clean:
 _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/all:
 	$(MAKE) $(MAKESILENT) -f _deps\raylib-build\raylib\external\glfw\src\CMakeFiles\update_mappings.dir\build.make _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps\raylib-build\raylib\external\glfw\src\CMakeFiles\update_mappings.dir\build.make _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=82 "Built target update_mappings"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=82 "Built target update_mappings"
 .PHONY : _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/all
 
 # Build rule for subdir invocation for target.
 _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 1
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 1
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 0
 .PHONY : _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/rule
 
 # Convenience name for target.
@@ -515,7 +515,7 @@ update_mappings: _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/update_m
 # codegen rule for target.
 _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f _deps\raylib-build\raylib\external\glfw\src\CMakeFiles\update_mappings.dir\build.make _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=82 "Finished codegen for target update_mappings"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=82 "Finished codegen for target update_mappings"
 .PHONY : _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/codegen
 
 # clean rule for target.
@@ -530,14 +530,14 @@ _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/clean
 Engine/Scripting/CMakeFiles/NovaLua.dir/all:
 	$(MAKE) $(MAKESILENT) -f Engine\Scripting\CMakeFiles\NovaLua.dir\build.make Engine/Scripting/CMakeFiles/NovaLua.dir/depend
 	$(MAKE) $(MAKESILENT) -f Engine\Scripting\CMakeFiles\NovaLua.dir\build.make Engine/Scripting/CMakeFiles/NovaLua.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50 "Built target NovaLua"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50 "Built target NovaLua"
 .PHONY : Engine/Scripting/CMakeFiles/NovaLua.dir/all
 
 # Build rule for subdir invocation for target.
 Engine/Scripting/CMakeFiles/NovaLua.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 33
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 33
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 Engine/Scripting/CMakeFiles/NovaLua.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 0
 .PHONY : Engine/Scripting/CMakeFiles/NovaLua.dir/rule
 
 # Convenience name for target.
@@ -547,7 +547,7 @@ NovaLua: Engine/Scripting/CMakeFiles/NovaLua.dir/rule
 # codegen rule for target.
 Engine/Scripting/CMakeFiles/NovaLua.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f Engine\Scripting\CMakeFiles\NovaLua.dir\build.make Engine/Scripting/CMakeFiles/NovaLua.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50 "Finished codegen for target NovaLua"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50 "Finished codegen for target NovaLua"
 .PHONY : Engine/Scripting/CMakeFiles/NovaLua.dir/codegen
 
 # clean rule for target.
@@ -564,14 +564,14 @@ Engine/Scripting/CMakeFiles/NovaScripting.dir/all: _deps/raylib-build/raylib/ext
 Engine/Scripting/CMakeFiles/NovaScripting.dir/all: Engine/Scripting/CMakeFiles/NovaLua.dir/all
 	$(MAKE) $(MAKESILENT) -f Engine\Scripting\CMakeFiles\NovaScripting.dir\build.make Engine/Scripting/CMakeFiles/NovaScripting.dir/depend
 	$(MAKE) $(MAKESILENT) -f Engine\Scripting\CMakeFiles\NovaScripting.dir\build.make Engine/Scripting/CMakeFiles/NovaScripting.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=51,52 "Built target NovaScripting"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=51,52 "Built target NovaScripting"
 .PHONY : Engine/Scripting/CMakeFiles/NovaScripting.dir/all
 
 # Build rule for subdir invocation for target.
 Engine/Scripting/CMakeFiles/NovaScripting.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 64
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 64
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 Engine/Scripting/CMakeFiles/NovaScripting.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 0
 .PHONY : Engine/Scripting/CMakeFiles/NovaScripting.dir/rule
 
 # Convenience name for target.
@@ -581,7 +581,7 @@ NovaScripting: Engine/Scripting/CMakeFiles/NovaScripting.dir/rule
 # codegen rule for target.
 Engine/Scripting/CMakeFiles/NovaScripting.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f Engine\Scripting\CMakeFiles\NovaScripting.dir\build.make Engine/Scripting/CMakeFiles/NovaScripting.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=51,52 "Finished codegen for target NovaScripting"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=51,52 "Finished codegen for target NovaScripting"
 .PHONY : Engine/Scripting/CMakeFiles/NovaScripting.dir/codegen
 
 # clean rule for target.
@@ -595,18 +595,18 @@ Engine/Scripting/CMakeFiles/NovaScripting.dir/clean:
 # All Build rule for target.
 Engine/Scripting/CMakeFiles/Nova2D_ScriptTests.dir/all: _deps/raylib-build/raylib/CMakeFiles/raylib.dir/all
 Engine/Scripting/CMakeFiles/Nova2D_ScriptTests.dir/all: _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/all
-Engine/Scripting/CMakeFiles/Nova2D_ScriptTests.dir/all: Engine/Scripting/CMakeFiles/NovaScripting.dir/all
 Engine/Scripting/CMakeFiles/Nova2D_ScriptTests.dir/all: Engine/Scripting/CMakeFiles/NovaLua.dir/all
+Engine/Scripting/CMakeFiles/Nova2D_ScriptTests.dir/all: Engine/Scripting/CMakeFiles/NovaScripting.dir/all
 	$(MAKE) $(MAKESILENT) -f Engine\Scripting\CMakeFiles\Nova2D_ScriptTests.dir\build.make Engine/Scripting/CMakeFiles/Nova2D_ScriptTests.dir/depend
 	$(MAKE) $(MAKESILENT) -f Engine\Scripting\CMakeFiles\Nova2D_ScriptTests.dir\build.make Engine/Scripting/CMakeFiles/Nova2D_ScriptTests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=8,9 "Built target Nova2D_ScriptTests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=8,9 "Built target Nova2D_ScriptTests"
 .PHONY : Engine/Scripting/CMakeFiles/Nova2D_ScriptTests.dir/all
 
 # Build rule for subdir invocation for target.
 Engine/Scripting/CMakeFiles/Nova2D_ScriptTests.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 66
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 66
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 Engine/Scripting/CMakeFiles/Nova2D_ScriptTests.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start E:\Nova2D\build_mingw\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles 0
 .PHONY : Engine/Scripting/CMakeFiles/Nova2D_ScriptTests.dir/rule
 
 # Convenience name for target.
@@ -616,7 +616,7 @@ Nova2D_ScriptTests: Engine/Scripting/CMakeFiles/Nova2D_ScriptTests.dir/rule
 # codegen rule for target.
 Engine/Scripting/CMakeFiles/Nova2D_ScriptTests.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f Engine\Scripting\CMakeFiles\Nova2D_ScriptTests.dir\build.make Engine/Scripting/CMakeFiles/Nova2D_ScriptTests.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=8,9 "Finished codegen for target Nova2D_ScriptTests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=8,9 "Finished codegen for target Nova2D_ScriptTests"
 .PHONY : Engine/Scripting/CMakeFiles/Nova2D_ScriptTests.dir/codegen
 
 # clean rule for target.
@@ -631,7 +631,7 @@ Engine/Scripting/CMakeFiles/Nova2D_ScriptTests.dir/clean:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	$(CMAKE_COMMAND) -P E:\Nova2D\build_mingw\CMakeFiles\VerifyGlobs.cmake
+	$(CMAKE_COMMAND) -P C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles\VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles\Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

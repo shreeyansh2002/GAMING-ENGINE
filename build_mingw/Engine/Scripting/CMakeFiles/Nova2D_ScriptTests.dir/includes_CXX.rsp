@@ -1,1 +1,1 @@
--IE:/Nova2D -I"E:/Nova2D/build_mingw/_deps/raylib-src/src" -I"E:/Nova2D/build_mingw/_deps/raylib-src/src/external/glfw/include"
+-I"C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon" -I"C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/raylib-src/src" -I"C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/build_mingw/_deps/raylib-src/src/external/glfw/include"

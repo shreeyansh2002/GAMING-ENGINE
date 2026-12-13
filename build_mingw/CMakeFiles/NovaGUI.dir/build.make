@@ -52,10 +52,10 @@ RM = "C:\Program Files\CMake\bin\cmake.exe" -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = E:\Nova2D
+CMAKE_SOURCE_DIR = C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = E:\Nova2D\build_mingw
+CMAKE_BINARY_DIR = C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw
 
 # Include any dependencies generated for this target.
 include CMakeFiles/NovaGUI.dir/depend.make
@@ -75,76 +75,76 @@ CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui.cpp.obj: CMakeFiles/NovaGUI.dir/fla
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui.cpp.obj: CMakeFiles/NovaGUI.dir/includes_CXX.rsp
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui.cpp.obj: _deps/imgui-src/imgui.cpp
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui.cpp.obj: CMakeFiles/NovaGUI.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui.cpp.obj"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui.cpp.obj -MF CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui.cpp.obj.d -o CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui.cpp.obj -c E:\Nova2D\build_mingw\_deps\imgui-src\imgui.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui.cpp.obj"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui.cpp.obj -MF CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui.cpp.obj.d -o CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui.cpp.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\imgui-src\imgui.cpp
 
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui.cpp.i"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Nova2D\build_mingw\_deps\imgui-src\imgui.cpp > CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui.cpp.i
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\imgui-src\imgui.cpp > CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui.cpp.i
 
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui.cpp.s"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Nova2D\build_mingw\_deps\imgui-src\imgui.cpp -o CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui.cpp.s
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\imgui-src\imgui.cpp -o CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui.cpp.s
 
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_draw.cpp.obj: CMakeFiles/NovaGUI.dir/flags.make
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_draw.cpp.obj: CMakeFiles/NovaGUI.dir/includes_CXX.rsp
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_draw.cpp.obj: _deps/imgui-src/imgui_draw.cpp
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_draw.cpp.obj: CMakeFiles/NovaGUI.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_draw.cpp.obj"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_draw.cpp.obj -MF CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_draw.cpp.obj.d -o CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_draw.cpp.obj -c E:\Nova2D\build_mingw\_deps\imgui-src\imgui_draw.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_draw.cpp.obj"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_draw.cpp.obj -MF CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_draw.cpp.obj.d -o CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_draw.cpp.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\imgui-src\imgui_draw.cpp
 
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_draw.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_draw.cpp.i"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Nova2D\build_mingw\_deps\imgui-src\imgui_draw.cpp > CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_draw.cpp.i
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\imgui-src\imgui_draw.cpp > CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_draw.cpp.i
 
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_draw.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_draw.cpp.s"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Nova2D\build_mingw\_deps\imgui-src\imgui_draw.cpp -o CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_draw.cpp.s
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\imgui-src\imgui_draw.cpp -o CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_draw.cpp.s
 
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_tables.cpp.obj: CMakeFiles/NovaGUI.dir/flags.make
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_tables.cpp.obj: CMakeFiles/NovaGUI.dir/includes_CXX.rsp
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_tables.cpp.obj: _deps/imgui-src/imgui_tables.cpp
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_tables.cpp.obj: CMakeFiles/NovaGUI.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_tables.cpp.obj"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_tables.cpp.obj -MF CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_tables.cpp.obj.d -o CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_tables.cpp.obj -c E:\Nova2D\build_mingw\_deps\imgui-src\imgui_tables.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_tables.cpp.obj"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_tables.cpp.obj -MF CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_tables.cpp.obj.d -o CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_tables.cpp.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\imgui-src\imgui_tables.cpp
 
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_tables.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_tables.cpp.i"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Nova2D\build_mingw\_deps\imgui-src\imgui_tables.cpp > CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_tables.cpp.i
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\imgui-src\imgui_tables.cpp > CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_tables.cpp.i
 
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_tables.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_tables.cpp.s"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Nova2D\build_mingw\_deps\imgui-src\imgui_tables.cpp -o CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_tables.cpp.s
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\imgui-src\imgui_tables.cpp -o CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_tables.cpp.s
 
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_widgets.cpp.obj: CMakeFiles/NovaGUI.dir/flags.make
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_widgets.cpp.obj: CMakeFiles/NovaGUI.dir/includes_CXX.rsp
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_widgets.cpp.obj: _deps/imgui-src/imgui_widgets.cpp
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_widgets.cpp.obj: CMakeFiles/NovaGUI.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_widgets.cpp.obj"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_widgets.cpp.obj -MF CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_widgets.cpp.obj.d -o CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_widgets.cpp.obj -c E:\Nova2D\build_mingw\_deps\imgui-src\imgui_widgets.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_widgets.cpp.obj"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_widgets.cpp.obj -MF CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_widgets.cpp.obj.d -o CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_widgets.cpp.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\imgui-src\imgui_widgets.cpp
 
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_widgets.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_widgets.cpp.i"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Nova2D\build_mingw\_deps\imgui-src\imgui_widgets.cpp > CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_widgets.cpp.i
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\imgui-src\imgui_widgets.cpp > CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_widgets.cpp.i
 
 CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_widgets.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_widgets.cpp.s"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Nova2D\build_mingw\_deps\imgui-src\imgui_widgets.cpp -o CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_widgets.cpp.s
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\imgui-src\imgui_widgets.cpp -o CMakeFiles\NovaGUI.dir\_deps\imgui-src\imgui_widgets.cpp.s
 
 CMakeFiles/NovaGUI.dir/_deps/rlimgui-src/rlImGui.cpp.obj: CMakeFiles/NovaGUI.dir/flags.make
 CMakeFiles/NovaGUI.dir/_deps/rlimgui-src/rlImGui.cpp.obj: CMakeFiles/NovaGUI.dir/includes_CXX.rsp
 CMakeFiles/NovaGUI.dir/_deps/rlimgui-src/rlImGui.cpp.obj: _deps/rlimgui-src/rlImGui.cpp
 CMakeFiles/NovaGUI.dir/_deps/rlimgui-src/rlImGui.cpp.obj: CMakeFiles/NovaGUI.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/NovaGUI.dir/_deps/rlimgui-src/rlImGui.cpp.obj"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/NovaGUI.dir/_deps/rlimgui-src/rlImGui.cpp.obj -MF CMakeFiles\NovaGUI.dir\_deps\rlimgui-src\rlImGui.cpp.obj.d -o CMakeFiles\NovaGUI.dir\_deps\rlimgui-src\rlImGui.cpp.obj -c E:\Nova2D\build_mingw\_deps\rlimgui-src\rlImGui.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/NovaGUI.dir/_deps/rlimgui-src/rlImGui.cpp.obj"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/NovaGUI.dir/_deps/rlimgui-src/rlImGui.cpp.obj -MF CMakeFiles\NovaGUI.dir\_deps\rlimgui-src\rlImGui.cpp.obj.d -o CMakeFiles\NovaGUI.dir\_deps\rlimgui-src\rlImGui.cpp.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\rlimgui-src\rlImGui.cpp
 
 CMakeFiles/NovaGUI.dir/_deps/rlimgui-src/rlImGui.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/NovaGUI.dir/_deps/rlimgui-src/rlImGui.cpp.i"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E E:\Nova2D\build_mingw\_deps\rlimgui-src\rlImGui.cpp > CMakeFiles\NovaGUI.dir\_deps\rlimgui-src\rlImGui.cpp.i
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\rlimgui-src\rlImGui.cpp > CMakeFiles\NovaGUI.dir\_deps\rlimgui-src\rlImGui.cpp.i
 
 CMakeFiles/NovaGUI.dir/_deps/rlimgui-src/rlImGui.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/NovaGUI.dir/_deps/rlimgui-src/rlImGui.cpp.s"
-	C:\ProgramData\mingw64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S E:\Nova2D\build_mingw\_deps\rlimgui-src\rlImGui.cpp -o CMakeFiles\NovaGUI.dir\_deps\rlimgui-src\rlImGui.cpp.s
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\rlimgui-src\rlImGui.cpp -o CMakeFiles\NovaGUI.dir\_deps\rlimgui-src\rlImGui.cpp.s
 
 # Object files for target NovaGUI
 NovaGUI_OBJECTS = \
@@ -164,7 +164,7 @@ libNovaGUI.a: CMakeFiles/NovaGUI.dir/_deps/imgui-src/imgui_widgets.cpp.obj
 libNovaGUI.a: CMakeFiles/NovaGUI.dir/_deps/rlimgui-src/rlImGui.cpp.obj
 libNovaGUI.a: CMakeFiles/NovaGUI.dir/build.make
 libNovaGUI.a: CMakeFiles/NovaGUI.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX static library libNovaGUI.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX static library libNovaGUI.a"
 	$(CMAKE_COMMAND) -P CMakeFiles\NovaGUI.dir\cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\NovaGUI.dir\link.txt --verbose=$(VERBOSE)
 
@@ -177,6 +177,6 @@ CMakeFiles/NovaGUI.dir/clean:
 .PHONY : CMakeFiles/NovaGUI.dir/clean
 
 CMakeFiles/NovaGUI.dir/depend:
-	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" E:\Nova2D E:\Nova2D E:\Nova2D\build_mingw E:\Nova2D\build_mingw E:\Nova2D\build_mingw\CMakeFiles\NovaGUI.dir\DependInfo.cmake "--color=$(COLOR)" NovaGUI
+	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles\NovaGUI.dir\DependInfo.cmake "--color=$(COLOR)" NovaGUI
 .PHONY : CMakeFiles/NovaGUI.dir/depend
 

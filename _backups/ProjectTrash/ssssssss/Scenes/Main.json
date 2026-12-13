@@ -1,0 +1,67 @@
+{
+  "background": [
+    37,
+    48,
+    65,
+    255
+  ],
+  "entities": [
+    {
+      "boxCollider": true,
+      "id": 1,
+      "name": "New Platform",
+      "position": [
+        225.53543090820313,
+        273.5208740234375
+      ],
+      "rigidbody": {
+        "gravity": 980.0,
+        "type": 0,
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
+      "rotateCollider": false,
+      "rotation": 0.0,
+      "size": [
+        230.05026245117188,
+        37.2110595703125
+      ],
+      "sprite": {
+        "animation": 0,
+        "columns": 1,
+        "firstFrame": 0,
+        "flipWithDirection": false,
+        "fps": 8.0,
+        "frames": 1,
+        "layer": 0,
+        "loop": true,
+        "parallax": 1.0,
+        "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
+        "rotation": 0.0,
+        "rows": 1,
+        "sequence": [],
+        "texture": "",
+        "textureMode": 0,
+        "tiltWithFlight": false,
+        "tint": [
+          85,
+          145,
+          100,
+          255
+        ],
+        "useSequence": false,
+        "visualOffset": [
+          0.0,
+          0.0
+        ],
+        "visualScale": 1.0
+      }
+    }
+  ],
+  "format": "nova2d-scene",
+  "version": 1
+}

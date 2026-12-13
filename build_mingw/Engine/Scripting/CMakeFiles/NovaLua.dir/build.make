@@ -52,10 +52,10 @@ RM = "C:\Program Files\CMake\bin\cmake.exe" -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = E:\Nova2D
+CMAKE_SOURCE_DIR = C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = E:\Nova2D\build_mingw
+CMAKE_BINARY_DIR = C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw
 
 # Include any dependencies generated for this target.
 include Engine/Scripting/CMakeFiles/NovaLua.dir/depend.make
@@ -75,481 +75,481 @@ Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lapi.c.
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lapi.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lapi.c.obj: _deps/nova_lua_src-src/src/lapi.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lapi.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lapi.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lapi.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lapi.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lapi.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lapi.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lapi.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lapi.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lapi.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lapi.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lapi.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lapi.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lapi.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lapi.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lapi.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lapi.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lapi.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lapi.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lapi.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lapi.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lapi.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lapi.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lapi.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lauxlib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lauxlib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lauxlib.c.obj: _deps/nova_lua_src-src/src/lauxlib.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lauxlib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lauxlib.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lauxlib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lauxlib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lauxlib.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lauxlib.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lauxlib.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lauxlib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lauxlib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lauxlib.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lauxlib.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lauxlib.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lauxlib.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lauxlib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lauxlib.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lauxlib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lauxlib.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lauxlib.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lauxlib.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lauxlib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lauxlib.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lauxlib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lauxlib.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lbaselib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lbaselib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lbaselib.c.obj: _deps/nova_lua_src-src/src/lbaselib.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lbaselib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lbaselib.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lbaselib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lbaselib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lbaselib.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lbaselib.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lbaselib.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lbaselib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lbaselib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lbaselib.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lbaselib.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lbaselib.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lbaselib.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lbaselib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lbaselib.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lbaselib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lbaselib.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lbaselib.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lbaselib.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lbaselib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lbaselib.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lbaselib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lbaselib.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcode.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcode.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcode.c.obj: _deps/nova_lua_src-src/src/lcode.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcode.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcode.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcode.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lcode.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lcode.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lcode.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcode.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcode.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lcode.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lcode.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lcode.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcode.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcode.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lcode.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lcode.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lcode.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lcode.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcode.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcode.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lcode.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lcode.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lcode.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lcode.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcorolib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcorolib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcorolib.c.obj: _deps/nova_lua_src-src/src/lcorolib.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcorolib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcorolib.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcorolib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lcorolib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lcorolib.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lcorolib.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcorolib.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcorolib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lcorolib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lcorolib.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lcorolib.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcorolib.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcorolib.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lcorolib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lcorolib.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lcorolib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lcorolib.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcorolib.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lcorolib.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lcorolib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lcorolib.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lcorolib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lcorolib.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lctype.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lctype.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lctype.c.obj: _deps/nova_lua_src-src/src/lctype.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lctype.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lctype.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lctype.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lctype.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lctype.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lctype.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lctype.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lctype.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lctype.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lctype.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lctype.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lctype.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lctype.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lctype.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lctype.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lctype.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lctype.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lctype.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lctype.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lctype.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lctype.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lctype.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lctype.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldblib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldblib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldblib.c.obj: _deps/nova_lua_src-src/src/ldblib.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldblib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldblib.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldblib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldblib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldblib.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ldblib.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldblib.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldblib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldblib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldblib.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ldblib.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldblib.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldblib.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ldblib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldblib.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ldblib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldblib.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldblib.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldblib.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ldblib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldblib.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ldblib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldblib.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldebug.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldebug.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldebug.c.obj: _deps/nova_lua_src-src/src/ldebug.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldebug.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldebug.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldebug.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldebug.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldebug.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ldebug.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldebug.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldebug.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldebug.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldebug.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ldebug.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldebug.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldebug.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ldebug.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldebug.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ldebug.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldebug.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldebug.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldebug.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ldebug.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldebug.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ldebug.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldebug.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldo.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldo.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldo.c.obj: _deps/nova_lua_src-src/src/ldo.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldo.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldo.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldo.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldo.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldo.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ldo.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldo.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldo.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldo.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldo.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ldo.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldo.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldo.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ldo.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldo.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ldo.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldo.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldo.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldo.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ldo.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldo.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ldo.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldo.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldump.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldump.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldump.c.obj: _deps/nova_lua_src-src/src/ldump.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldump.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldump.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldump.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldump.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldump.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ldump.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldump.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldump.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldump.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldump.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ldump.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldump.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldump.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ldump.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldump.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ldump.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldump.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldump.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ldump.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ldump.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldump.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ldump.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ldump.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lfunc.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lfunc.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lfunc.c.obj: _deps/nova_lua_src-src/src/lfunc.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lfunc.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lfunc.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lfunc.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lfunc.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lfunc.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lfunc.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lfunc.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lfunc.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lfunc.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lfunc.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lfunc.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lfunc.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lfunc.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lfunc.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lfunc.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lfunc.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lfunc.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lfunc.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lfunc.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lfunc.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lfunc.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lfunc.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lfunc.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lgc.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lgc.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lgc.c.obj: _deps/nova_lua_src-src/src/lgc.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lgc.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lgc.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lgc.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lgc.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lgc.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lgc.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lgc.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lgc.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lgc.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lgc.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lgc.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lgc.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lgc.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lgc.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lgc.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lgc.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lgc.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lgc.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lgc.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lgc.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lgc.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lgc.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lgc.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/linit.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/linit.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/linit.c.obj: _deps/nova_lua_src-src/src/linit.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/linit.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/linit.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/linit.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\linit.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\linit.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\linit.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/linit.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/linit.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\linit.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\linit.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\linit.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/linit.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/linit.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\linit.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\linit.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\linit.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\linit.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/linit.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/linit.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\linit.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\linit.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\linit.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\linit.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/liolib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/liolib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/liolib.c.obj: _deps/nova_lua_src-src/src/liolib.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/liolib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/liolib.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/liolib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\liolib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\liolib.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\liolib.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/liolib.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/liolib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\liolib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\liolib.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\liolib.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/liolib.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/liolib.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\liolib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\liolib.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\liolib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\liolib.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/liolib.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/liolib.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\liolib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\liolib.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\liolib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\liolib.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/llex.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/llex.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/llex.c.obj: _deps/nova_lua_src-src/src/llex.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/llex.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/llex.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/llex.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\llex.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\llex.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\llex.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/llex.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/llex.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\llex.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\llex.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\llex.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/llex.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/llex.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\llex.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\llex.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\llex.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\llex.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/llex.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/llex.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\llex.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\llex.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\llex.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\llex.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmathlib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmathlib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmathlib.c.obj: _deps/nova_lua_src-src/src/lmathlib.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmathlib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmathlib.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmathlib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lmathlib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lmathlib.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lmathlib.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmathlib.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmathlib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lmathlib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lmathlib.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lmathlib.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmathlib.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmathlib.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lmathlib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lmathlib.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lmathlib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lmathlib.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmathlib.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmathlib.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lmathlib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lmathlib.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lmathlib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lmathlib.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmem.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmem.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmem.c.obj: _deps/nova_lua_src-src/src/lmem.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmem.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmem.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmem.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lmem.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lmem.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lmem.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmem.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmem.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lmem.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lmem.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lmem.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmem.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmem.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lmem.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lmem.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lmem.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lmem.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmem.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lmem.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lmem.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lmem.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lmem.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lmem.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loadlib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loadlib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loadlib.c.obj: _deps/nova_lua_src-src/src/loadlib.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loadlib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loadlib.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loadlib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\loadlib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\loadlib.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\loadlib.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loadlib.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loadlib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\loadlib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\loadlib.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\loadlib.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loadlib.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loadlib.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\loadlib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\loadlib.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\loadlib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\loadlib.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loadlib.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loadlib.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\loadlib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\loadlib.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\loadlib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\loadlib.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lobject.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lobject.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lobject.c.obj: _deps/nova_lua_src-src/src/lobject.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lobject.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lobject.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lobject.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lobject.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lobject.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lobject.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lobject.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lobject.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lobject.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lobject.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lobject.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lobject.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lobject.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lobject.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lobject.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lobject.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lobject.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lobject.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lobject.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lobject.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lobject.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lobject.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lobject.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lopcodes.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lopcodes.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lopcodes.c.obj: _deps/nova_lua_src-src/src/lopcodes.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lopcodes.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lopcodes.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lopcodes.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lopcodes.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lopcodes.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lopcodes.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lopcodes.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lopcodes.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lopcodes.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lopcodes.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lopcodes.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lopcodes.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lopcodes.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lopcodes.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lopcodes.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lopcodes.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lopcodes.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lopcodes.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lopcodes.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lopcodes.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lopcodes.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lopcodes.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lopcodes.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loslib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loslib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loslib.c.obj: _deps/nova_lua_src-src/src/loslib.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loslib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loslib.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loslib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\loslib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\loslib.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\loslib.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loslib.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loslib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\loslib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\loslib.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\loslib.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loslib.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loslib.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\loslib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\loslib.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\loslib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\loslib.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loslib.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/loslib.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\loslib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\loslib.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\loslib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\loslib.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lparser.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lparser.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lparser.c.obj: _deps/nova_lua_src-src/src/lparser.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lparser.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lparser.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lparser.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lparser.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lparser.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lparser.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lparser.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lparser.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lparser.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lparser.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lparser.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lparser.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lparser.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lparser.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lparser.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lparser.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lparser.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lparser.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lparser.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lparser.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lparser.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lparser.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lparser.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstate.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstate.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstate.c.obj: _deps/nova_lua_src-src/src/lstate.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstate.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstate.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstate.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstate.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstate.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lstate.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstate.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstate.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstate.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstate.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lstate.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstate.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstate.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lstate.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstate.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lstate.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstate.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstate.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstate.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lstate.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstate.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lstate.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstate.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstring.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstring.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstring.c.obj: _deps/nova_lua_src-src/src/lstring.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstring.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstring.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstring.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstring.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstring.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lstring.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstring.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstring.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstring.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstring.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lstring.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstring.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstring.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lstring.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstring.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lstring.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstring.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstring.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstring.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lstring.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstring.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lstring.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstring.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstrlib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstrlib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstrlib.c.obj: _deps/nova_lua_src-src/src/lstrlib.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstrlib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstrlib.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstrlib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstrlib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstrlib.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lstrlib.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstrlib.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstrlib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstrlib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstrlib.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lstrlib.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstrlib.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstrlib.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lstrlib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstrlib.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lstrlib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstrlib.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstrlib.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lstrlib.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lstrlib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstrlib.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lstrlib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lstrlib.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltable.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltable.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltable.c.obj: _deps/nova_lua_src-src/src/ltable.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltable.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltable.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltable.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltable.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltable.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ltable.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltable.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltable.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltable.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltable.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ltable.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltable.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltable.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ltable.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltable.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ltable.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltable.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltable.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltable.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ltable.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltable.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ltable.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltable.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltablib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltablib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltablib.c.obj: _deps/nova_lua_src-src/src/ltablib.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltablib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_27) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltablib.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltablib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltablib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltablib.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ltablib.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_27) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltablib.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltablib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltablib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltablib.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ltablib.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltablib.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltablib.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ltablib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltablib.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ltablib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltablib.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltablib.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltablib.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ltablib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltablib.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ltablib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltablib.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltm.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltm.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltm.c.obj: _deps/nova_lua_src-src/src/ltm.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltm.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_28) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltm.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltm.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltm.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltm.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ltm.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_28) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltm.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltm.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltm.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltm.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ltm.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltm.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltm.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ltm.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltm.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ltm.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltm.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltm.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/ltm.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\ltm.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltm.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\ltm.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\ltm.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lundump.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lundump.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lundump.c.obj: _deps/nova_lua_src-src/src/lundump.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lundump.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_29) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lundump.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lundump.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lundump.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lundump.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lundump.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_29) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lundump.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lundump.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lundump.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lundump.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lundump.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lundump.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lundump.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lundump.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lundump.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lundump.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lundump.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lundump.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lundump.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lundump.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lundump.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lundump.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lundump.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lutf8lib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lutf8lib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lutf8lib.c.obj: _deps/nova_lua_src-src/src/lutf8lib.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lutf8lib.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_30) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lutf8lib.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lutf8lib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lutf8lib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lutf8lib.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lutf8lib.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_30) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lutf8lib.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lutf8lib.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lutf8lib.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lutf8lib.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lutf8lib.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lutf8lib.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lutf8lib.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lutf8lib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lutf8lib.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lutf8lib.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lutf8lib.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lutf8lib.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lutf8lib.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lutf8lib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lutf8lib.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lutf8lib.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lutf8lib.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lvm.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lvm.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lvm.c.obj: _deps/nova_lua_src-src/src/lvm.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lvm.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_31) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lvm.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lvm.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lvm.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lvm.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lvm.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_31) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lvm.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lvm.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lvm.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lvm.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lvm.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lvm.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lvm.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lvm.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lvm.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lvm.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lvm.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lvm.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lvm.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lvm.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lvm.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lvm.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lvm.c.s
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lzio.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/flags.make
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lzio.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/includes_C.rsp
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lzio.c.obj: _deps/nova_lua_src-src/src/lzio.c
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lzio.c.obj: Engine/Scripting/CMakeFiles/NovaLua.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_32) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lzio.c.obj"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lzio.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lzio.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lzio.c.obj -c E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lzio.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_32) "Building C object Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lzio.c.obj"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lzio.c.obj -MF CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lzio.c.obj.d -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lzio.c.obj -c C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lzio.c
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lzio.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lzio.c.i"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lzio.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lzio.c.i
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lzio.c > CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lzio.c.i
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lzio.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lzio.c.s"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && C:\ProgramData\mingw64\mingw64\bin\cc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S E:\Nova2D\build_mingw\_deps\nova_lua_src-src\src\lzio.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lzio.c.s
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\_deps\nova_lua_src-src\src\lzio.c -o CMakeFiles\NovaLua.dir\__\__\_deps\nova_lua_src-src\src\lzio.c.s
 
 # Object files for target NovaLua
 NovaLua_OBJECTS = \
@@ -623,19 +623,19 @@ Engine/Scripting/libNovaLua.a: Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_de
 Engine/Scripting/libNovaLua.a: Engine/Scripting/CMakeFiles/NovaLua.dir/__/__/_deps/nova_lua_src-src/src/lzio.c.obj
 Engine/Scripting/libNovaLua.a: Engine/Scripting/CMakeFiles/NovaLua.dir/build.make
 Engine/Scripting/libNovaLua.a: Engine/Scripting/CMakeFiles/NovaLua.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=E:\Nova2D\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_33) "Linking C static library libNovaLua.a"
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && $(CMAKE_COMMAND) -P CMakeFiles\NovaLua.dir\cmake_clean_target.cmake
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\NovaLua.dir\link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\CMakeFiles --progress-num=$(CMAKE_PROGRESS_33) "Linking C static library libNovaLua.a"
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && $(CMAKE_COMMAND) -P CMakeFiles\NovaLua.dir\cmake_clean_target.cmake
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\NovaLua.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
 Engine/Scripting/CMakeFiles/NovaLua.dir/build: Engine/Scripting/libNovaLua.a
 .PHONY : Engine/Scripting/CMakeFiles/NovaLua.dir/build
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/clean:
-	cd /d E:\Nova2D\build_mingw\Engine\Scripting && $(CMAKE_COMMAND) -P CMakeFiles\NovaLua.dir\cmake_clean.cmake
+	cd /d C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting && $(CMAKE_COMMAND) -P CMakeFiles\NovaLua.dir\cmake_clean.cmake
 .PHONY : Engine/Scripting/CMakeFiles/NovaLua.dir/clean
 
 Engine/Scripting/CMakeFiles/NovaLua.dir/depend:
-	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" E:\Nova2D E:\Nova2D\Engine\Scripting E:\Nova2D\build_mingw E:\Nova2D\build_mingw\Engine\Scripting E:\Nova2D\build_mingw\Engine\Scripting\CMakeFiles\NovaLua.dir\DependInfo.cmake "--color=$(COLOR)" NovaLua
+	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\Engine\Scripting C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting C:\Users\bhupa\Downloads\GAMING-ENGINE-Dragon\build_mingw\Engine\Scripting\CMakeFiles\NovaLua.dir\DependInfo.cmake "--color=$(COLOR)" NovaLua
 .PHONY : Engine/Scripting/CMakeFiles/NovaLua.dir/depend
 

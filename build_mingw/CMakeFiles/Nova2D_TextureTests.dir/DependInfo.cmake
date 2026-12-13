@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "E:/Nova2D/Tests/TextureTests.cpp" "CMakeFiles/Nova2D_TextureTests.dir/Tests/TextureTests.cpp.obj" "gcc" "CMakeFiles/Nova2D_TextureTests.dir/Tests/TextureTests.cpp.obj.d"
+  "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/Tests/TextureTests.cpp" "CMakeFiles/Nova2D_TextureTests.dir/Tests/TextureTests.cpp.obj" "gcc" "CMakeFiles/Nova2D_TextureTests.dir/Tests/TextureTests.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

@@ -10,12 +10,13 @@
       "id": 1,
       "name": "Landscape",
       "position": [
-        -494.91864013671875,
-        5.85894775390625
+        -1188.251953125,
+        -74.21340942382813
       ],
+      "rotation": 0.0,
       "size": [
-        1860.0,
-        540.0
+        2343.363525390625,
+        649.3671875
       ],
       "sprite": {
         "animation": 0,
@@ -26,12 +27,15 @@
         "frames": 1,
         "layer": -100,
         "loop": true,
+        "parallax": 1.0,
         "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],
         "texture": "sky.png",
-        "textureMode": 1,
+        "textureMode": 4,
         "tiltWithFlight": false,
         "tint": [
           255,
@@ -63,6 +67,8 @@
           0.0
         ]
       },
+      "rotateCollider": false,
+      "rotation": 0.0,
       "size": [
         455.0,
         68.0
@@ -76,7 +82,10 @@
         "frames": 1,
         "layer": 0,
         "loop": true,
+        "parallax": 1.0,
         "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],
@@ -102,8 +111,8 @@
       "id": 3,
       "name": "Ground right",
       "position": [
-        556.093994140625,
-        470.0469970703125
+        575.6238403320313,
+        484.6943359375
       ],
       "rigidbody": {
         "gravity": 980.0,
@@ -113,6 +122,8 @@
           0.0
         ]
       },
+      "rotateCollider": false,
+      "rotation": 0.0,
       "size": [
         400.0,
         68.0
@@ -126,7 +137,10 @@
         "frames": 1,
         "layer": 0,
         "loop": true,
+        "parallax": 1.0,
         "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],
@@ -163,6 +177,8 @@
           0.0
         ]
       },
+      "rotateCollider": false,
+      "rotation": 0.0,
       "size": [
         140.0,
         28.0
@@ -176,7 +192,10 @@
         "frames": 1,
         "layer": 0,
         "loop": true,
+        "parallax": 1.0,
         "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],
@@ -213,6 +232,8 @@
           0.0
         ]
       },
+      "rotateCollider": false,
+      "rotation": 0.0,
       "size": [
         125.0,
         28.0
@@ -226,7 +247,10 @@
         "frames": 1,
         "layer": 0,
         "loop": true,
+        "parallax": 1.0,
         "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],
@@ -263,6 +287,8 @@
           0.0
         ]
       },
+      "rotateCollider": false,
+      "rotation": 0.0,
       "size": [
         135.0,
         28.0
@@ -276,7 +302,10 @@
         "frames": 1,
         "layer": 0,
         "loop": true,
+        "parallax": 1.0,
         "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],
@@ -313,6 +342,8 @@
           0.0
         ]
       },
+      "rotateCollider": false,
+      "rotation": 0.0,
       "size": [
         125.0,
         28.0
@@ -326,7 +357,10 @@
         "frames": 1,
         "layer": 0,
         "loop": true,
+        "parallax": 1.0,
         "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],
@@ -355,6 +389,8 @@
         238.0,
         357.0
       ],
+      "rotateCollider": false,
+      "rotation": 0.0,
       "size": [
         24.0,
         24.0
@@ -368,7 +404,10 @@
         "frames": 1,
         "layer": 5,
         "loop": true,
+        "parallax": 1.0,
         "preserveAspect": true,
+        "repeatX": false,
+        "repeatY": false,
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],
@@ -398,6 +437,8 @@
         514.390625,
         107.6781005859375
       ],
+      "rotateCollider": false,
+      "rotation": 0.0,
       "size": [
         24.0,
         24.0
@@ -411,7 +452,10 @@
         "frames": 1,
         "layer": 5,
         "loop": true,
+        "parallax": 1.0,
         "preserveAspect": true,
+        "repeatX": false,
+        "repeatY": false,
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],
@@ -441,6 +485,8 @@
         795.0,
         277.0
       ],
+      "rotateCollider": false,
+      "rotation": 0.0,
       "size": [
         24.0,
         24.0
@@ -454,7 +500,10 @@
         "frames": 1,
         "layer": 5,
         "loop": true,
+        "parallax": 1.0,
         "preserveAspect": true,
+        "repeatX": false,
+        "repeatY": false,
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],
@@ -484,6 +533,8 @@
         899.7650756835938,
         414.8354187011719
       ],
+      "rotateCollider": false,
+      "rotation": 0.0,
       "size": [
         39.1175537109375,
         58.141082763671875
@@ -497,7 +548,10 @@
         "frames": 1,
         "layer": 3,
         "loop": true,
+        "parallax": 1.0,
         "preserveAspect": true,
+        "repeatX": false,
+        "repeatY": false,
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],
@@ -535,8 +589,8 @@
       "id": 12,
       "name": "Player",
       "position": [
-        23.010852813720703,
-        409.8119812011719
+        118.52896881103516,
+        223.90411376953125
       ],
       "rigidbody": {
         "gravity": 980.0,
@@ -546,13 +600,15 @@
           0.0
         ]
       },
+      "rotateCollider": false,
+      "rotation": 0.0,
       "script": {
         "enabled": true,
         "file": "Adventure.lua"
       },
       "size": [
-        32.0,
-        48.0
+        63.17964553833008,
+        98.19961547851563
       ],
       "sprite": {
         "animation": 1,
@@ -563,12 +619,15 @@
         "frames": 4,
         "layer": 10,
         "loop": true,
-        "preserveAspect": true,
+        "parallax": 1.0,
+        "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],
         "texture": "hero.png",
-        "textureMode": 2,
+        "textureMode": 3,
         "tiltWithFlight": false,
         "tint": [
           255,
@@ -592,6 +651,8 @@
         623.2512817382813,
         325.9058532714844
       ],
+      "rotateCollider": false,
+      "rotation": 0.0,
       "size": [
         24.0,
         24.0
@@ -605,7 +666,10 @@
         "frames": 1,
         "layer": 5,
         "loop": true,
+        "parallax": 1.0,
         "preserveAspect": true,
+        "repeatX": false,
+        "repeatY": false,
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],
@@ -643,6 +707,8 @@
           0.0
         ]
       },
+      "rotateCollider": false,
+      "rotation": 0.0,
       "size": [
         122.65829467773438,
         31.835479736328125
@@ -656,7 +722,10 @@
         "frames": 1,
         "layer": 0,
         "loop": true,
+        "parallax": 1.0,
         "preserveAspect": false,
+        "repeatX": false,
+        "repeatY": false,
         "rotation": 0.0,
         "rows": 1,
         "sequence": [],

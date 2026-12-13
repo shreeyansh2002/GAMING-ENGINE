@@ -8,8 +8,8 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "E:/Nova2D/Editor/Modules/PluginManager.cpp" "CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.obj" "gcc" "CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.obj.d"
-  "E:/Nova2D/Editor/main.cpp" "CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.obj" "gcc" "CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.obj.d"
+  "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/Editor/Modules/PluginManager.cpp" "CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.obj" "gcc" "CMakeFiles/Nova2D_Editor.dir/Editor/Modules/PluginManager.cpp.obj.d"
+  "C:/Users/bhupa/Downloads/GAMING-ENGINE-Dragon/Editor/main.cpp" "CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.obj" "gcc" "CMakeFiles/Nova2D_Editor.dir/Editor/main.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.
